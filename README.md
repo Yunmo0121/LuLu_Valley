@@ -1,0 +1,38 @@
+# Lulu Valley 噜噜山谷
+
+李耘噜和叶炜噜的小山谷：种田、盖房子，还有一些可以两个人一起玩的小游戏。
+
+> 山谷本体还在做地图（Tiled，2.5D 等距视角）。下面的小游戏已经可以玩了。
+
+## 小游戏 Mini-games
+
+| 游戏 | 文件 | 模式 |
+|---|---|---|
+| **Lulu Gold Rush 捞金子** | [`minigames/gold-rush/index.html`](minigames/gold-rush/index.html) | 单人闯关 · 双人同屏比赛 |
+| **Lulu Adventure 橘子炮大冒险** | [`minigames/adventure/index.html`](minigames/adventure/index.html) | 单人（手机也能玩）· 双人合作（电脑键盘） |
+
+每个游戏都是**一个独立的 HTML 文件**，代码、像素画、关卡和音效都在里面，不需要安装任何东西：
+
+- **直接玩**：下载文件，双击用浏览器打开。
+- **在线玩**：开启 GitHub Pages 后访问 `https://yunmo0121.github.io/LuLu_Valley/`。
+- **看代码**：游戏逻辑在每个文件底部的 `<script>` 里；角色图片以 base64 PNG 嵌在代码中。
+
+### 捞金子 Gold Rush
+
+- 钩子来回摆，点画面 / 空格 / ↓ 放下去抓宝贝；拉到石头可以用 TNT（↑）炸掉。
+- 单人：每关 60 秒，攒够累计目标进下一关，过关后可以在小松鼠的杂货铺买道具。
+- 双人：李耘噜 `S` 放钩子 `W` 炸药（或点左半屏），叶炜噜 `↓` 放钩子 `↑` 炸药（或点右半屏），60 秒比谁捞得多。
+
+### 橘子炮大冒险 Adventure
+
+- 两关：晴天草地、樱花森林（有 Boss：戴王冠的大臭脸果冻）。
+- 单人：`← →` / `A D` 移动，`↑` / `W` 跳，`空格` / `J` 发射橘子炮；手机用屏幕按钮。
+- 双人：李耘噜 `A D W` + `空格`，叶炜噜 `← → ↑` + `Enter`。爱心用完会被装进泡泡，另一个噜碰一下就能救回来。
+
+## 山谷钱包
+
+所有小游戏的金币都存进同一个浏览器本地钱包 `luluValley:wallet:<玩家名>`，以后山谷本体放在同一个 GitHub Pages 网站下就能直接读取。接入方式见 [`docs/MINIGAMES_WALLET.md`](docs/MINIGAMES_WALLET.md)。
+
+## 角色
+
+李耘噜和叶炜噜的形象由 Kristie 绘制，仅用于本项目，请勿另作他用。

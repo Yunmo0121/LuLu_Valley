@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lulu Gold Rush</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful, sunny, cosy — a mini-game for two in Lulu Valley
+   IDEA: a little wooden arcade cabinet standing in the valley meadow
+   PICTURE: the pixel mine itself — capybara miner, swinging claw, gold in bright soil
+   COLOUR and TYPE: sky blue to meadow green ground, warm wood housing, gold accent; Pixelify Sans + Kai for Chinese
+   LAYOUT: modest title, cabinet with HUD, canvas, controls; overlays sit inside the cabinet */
+:root{color-scheme:light dark;--sky:light-dark(#bfe9ff,#2a3b7a);--bg:light-dark(#a6e38e,#24483c);--ink:light-dark(#2b2118,#fff7e6);--wood:#d39552;--deep:#5a3a1e;--cream:#fff7e6;--gold:#ffd23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:linear-gradient(var(--sky) 0 150px,var(--bg) 150px);color:var(--ink);font:16px/1.5 "Pixelify Sans","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.kai{font-family:"KaiTi","STKaiti","Kaiti SC","BiauKai",serif}
+main{max-width:720px;margin:auto;padding:22px max(4vw,12px) 36px}
+h1{font:700 clamp(34px,7vw,52px)/1.05 "Pixelify Sans",sans-serif;margin:0;text-shadow:3px 3px 0 var(--gold);text-wrap:balance}
+.sub{margin:4px 0 0;font-size:18px}
+.cab{position:relative;margin-top:16px;background:var(--wood);border:4px solid var(--deep);border-radius:8px;padding:10px;box-shadow:0 6px 0 var(--deep),0 18px 30px rgba(40,25,10,.25)}
+.hud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:8px}
+.pill{background:var(--cream);color:#2b2118;border:2px solid var(--deep);border-radius:4px;padding:4px 6px;text-align:center;line-height:1.25}
+.pill small{display:block;font-size:13px}
+.pill b{font:400 13px/1.5 "Press Start 2P",monospace;white-space:nowrap}
+.pill.warn{background:#ff9b8a;animation:pulse .5s steps(2) infinite}
+@keyframes pulse{50%{background:var(--cream)}}
+canvas{display:block;width:100%;height:auto;image-rendering:pixelated;image-rendering:crisp-edges;border:3px solid var(--deep);border-radius:2px;touch-action:manipulation;cursor:pointer;background:#8fd6ff}
+.ctrl{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.hint{color:var(--cream);font-size:14px;flex:1 1 180px;text-shadow:1px 1px 0 var(--deep)}
+button{font:700 16px "Pixelify Sans","PingFang SC",sans-serif;min-height:44px;padding:0 14px;border:2px solid var(--deep);border-radius:4px;background:var(--gold);color:#2b2118;box-shadow:0 3px 0 var(--deep);cursor:pointer}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--deep)}
+button[hidden]{display:none}
+button:disabled{opacity:.5;cursor:default;transform:none}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button.ghost{background:var(--cream)}
+#ov{position:absolute;inset:0;display:none;place-items:center;background:rgba(58,36,18,.55);padding:12px;overflow:auto;border-radius:4px}
+#ov.on{display:grid}
+.panel{background:var(--cream);color:#2b2118;border:3px solid var(--deep);box-shadow:4px 4px 0 var(--deep);padding:16px;width:min(440px,100%);text-align:center}
+.panel h2{font:700 30px/1.05 "Pixelify Sans",sans-serif;margin:0 0 6px}
+.panel p{margin:6px 0}
+.panel .small{font-size:14px;opacity:.85}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.shop{display:grid;gap:6px;margin-top:10px;text-align:left}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;border:2px dashed #c9a074;padding:6px 8px}
+.item b{display:block}
+.item span{font-size:14px}
+.num{font-family:"Press Start 2P",monospace;font-size:13px;white-space:nowrap}
+.keys{display:grid;gap:6px;margin-top:10px;text-align:left}
+.keys div{border:2px dashed #c9a074;padding:6px 8px;font-size:14px}
+.keys b{display:block;font-size:16px}
+.note{font-size:13px;margin:14px 2px 0;opacity:.85}
+@media(prefers-reduced-motion:reduce){.pill.warn{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Lulu Gold Rush</h1>
+  <p class="sub kai">噜噜山谷 · 捞金子</p>
+
+  <div class="cab">
+    <div class="hud">
+      <div class="pill" id="pill1"><small class="kai" id="l1">金币 Coins</small><b id="v1">$0</b></div>
+      <div class="pill" id="pill2"><small class="kai" id="l2">第 1 关目标</small><b id="v2">$650</b></div>
+      <div class="pill" id="pill3"><small class="kai" id="l3">时间 Time</small><b id="v3">60</b></div>
+    </div>
+    <canvas id="cv" width="320" height="220" aria-label="捞金子游戏画面，点击放下钩子"></canvas>
+    <div class="ctrl">
+      <button id="dyn0" disabled><span id="dp0"></span>TNT ×<span id="dn0">1</span></button>
+      <button id="dyn1" disabled hidden><span id="dp1"></span>TNT ×<span id="dn1">1</span></button>
+      <button id="helpBtn" class="ghost">玩法</button>
+      <button id="muteBtn" class="ghost" aria-pressed="false">Sound on</button>
+      <span class="hint kai" id="hint">点画面或按空格 / ↓ 放钩子，↑ 用炸药</span>
+    </div>
+    <div id="ov" class="on" role="dialog" aria-live="polite"></div>
+  </div>
+
+  <p class="note kai">小鼹鼠会跑来跑去：普通鼹鼠只值 $2，抱着钻石的那只值 $602。双人比赛时两个噜各捞各的，结束后各自的金币存进自己的「山谷钱包」。每局结束都会存钱，等噜噜山谷做好后直接读取。</p>
+</main>
+
+<script>
+{
+const W=320,H=220,OX=160,OY=37,MINL=6;
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+ctx.imageSmoothingEnabled=false;
+const $=id=>document.getElementById(id);
+const R=(a,b)=>a+Math.random()*(b-a);
+function mk(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.imageSmoothingEnabled=false;return [c,g]}
+function spr(rows,pal){const [c,g]=mk(rows[0].length,rows.length);rows.forEach((r,y)=>{for(let x=0;x<r.length;x++){const col=pal[r[x]];if(col){g.fillStyle=col;g.fillRect(x,y,1,1)}}});return c}
+function disc(g,cx,cy,r,col){g.fillStyle=col;for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++)if(x*x+y*y<=r*r+r)g.fillRect(cx+x,cy+y,1,1)}
+
+/* ---------- sprites ---------- */
+const SP={"li_front": ["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAeCAYAAAAsEj5rAAAEEElEQVR42oWWXUwcVRiGn+/sbv2JQUkxmJYuJE2MNNvQ6pVJCxKSGjdKL/RKgUj9iZaykLaiJkYv1KRpiyVLtMY0aYlNb400wZg2Ar0mZWDX0Irlz2iQothVi8rOfF6cZXYXduEkk5k5c773vN/fewY2GdFIWKORsK59LjbMZmCxS/vxHrpLNBLWjkv7kdJlNgINbsaw541viZ19mp8mb+J5ii7dx0ByToqtl43YAVQF/iP+ehBE0bRw8AvrVDFQKQa2w6zw6VA/YoKol843UaWx7vmCoLKWUe6oDHnEX/gLQiHk2RMAxF58H0WYTeeHPw88Gglr2mnOXE16eM92TacWNJ1a0OWpUU2nbtv3Pxf17vSYplMLerhmm6adl6zNWLOffZNHdnoCnZ4gfs3hzugVQAiVVQDwVv0ToMqWrdsA4cPeblCBqSR4WiDLC3PQ8I0fg5KlHrg1gAioCqfO1cLUUVCF2RtQegx2noHpA4Cur8P2rh9JOVfpqq9BB59BqqoREwAxiJC51D5UVfNgyQAAd8repqN1KOtnNBLWyi1C79AIoMitoyCCt7Obx3bt5ebl+rwMPvrcIAA/XG5A1bUsEdrrHmd2RSzD3qERUolhYvtqLAPUMlpZtt6MO5BwAMEYY+fxEGOI1e4hlRimd/h61uX22r2U7K4j3teQART4qsHSSjhg7JwmHCY+LoWcqMUvNGCCIdr31eTE0EYeUFQVTTgA3Di93YJpxl+xKbvRXQHJMTuvHg9UP8msF2QgOScGQD1leX7GGiTHcso9pxE0uymrt6QDIvzzyzRh4xKNhFX8Vgt4hIzSc7wsY+gjEev6GVSJn9xh99CM00aInVwEMcykDQPJOQmutk00ElZc0GAAcV1brGrLJH6qgvTIXpDRLGkJgBFm3GBe60lBhQl6nOj7kvu/7/BBfVYIy5EzvNPSzPQasHXi0H/2PIig8wvIgYbsius2Sf+Whrinapedd8bBGDrbWphyjQ9q1suPYsofhvEEMur4hnp7iXtTrn13xu1iz6Mnfr74EaCqqOvhLS5Z94KfWJc9Dynfirqedd8YdPH3bDjW6mE0Etb+i3WICLgu+vchP8OIsbc9u2EskZUB14OSPqu3CAebhrJ1aOnbou48NJgtGzEZaVJ0LIFm2K4WemfrdwC0tVwtrtj9n1/w+3lV7vO6SXL6TpXGN1vzMm3WSrhqpv5WjVa1ywclE1f1N8stm/XHaCbQ4nk250byv+UwPtL28rpCkUIn3tcflQPCZ/FfafvgHPrbHzbTZaUQCEDqPY68O8tcRhA2Bey/+FQ2y/MzNB6fBaD/dCXySJUlKdDYNLwOsOCvyKvNVwAPgFeOTfrzrx2ftDFGC4JteNAXOnNz54v9OfwPUAkMcAkefEgAAAAASUVORK5CYII="], "ye_front": ["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABMAAAAeCAYAAADOziUSAAAD5ElEQVR42o2VT2xUVRTGf+fNVIvOTEuqNUWpCWm01S6MCZ1xI9HEYFo6BZUaEzSujH8icVVZ4MZE3bl0oQtXEjExbWeGIbQGjRtoQ12Y2k6lRRgg0FCInZmHIJ17XNw3d3j9Y3nJJJP7zv3ed77znXPgHp7e7nbt7W7XzeK8ewGqVnyM77MZYHQzIAAxiuqmxJD/A9LlEtnDMUARQLteIP3+r+Sni7IpsxqTWnD2kzgioAZUFAq/4JUqoXTvBpYQUMUHVYjHANDlMsMDFRelBvZn45hEDMo+iiLxmAMMgWWOdCFAX98k4gm5XJK6VAIooOzpmyCX60EiHn0vn8JrTpCfLkq4AJcXMJeuc+x4yt4DxP0RB3osn7JvLpzFE1nfGul3b+ClUuiTo7TtmsR0ZiwbrYIaVKFt1wTamQGB/veWoCnu0gyBZbI99rII1eod2h5qAfHAi1pmIpjqCo+0tIAacvnnoFwvSNSJX/ZdGjKTZuuWKIWhKDo2VU9ToHlLlMLxnU6GdTsgk91pqzE2hY6fCU7VRniAaL1cP/+Gjk8BSiabhMAunmVVsYKOTdlLwNyQF5BRa5fgVxiKuOLq2Jl6jDOtKly7aAPUaqaITUUsqKrWnFG3iip6tejsE6X2XgTR1VIILx4uBxHWZyc/jTkJhHB8ND9dlN7udt3z9iVGBu8QfbjRpQrQEIHcR0OoCvfFvgKDA7PNr84e4Q74MsbKiSIiSqT1gSAVmw6I+8jKom276O7H6X/nCpJIrAWTis/IN48iGKpj51GnkaJVHFjDS4+BFw2A4uHerDV5dvRZm8BCATUKBkQCoVXBE9485GOMcmQ0CeKRfuOPtWCZzCtIecaZU7UmsgQdallN3v8EPbcKiFiLaKyLdPpH2+i93e2qZR8pz4J4aE2jhlZAMKaKmCVUhMmGDpK35xDx7PjBQ8ozmJpp3aASwZybw5gV9KlRBEE7vkaI8PvWJBMNHST/PWuZiuesosGoCrWTnptl78EbTDR2oTeXWNn2GaayiNn+Ob5/ndTtPxGE+Y9PMj/0EzJ+kdcHTqMLs/T3nSJcAGBkd4V9PxiGp2es6NgCHHjmab57tRYdOFsEDAyciLvxHbKGVyozPAh8sYjxr/HP1XlMtUr829fAC7LDWJsg7P1e0aaEq+aqVWfNqYdauXLhljuqeIoa2LbjwbsmLmvWn6zeTlIqMzxoQS//dZMPJhqhuQmWSwzvF4slsO9omNW6S9gAkbdSAGxfmIHJkmUhQuT5BLKj01rm6Ok1Szc0tvPTRZFE3BHuP1iC4OuSiNP/4d9WOBFkFasNN/pGS3aj89rzH3fv9cuxUPPRAAAAAElFTkSuQmCC"]};
+const IMG=s=>{const i=new Image();i.src=s;return i};
+const LI_IMG=IMG(SP.li_front[0]),YE_IMG=IMG(SP.ye_front[0]);
+
+const CAPY=spr([
+"....oyyyyyyo....",
+"...oyyyyyywwo...",
+"..oooooooooooo..",
+".dbdbbbbbbbbdbd.",
+".dbbbbbbbbbbbbd.",
+".dbbkbbbbbbkbbd.",
+".dbbbbbbbbbbbbd.",
+".dpbbbbbbbbbbpd.",
+".dbbbbnnnnbbbbd.",
+".dbbbbnkknbbbbd.",
+"..dbbbbbbbbbbd..",
+".dbbbbbbbbbbbbd.",
+"dbbbbbllllbbbbbd",
+"dbbbbllllllbbbbd",
+".dbbdd....ddbbd."],
+{o:'#e89b1c',y:'#ffd23f',w:'#fffbe0',d:'#6e4528',b:'#b47a48',k:'#2b1d14',p:'#f3a08f',n:'#6a432a',l:'#d9a36c'});
+const DIA=spr(["..wwhhh..",".whhhhhd.","whhhhhhdd",".hhhhhdd.","..hhhdd..","...hdd...","....d...."],{w:'#ffffff',h:'#7ff0ff',d:'#2fb6d6'});
+const BAG=spr(["....ttt....","...t.t.t...","....sss....","...sssss...","..sssssss..",".sssqqqsss.",".sssssqsss.",".ssssqssss.",".sssssssss.",".ssssqssss.","..sssssss.."],{t:'#8a5a34',s:'#e2bd93',q:'#7a4a24'});
+const YUZU=spr(["......gg...",".....gg....","...ooooo...","..oyyyyyo..",".oyywyyyyo.",".oywyyyyyo.",".oyyyyyyyo.",".oyyyyyyoo.","..oyyyyyo..","...ooooo..."],{y:'#ffc53d',o:'#f08a1c',w:'#fff3c0',g:'#4caf50'});
+const molePal={d:'#6a4f44',l:'#a8887a',k:'#1d140f',p:'#ff9fb4'},moleTop=["...dddddd...",".dddddddddd.","dddddddddkdd","dddddddddddp","dllllllllddp",".dddddddddd."];
+const MOLE=[spr([...moleTop,"..p.p..p.p.."],molePal),spr([...moleTop,"...p.p..p.p."],molePal)];
+const clawRows=o=>o?["...nnn...","..mmmmm..",".mm.m.mm.","mm.....mm","m.......m","m.......m",".m.....m."]:["...nnn...","..mmmmm..","..mm.mm..",".mm...mm.",".m.....m.","..m...m..","...m.m..."];
+const CLAW_O=spr(clawRows(1),{m:'#5b6470',n:'#9aa4b0'}),CLAW_C=spr(clawRows(0),{m:'#5b6470',n:'#9aa4b0'});
+
+function blob(r,cols,spark){
+  const s=r*2+2,[c,g]=mk(s,s),cx=s/2,b=[...Array(7)].map(()=>R(.78,1.05));
+  for(let y=0;y<s;y++)for(let x=0;x<s;x++){
+    const dx=x+.5-cx,dy=y+.5-cx,d=Math.hypot(dx,dy),a=(Math.atan2(dy,dx)+Math.PI)/(2*Math.PI)*7,i=Math.floor(a)%7,f=a-Math.floor(a),rad=r*(b[i]*(1-f)+b[(i+1)%7]*f);
+    if(d>rad)continue;
+    const sh=(dx+dy)/r;
+    g.fillStyle=d>rad-1.3?cols[3]:sh<-.55?cols[0]:sh>.45?cols[2]:cols[1];
+    g.fillRect(x,y,1,1)}
+  if(spark){g.fillStyle='#fff';const p=Math.round(cx-r*.4);g.fillRect(p,p,1,1);if(r>6){g.fillRect(p+1,p,1,1);g.fillRect(p,p+1,1,1)}}
+  return c}
+const GOLD=['#fff2a8','#ffd23f','#e9a21a','#a8680e'],ROCK=['#dcd7cc','#aea798','#858071','#5c564c'];
+const T={
+  g1:{v:50,w:2.2,r:5,mk:()=>blob(5,GOLD,1)},
+  g2:{v:150,w:4,r:9,mk:()=>blob(9,GOLD,1)},
+  g3:{v:500,w:8,r:14,mk:()=>blob(14,GOLD,1)},
+  r1:{v:15,w:5,r:7,mk:()=>blob(7,ROCK,0)},
+  r2:{v:35,w:9,r:11,mk:()=>blob(11,ROCK,0)},
+  dia:{v:600,w:1,r:4,mk:()=>DIA},
+  bag:{v:0,w:2,r:6,mk:()=>BAG},
+  yuzu:{v:120,w:2,r:5,mk:()=>YUZU},
+  mole:{v:2,w:1.5,r:6,mk:()=>null},
+  moled:{v:602,w:1.5,r:6,mk:()=>null}
+};
+const isMole=k=>k==='mole'||k==='moled';
+
+/* ---------- background (sky follows real time) ---------- */
+let bg;
+function skyCols(){const h=new Date().getHours();
+  if(h>=7&&h<17)return{c:['#8fd6ff','#a2deff','#b6e6ff','#cbeeff','#e0f6ff'],night:0};
+  if((h>=17&&h<20)||(h>=5&&h<7))return{c:['#ff9fb0','#ffb3a7','#ffc7a6','#ffdbb0','#ffedc4'],night:0};
+  return{c:['#3e4f9e','#4b5daa','#5a6bb5','#6a7ac0','#7b8acb'],night:1}}
+function buildBg(){
+  const [c,g]=mk(W,H),sk=skyCols();
+  sk.c.forEach((col,i)=>{g.fillStyle=col;g.fillRect(0,i*8,W,8)});
+  if(sk.night){g.fillStyle='#fff8d0';for(let i=0;i<40;i++)g.fillRect(R(0,W)|0,R(0,30)|0,1,1);disc(g,284,12,5,'#fff3b0');disc(g,286,10,4,sk.c[0])}
+  else disc(g,288,12,6,'#fff1a0');
+  for(let x=0;x<W;x++){const hy=33-Math.round(4*Math.sin(x*.03)+3*Math.sin(x*.071+1));g.fillStyle=sk.night?'#5d9a78':'#93d57e';g.fillRect(x,hy,1,40-hy)}
+  g.fillStyle='#6cc24a';g.fillRect(0,40,W,3);g.fillStyle='#4fa63a';g.fillRect(0,43,W,1);
+  g.fillStyle='#8be062';for(let i=0;i<70;i++)g.fillRect(R(0,W)|0,39,1,1);
+  for(let i=0;i<16;i++){g.fillStyle=['#ff8fb1','#fff27a','#ffffff'][i%3];g.fillRect(R(0,W)|0,40+(R(0,2)|0),1,1)}
+  const D=['#ecb676','#dda262','#ca8d51','#b67a43'],B=[44,86,130,176],edge=(i,x)=>B[i]+Math.round(2*Math.sin(x*.07+i*2));
+  for(let x=0;x<W;x++)for(let i=0;i<4;i++){const y0=i?edge(i,x):44,y1=i<3?edge(i+1,x):H;g.fillStyle=D[i];g.fillRect(x,y0,1,y1-y0)}
+  for(let i=0;i<520;i++){g.fillStyle=Math.random()<.5?'rgba(255,240,200,.4)':'rgba(90,50,20,.25)';g.fillRect(R(0,W)|0,R(45,H)|0,1,1)}
+  bg=c}
+const clouds=[...Array(4)].map(()=>({x:R(0,W),y:R(5,22),s:R(3,7)}));
+function cloud(x,y){x=Math.round(x);y=Math.round(y);ctx.fillStyle='rgba(255,255,255,.9)';ctx.fillRect(x+4,y-2,4,2);ctx.fillRect(x+2,y,9,2);ctx.fillRect(x,y+2,14,3)}
+
+/* ---------- state ---------- */
+const CAPY2=spr([
+"....oyyyyyyo....","...oyyyyyywwo...","..oooooooooooo..",".dbdbbbbbbbbdbd.",".dbbbbbbbbbbbbd.",".dbbkbbbbbbkbbd.",".dbbbbbbbbbbbbd.",".dpbbbbbbbbbbpd.",".dbbbbnnnnbbbbd.",".dbbbbnkknbbbbd.","..dbbbbbbbbbbd..",".dbbbbbbbbbbbbd.","dbbbbbllllbbbbbd","dbbbbllllllbbbbd",".dbbdd....ddbbd."],
+{o:'#d9627f',y:'#ff9fbd',w:'#fffbe0',d:'#6e4528',b:'#b47a48',k:'#2b1d14',p:'#f3a08f',n:'#6a432a',l:'#d9a36c'});
+const PLAYERS=['李耘噜','叶炜噜'];
+const game={mode:'title',vs:false,lvl:1,goal:650,time:60,clover:false,rock:false,polish:false};
+let P=[],items=[],parts=[],floats=[],shake=0,paused=false,muted=false,offers=[];
+function mkPlayer(name,ox,img){return{name,ox,img,a:0,t:R(0,3),len:MINL,state:'swing',item:null,score:0,dyn:1,str:false,wheel:0}}
+
+function goalFor(n){let g=650;for(let i=2;i<=n;i++)g+=500+175*(i-1);return g}
+function genLevel(n){
+  items=[];const plan=[],add=(k,c)=>{for(let i=0;i<c;i++)plan.push(k)};
+  add('g3',1+(n>=2)+(n>=5));add('dia',n>=2?1+(n>=4):0);add('g2',3+Math.min(2,n>>1));add('r2',2+Math.min(3,n>>1));
+  add('bag',2+(n>2));add('r1',3+Math.min(3,n));add('yuzu',2);add('g1',4+(n>3));
+  for(const k of plan){const r=T[k].r,deep=k==='g3'||k==='dia';
+    for(let tries=0;tries<90;tries++){
+      const x=R(8+r,W-8-r),y=R(deep?110:62,H-4-r);
+      if(items.every(o=>Math.hypot(o.x-x,o.y-y)>o.r+r+4)){items.push({k,x,y,r,img:T[k].mk()});break}}}
+  const moles=[];for(let i=0;i<1+(n>=3)+(n>=5);i++)moles.push('mole');if(n>=2)for(let i=0;i<1+(n>=4);i++)moles.push('moled');
+  moles.forEach((k,i)=>items.push({k,x:R(20,W-20),y:72+((i*37+R(0,20))%120),r:6,vx:(Math.random()<.5?-1:1)*R(14,24)*(k==='moled'?1.3:1)}));
+}
+function moveMoles(dt){items.forEach(it=>{if(!it.vx)return;it.x+=it.vx*dt;if(it.x<10||it.x>W-10){it.vx*=-1;it.x=Math.max(10,Math.min(W-10,it.x))}})}
+const tip=(p,off=0)=>{const L=p.len+off;return [p.ox+Math.sin(p.a)*L,OY+Math.cos(p.a)*L]};
+
+/* ---------- sound ---------- */
+let ac=null;
+const SFX={shoot:[440,220,.08,'square'],grab:[180,110,.1,'square'],cash:[660,1320,.15,'square'],boom:[140,40,.35,'sawtooth'],squeak:[900,1500,.09,'square'],buy:[520,780,.12,'triangle'],end:[330,140,.45,'triangle']};
+function sfx(n){if(muted)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const S=SFX[n],o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
+  o.type=S[3];o.frequency.setValueAtTime(S[0],t);o.frequency.exponentialRampToValueAtTime(S[1],t+S[2]);g.gain.setValueAtTime(.06,t);g.gain.exponentialRampToValueAtTime(.001,t+S[2]);
+  o.connect(g).connect(ac.destination);o.start(t);o.stop(t+S[2]+.02)}catch(e){}}
+
+/* ---------- actions ---------- */
+function launch(p){if(game.mode!=='play'||!p||p.state!=='swing')return;p.state='shoot';sfx('shoot')}
+function burst(x,y,cols,n){for(let i=0;i<n;i++)parts.push({x,y,vx:R(-70,70),vy:R(-90,10),life:R(.3,.8),col:cols[i%cols.length]})}
+function float(p,txt,col){floats.push({x:Math.max(24,Math.min(W-24,p.ox+(game.vs?0:26))),y:30,txt,life:1.3,col})}
+function useDyn(p){
+  const it=p&&p.item;if(game.mode!=='play'||p.state!=='pull'||!it||p.dyn<=0)return;
+  p.dyn--;burst(it.x,it.y,['#ff6b4a','#ffd23f','#fff','#7a5a3a'],26);p.item=null;shake=.25;sfx('boom')}
+function collect(p,it){
+  const k=it.k;let v=T[k].v;
+  if(k[0]==='r'&&game.rock)v*=3;
+  if(k==='dia'&&game.polish)v=Math.round(v*1.5);
+  if(k==='moled'&&game.polish)v=902;
+  if(k==='bag'){const r=Math.random();
+    if(r<.15){p.dyn++;float(p,'TNT +1','#ff8a6a');sfx('buy');return}
+    if(r<.27){p.str=true;float(p,'POWER!','#9ff07a');sfx('buy');return}
+    v=Math.round(R(game.clover?200:30,game.clover?900:650)/5)*5}
+  p.score+=v;float(p,'+$'+v,v>=400?'#fff27a':'#ffffff');sfx(v>=100?'cash':'grab');
+  if(v>=400)burst(p.ox,OY,['#fff27a','#ffffff'],12)}
+
+function updatePlayer(p,dt){
+  if(p.state==='swing'){p.t+=dt;p.a=Math.sin(p.t*1.8)*1.22}
+  else if(p.state==='shoot'){
+    p.len+=160*dt;p.wheel-=dt*6;const [x,y]=tip(p);
+    if(x<2||x>W-2||y>H-2)p.state='pull';
+    else for(let i=0;i<items.length;i++){const it=items[i];
+      if(Math.hypot(it.x-x,it.y-y)<it.r+2){p.item=it;items.splice(i,1);p.state='pull';sfx(isMole(it.k)?'squeak':'grab');burst(x,y,['#fff'],4);break}}}
+  else{
+    const it=p.item,sp=it?Math.max(18,230/T[it.k].w)*(p.str?1.8:1):300;
+    p.len-=sp*dt;p.wheel+=dt*sp/12;
+    if(it){const [x,y]=tip(p,it.r+4);it.x=x;it.y=y}
+    if(p.len<=MINL){p.len=MINL;if(it)collect(p,it);p.item=null;p.state='swing'}}
+}
+function update(dt){
+  game.time-=dt;
+  if(game.time<=0){game.time=0;endRound();return}
+  P.forEach(p=>updatePlayer(p,dt))}
+function ambient(dt){
+  if(game.mode!=='play'&&game.mode!=='help')P.forEach(p=>{p.t+=dt;p.a=Math.sin(p.t*1.8)*1.22;p.len=MINL;p.state='swing';p.item=null});
+  if(!paused&&game.mode!=='help')moveMoles(dt);
+  clouds.forEach(c=>{c.x+=c.s*dt;if(c.x>W+4)c.x=-20});
+  if(Math.random()<dt*6){const g=items.filter(i=>i.k[0]==='g'||i.k==='dia');const it=g[(Math.random()*g.length)|0];
+    if(it)parts.push({x:it.x+R(-it.r,it.r)*.7,y:it.y+R(-it.r,it.r)*.7,vx:0,vy:0,life:.25,col:'#ffffff',still:1})}
+  parts.forEach(p=>{p.life-=dt;if(!p.still){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=220*dt}});parts=parts.filter(p=>p.life>0);
+  floats.forEach(f=>{f.life-=dt;f.y-=14*dt});floats=floats.filter(f=>f.life>0);
+  if(shake>0)shake-=dt}
+
+/* ---------- drawing ---------- */
+function drawWinch(p){
+  const x=p.ox;
+  ctx.fillStyle='#8f5a2e';ctx.fillRect(x-8,26,2,15);ctx.fillRect(x+6,26,2,15);ctx.fillRect(x-9,24,18,2);
+  ctx.fillStyle='#5a3a1e';ctx.fillRect(x-9,26,18,1);
+  ctx.fillStyle='#6b4423';for(let a=0;a<40;a++)ctx.fillRect(Math.round(x+Math.cos(a/40*6.283)*4),Math.round(32+Math.sin(a/40*6.283)*4),1,1);
+  ctx.fillStyle='#a8743f';for(let k=0;k<2;k++)for(let s=-3;s<=3;s++){const a=p.wheel+k*Math.PI/2;ctx.fillRect(Math.round(x+Math.cos(a)*s),Math.round(32+Math.sin(a)*s),1,1)}
+  ctx.fillStyle='#ffd23f';ctx.fillRect(x,32,1,1);
+  const iw=p.img.width||20,ih=p.img.height||30;ctx.drawImage(p.img,x-9-iw,42-ih+(p.state==='pull'?Math.round(Math.sin(performance.now()/90)):0))}
+function drawItem(it){
+  if(isMole(it.k)){const held=P.some(p=>p.item===it),f=held?0:(performance.now()/150|0)%2;ctx.save();ctx.translate(Math.round(it.x),Math.round(it.y));
+    if(it.vx<0)ctx.scale(-1,1);ctx.drawImage(MOLE[f],-6,-4);if(it.k==='moled')ctx.drawImage(DIA,4,-7);ctx.restore();return}
+  ctx.drawImage(it.img,Math.round(it.x-it.img.width/2),Math.round(it.y-it.img.height/2))}
+function drawClaw(p){
+  const s=Math.sin(p.a),c=Math.cos(p.a);ctx.fillStyle='#4a3a2a';
+  for(let i=0;i<p.len;i++)ctx.fillRect(Math.round(p.ox+s*i),Math.round(OY+c*i),1,1);
+  if(p.item)drawItem(p.item);
+  const [tx,ty]=tip(p);
+  ctx.save();ctx.translate(Math.round(tx),Math.round(ty));ctx.rotate(-p.a);ctx.drawImage(p.item?CLAW_C:CLAW_O,-4,-1);ctx.restore()}
+function draw(){
+  ctx.save();
+  if(shake>0)ctx.translate(Math.round(R(-2,2)),Math.round(R(-2,2)));
+  ctx.drawImage(bg,0,0);
+  clouds.forEach(c=>cloud(c.x,c.y));
+  items.forEach(drawItem);
+  P.forEach(drawWinch);P.forEach(drawClaw);
+  if(game.vs&&game.mode==='play'){ctx.fillStyle='rgba(255,255,255,.18)';for(let y=46;y<H;y+=6)ctx.fillRect(160,y,1,3)}
+  parts.forEach(p=>{ctx.fillStyle=p.col;ctx.fillRect(Math.round(p.x),Math.round(p.y),p.still?1:2,p.still?1:2)});
+  ctx.font='8px "Press Start 2P",monospace';ctx.textAlign='center';
+  floats.forEach(f=>{const x=Math.round(f.x),y=Math.round(f.y);ctx.fillStyle='#3a2412';ctx.fillText(f.txt,x+1,y+1);ctx.fillStyle=f.col;ctx.fillText(f.txt,x,y)});
+  ctx.restore()}
+function setPill(i,l,v){$('l'+i).textContent=l;$('v'+i).textContent=v}
+function hud(){
+  const t=String(Math.ceil(game.time)),p0=P[0],p1=P[1];
+  if(game.vs){setPill(1,PLAYERS[0],'$'+(p0?p0.score:0));setPill(2,'时间 Time',t);setPill(3,PLAYERS[1],'$'+(p1?p1.score:0))}
+  else{setPill(1,'金币 Coins','$'+(p0?p0.score:0));setPill(2,'第 '+game.lvl+' 关目标','$'+game.goal);setPill(3,'时间 Time',t)}
+  const warn=game.mode==='play'&&game.time<10;
+  $('pill2').classList.toggle('warn',warn&&game.vs);$('pill3').classList.toggle('warn',warn&&!game.vs);
+  [0,1].forEach(i=>{const p=P[i],b=$('dyn'+i);if(!p){b.hidden=true;return}b.hidden=false;
+    $('dn'+i).textContent=p.dyn;$('dp'+i).textContent=game.vs?p.name+' ':'';
+    b.disabled=!(game.mode==='play'&&p.state==='pull'&&p.item&&p.dyn>0)})}
+
+/* ---------- screens ---------- */
+const best=p=>{try{return +localStorage.getItem('luluGold:'+p)||0}catch(e){return 0}};
+const setBest=(p,v)=>{try{localStorage.setItem('luluGold:'+p,v)}catch(e){}};
+/* Valley wallet: shared key the Lulu Valley game reads (same origin, e.g. GitHub Pages) */
+const WKEY=p=>'luluValley:wallet:'+p;
+const wallet=p=>{try{return +localStorage.getItem(WKEY(p))||0}catch(e){return 0}};
+const deposit=(p,v)=>{const t=wallet(p)+v;try{localStorage.setItem(WKEY(p),t)}catch(e){}return t};
+function report(p,total){try{if(window.parent!==window)window.parent.postMessage({source:'lulu-gold-rush',type:'deposit',player:p.name,coins:p.score,level:game.lvl,mode:game.vs?'versus':'solo',wallet:total},'*')}catch(e){}}
+const num=v=>'<span class="num">$'+v+'</span>';
+const ov=$('ov');
+function show(html){ov.innerHTML='<div class="panel">'+html+'</div>';ov.classList.add('on');const b=ov.querySelector('button');if(b)b.focus({preventScroll:true})}
+function hide(){ov.classList.remove('on');ov.innerHTML=''}
+function setHint(){$('hint').textContent=game.vs?'李耘噜：点左半边或 S 放钩子，W 炸药 · 叶炜噜：点右半边或 ↓ 放钩子，↑ 炸药':'点画面或按空格 / ↓ 放钩子，↑ 用炸药'}
+function showTitle(){
+  game.mode='title';
+  show('<h2>Lulu Gold Rush</h2><p class="kai">把金子、钻石和柚子捞上来！越重的东西收得越慢，石头不值钱，小鼹鼠会到处乱跑。</p>'
+   +'<p class="small kai">单人闯关 Solo</p><div class="row" style="margin-top:4px">'+PLAYERS.map(p=>'<button data-p="'+p+'">'+p+' 出发</button>').join('')+'</div>'
+   +'<p class="small kai" style="margin-top:12px">双人比赛 Versus · 同一块屏幕，60 秒比谁捞得多</p><div class="row" style="margin-top:4px"><button data-act="vs">两个噜一起比赛</button></div>'
+   +'<p class="small kai" style="margin-top:12px">最高纪录：'+PLAYERS.map(p=>p+' '+num(best(p))).join(' · ')+'<br>山谷钱包：'+PLAYERS.map(p=>p+' '+num(wallet(p))).join(' · ')+'</p>'
+   +'<div class="row"><button class="ghost" data-act="help">玩法说明</button></div>')}
+let prevMode='title';
+function showHelp(){if(game.mode!=='title'&&game.mode!=='play')return;prevMode=game.mode;game.mode='help';
+  show('<h2>How to play</h2><div class="keys kai">'
+   +'<div><b>目标</b>钩子会来回摆，看准时机放下去，把地下的宝贝抓上来换成金币。单人闯关每关 60 秒，攒够目标金币就进下一关（目标是累计的）。</div>'
+   +'<div><b>单人操作</b>点画面、空格或 ↓ 放钩子；正在往回拉的时候按 TNT 按钮或 ↑ 把抓到的东西炸掉。</div>'
+   +'<div><b>双人比赛</b>李耘噜：点屏幕左半边或 S 放钩子，W 用炸药<br>叶炜噜：点屏幕右半边或 ↓ 放钩子，↑ 用炸药<br>60 秒抢同一片矿，谁捞得多谁赢；输的人要给对方种一棵最爱吃的菜。</div>'
+   +'<div><b>宝贝价格</b>小金块 $50 · 中金块 $150 · 大金块 $500（很重）<br>钻石 $600（很轻）· 柚子 $120<br>小石头 $15 · 大石头 $35（又重又不值钱）<br>神秘袋：可能是钱、一个 TNT，或者让收绳变快的大力效果<br>小鼹鼠 $2 · 抱着钻石的鼹鼠 $602（第 2 关开始出现，跑得快）</div>'
+   +'<div><b>越重越慢</b>东西越重，收绳越慢。不小心抓到大石头，用 TNT 炸掉能省好多时间。</div>'
+   +'<div><b>杂货铺</b>单人过关后小松鼠会卖东西：TNT、大力茶（收绳更快）、四叶草（神秘袋更值钱）、石头图鉴（石头价值 ×3）、钻石亮油（钻石价值 ×1.5）。买东西会花掉金币，而下一关目标是累计的，想清楚再买哦。</div>'
+   +'<div><b>山谷钱包</b>每局结束，捞到的金币会存进各自的山谷钱包，以后在噜噜山谷里用。</div>'
+   +'</div><div class="row"><button data-act="closehelp">好的，开捞！</button></div>')}
+function closeHelp(){if(prevMode==='play'){hide();game.mode='play';cv.focus({preventScroll:true})}else showTitle()}
+function resetFlags(){Object.assign(game,{clover:false,rock:false,polish:false});P.forEach(p=>p.str=false)}
+function startSolo(name){game.vs=false;game.lvl=1;P=[mkPlayer(name,OX,name===PLAYERS[0]?LI_IMG:YE_IMG)];resetFlags();setHint();startLevel()}
+function startVs(){game.vs=true;game.lvl=3;P=[mkPlayer(PLAYERS[0],100,LI_IMG),mkPlayer(PLAYERS[1],220,YE_IMG)];resetFlags();setHint();startLevel()}
+function startLevel(){buildBg();game.goal=goalFor(game.lvl);game.time=60;genLevel(game.lvl);
+  P.forEach(p=>{p.len=MINL;p.state='swing';p.item=null});parts=[];floats=[];hide();game.mode='play';cv.focus({preventScroll:true})}
+function endRound(){
+  game.mode='between';P.forEach(p=>p.item=null);
+  if(game.vs){resetFlags();return vsOver()}
+  resetFlags();
+  if(P[0].score>=game.goal){sfx('cash');openShop()}else gameOver()}
+
+const SHOP=[
+  {n:'TNT 炸药',d:'拉到石头时一键炸掉，省时间',p:l=>10+l*8,f:()=>P[0].dyn++},
+  {n:'Power Tea 大力茶',d:'下一关收绳速度更快',p:l=>60+l*30,f:()=>P[0].str=true},
+  {n:'Clover 四叶草',d:'下一关神秘袋更值钱',p:l=>30+l*15,f:()=>game.clover=true},
+  {n:'Rock Book 石头图鉴',d:'下一关石头价值 ×3',p:l=>20+l*10,f:()=>game.rock=true},
+  {n:'Diamond Polish 钻石亮油',d:'下一关钻石价值 ×1.5',p:l=>80+l*30,f:()=>game.polish=true}
+];
+function openShop(){offers=[...SHOP].sort(()=>Math.random()-.5).slice(0,3).map(s=>({...s,price:s.p(game.lvl),sold:false}));renderShop()}
+function renderShop(){
+  const p=P[0];
+  show('<h2>Level '+game.lvl+' clear!</h2><p class="kai">'+p.name+' 的钱包 '+num(p.score)+'</p>'
+   +'<p class="small kai">杂货铺的小松鼠在卖东西，买了会花掉金币（下一关目标是累计 '+num(goalFor(game.lvl+1))+'）</p>'
+   +'<div class="shop">'+offers.map((o,i)=>'<div class="item"><div><b>'+o.n+'</b><span class="kai">'+o.d+'</span></div>'
+     +'<button data-buy="'+i+'"'+(o.sold||p.score<o.price?' disabled':'')+'>'+(o.sold?'已买':'$'+o.price)+'</button></div>').join('')+'</div>'
+   +'<div class="row"><button data-act="next">Next 下一关</button></div>')}
+function buy(i){const o=offers[i],p=P[0];if(!o||o.sold||p.score<o.price)return;p.score-=o.price;o.f();o.sold=true;sfx('buy');renderShop()}
+function gameOver(){
+  const p=P[0];game.mode='over';sfx('end');
+  const total=deposit(p.name,p.score);report(p,total);
+  const b=best(p.name),nb=p.score>b;if(nb)setBest(p.name,p.score);
+  show('<h2>Time\'s up</h2><p class="kai">'+(nb?'新纪录！':'差一点点～')+'第 '+game.lvl+' 关目标 '+num(game.goal)+'，'+p.name+' 捞到了 '+num(p.score)+'</p>'
+   +'<p class="kai">金币已存进山谷钱包 <span class="num">+$'+p.score+'</span>，现在共 '+num(total)+'</p>'
+   +'<p class="small kai">'+p.name+' 的最高纪录 '+num(Math.max(b,p.score))+'</p>'
+   +'<div class="row"><button data-act="again">再来一次</button><button class="ghost" data-act="title">回到首页</button></div>')}
+function vsOver(){
+  game.mode='over';sfx('cash');
+  const [a,b]=P,tot=P.map(p=>{const t=deposit(p.name,p.score);report(p,t);if(p.score>best(p.name))setBest(p.name,p.score);return t});
+  const head=a.score===b.score?'平局！':(a.score>b.score?a.name:b.name)+' 赢啦！';
+  const lose=a.score===b.score?'两个噜一样厉害，今晚一起做饭吧。':(a.score>b.score?b.name:a.name)+' 要去给对方种一棵最爱吃的菜哦。';
+  show('<h2>'+head+'</h2>'
+   +'<div class="shop">'+P.map((p,i)=>'<div class="item"><div><b>'+p.name+'</b><span class="kai">山谷钱包现在共 '+num(tot[i])+'</span></div><span class="num">$'+p.score+'</span></div>').join('')+'</div>'
+   +'<p class="kai" style="margin-top:10px">'+lose+'</p>'
+   +'<div class="row"><button data-act="rematch">再比一局</button><button class="ghost" data-act="title">回到首页</button></div>')}
+
+/* ---------- input ---------- */
+ov.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.p)startSolo(b.dataset.p);
+  else if(b.dataset.buy!==undefined)buy(+b.dataset.buy);
+  else if(b.dataset.act==='next'){game.lvl++;startLevel()}
+  else if(b.dataset.act==='again')startSolo(P[0].name);
+  else if(b.dataset.act==='vs'||b.dataset.act==='rematch')startVs();
+  else if(b.dataset.act==='title')showTitle();
+  else if(b.dataset.act==='help')showHelp();
+  else if(b.dataset.act==='closehelp')closeHelp()});
+$('helpBtn').addEventListener('click',showHelp);
+cv.addEventListener('pointerdown',e=>{e.preventDefault();if(!game.vs)return launch(P[0]);
+  const r=cv.getBoundingClientRect();launch(P[e.clientX-r.left<r.width/2?0:1])});
+cv.tabIndex=0;
+$('dyn0').addEventListener('click',()=>useDyn(P[0]));
+$('dyn1').addEventListener('click',()=>useDyn(P[1]));
+$('muteBtn').addEventListener('click',e=>{muted=!muted;e.currentTarget.textContent=muted?'Sound off':'Sound on';e.currentTarget.setAttribute('aria-pressed',muted)});
+addEventListener('keydown',e=>{if(game.mode!=='play')return;
+  const k=e.key.length===1?e.key.toLowerCase():e.key,second=game.vs?P[1]:P[0];
+  if(k==='s'){e.preventDefault();launch(P[0])}
+  else if(k==='w'){e.preventDefault();useDyn(P[0])}
+  else if(k===' '&&!game.vs){e.preventDefault();launch(P[0])}
+  else if(k==='ArrowDown'){e.preventDefault();launch(second)}
+  else if(k==='ArrowUp'){e.preventDefault();useDyn(second)}});
+document.addEventListener('visibilitychange',()=>{paused=document.hidden});
+
+/* ---------- loop ---------- */
+let last=0;
+function frame(ts){const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
+  if(!paused&&game.mode==='play')update(dt);
+  ambient(dt);draw();hud();requestAnimationFrame(frame)}
+P=[mkPlayer(PLAYERS[0],100,LI_IMG),mkPlayer(PLAYERS[1],220,YE_IMG)];game.vs=true;
+buildBg();genLevel(3);showTitle();requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
