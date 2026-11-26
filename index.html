@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lulu Valley Arcade</title>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#bfe9ff;--grass:#a6e38e;--wood:#d39552;--deep:#5a3a1e;--cream:#fff7e6;--gold:#ffd23f;--orange:#ffa630}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(var(--sky) 0 180px,var(--grass) 180px);color:#2b2118;font:16px/1.5 "Pixelify Sans","PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:760px;margin:auto;padding:28px max(4vw,14px) 40px}
+h1{font:700 clamp(36px,8vw,56px)/1.05 "Pixelify Sans",sans-serif;margin:0;text-shadow:3px 3px 0 var(--gold)}
+.kai{font-family:"KaiTi","STKaiti","Kaiti SC",serif}
+.sub{font-size:19px;margin:6px 0 22px}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+a.card{display:block;text-decoration:none;color:inherit;background:var(--wood);border:4px solid var(--deep);border-radius:8px;padding:10px;box-shadow:0 6px 0 var(--deep);transition:transform .15s}
+a.card:hover,a.card:focus-visible{transform:translateY(-3px)}
+a.card:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.in{background:var(--cream);border:2px solid var(--deep);border-radius:4px;padding:14px}
+.in h2{font:700 26px/1.1 "Pixelify Sans",sans-serif;margin:0}
+.in p{margin:6px 0 0}
+.tag{display:inline-block;margin-top:10px;background:var(--gold);border:2px solid var(--deep);border-radius:4px;padding:2px 10px;font-weight:700}
+.card.b .tag{background:var(--orange)}
+.note{font-size:14px;margin-top:22px;opacity:.85}
+@media(prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Lulu Valley Arcade</h1>
+  <p class="sub kai">噜噜山谷小游戏机 · 李耘噜和叶炜噜的游乐场</p>
+  <div class="games">
+    <a class="card" href="minigames/gold-rush/">
+      <div class="in"><h2>Lulu Gold Rush</h2><p class="kai">捞金子：看准时机放下钩子，把金块、钻石和柚子捞上来。单人闯关，也能两个人同屏比赛。</p><span class="tag">开始捞金子</span></div>
+    </a>
+    <a class="card b" href="minigames/adventure/">
+      <div class="in"><h2>Lulu Adventure</h2><p class="kai">橘子炮大冒险：一路打小怪、捡金币，走到噜噜小屋。手机单人，电脑上可以双人合作。</p><span class="tag">出发冒险</span></div>
+    </a>
+  </div>
+  <p class="note kai">噜噜山谷本体还在建设中。所有小游戏的金币都会存进各自的山谷钱包。</p>
+</main>
+</body>
+</html>
