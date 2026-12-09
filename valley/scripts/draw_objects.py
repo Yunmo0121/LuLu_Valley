@@ -258,24 +258,26 @@ def rock(name, seed=21):
 
 
 def flowers(name, colors, seed):
-    w, h = 26, 20
+    """A clump of daisies over a few leaves, big enough to read at a glance."""
+    w, h = 34, 22
     art = Art(w, h)
+    leaf = [hexc("#9bdb5a"), hexc("#6fbf4f"), hexc("#4a9a45")]
+    for k in range(14):
+        cx, cy = 4 + h2(k, 1, seed) * 26, 12 + h2(k, 2, seed) * 7
+        for dx in range(-2, 3):
+            for dy in range(-1, 2):
+                if abs(dx) + abs(dy) < 3:
+                    art.px(cx + dx, cy + dy, leaf[1 if dy < 1 else 2] if dx > -2 else leaf[0])
+    petals = [(-1, -1), (0, -2), (1, -1), (2, 0), (1, 1), (0, 2), (-1, 1), (-2, 0), (-1, 0), (1, 0), (0, -1), (0, 1)]
     for k in range(6):
-        x = 4 + h2(k, 1, seed) * 18
-        y = 6 + h2(k, 2, seed) * 10
-        art.px(x, y + 1, STEM)
-        art.px(x, y + 2, STEM)
+        cx = 5 + h2(k, 3, seed) * 24
+        cy = 4 + h2(k, 4, seed) * 9
         c = colors[k % len(colors)]
-        for ox, oy in ((0, -1), (-1, 0), (1, 0), (0, 1)):
-            art.px(x + ox, y + oy - 1, c)
-        art.px(x, y - 1, hexc("#ffcf3a"))
-    for x in range(3, 24):
-        if h2(x, 0, seed) < 0.6:
-            art.px(x, h - 3, hexc("#7cc653"))
-            art.px(x, h - 4 - int(h2(x, 1, seed) * 2), hexc("#a8e061"))
+        for dx, dy in petals:
+            art.px(cx + dx, cy + dy, c)
+        art.px(cx, cy, hexc("#ffcf3a"))
     art.outline(hexc("#4e7a3a"))
     return art.trim_save(name)
-
 
 # ---------- buildings and props (front-facing, light from the top left) ----------
 
@@ -772,7 +774,7 @@ if __name__ == "__main__":
         "mailbox": lambda: mailbox("mailbox"),
         "tree_round": lambda: round_tree("tree_round", seed=1),
         "tree_fruit": lambda: round_tree("tree_fruit", seed=2, fruit=(hexc("#ff5a4f"), hexc("#ffd0c4"))),
-        "tree_cherry": lambda: round_tree("tree_cherry", CHERRY, seed=6),
+        "tree_cherry": lambda: round_tree("tree_cherry", CHERRY, seed=6, size=1.3),
         "tree_pine": lambda: pine_tree("tree_pine"),
         "cherry_swing": lambda: cherry_swing("cherry_swing"),
         "bush": lambda: bush("bush"),

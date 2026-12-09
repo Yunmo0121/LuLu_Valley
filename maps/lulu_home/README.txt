@@ -5,13 +5,14 @@
 
 文件说明
 - lulu_home.tmx        地图本体，48×32 格，正交（斜上方俯视），每格 32×32
-- lulu_ground.tsx/.png 地面格子：草地、带花草地、水、耕地、小路、山顶、草坡、远景
+- lulu_ground.tsx/.png 地面格子：草地、带花草地、水、耕地、小路、山顶、草坡、远景、石崖
                        （游戏里的地面是代码按这些格子重新画的，这里的颜色只用来看位置）
 - lulu_objects.tsx     物件图片集合，图片在 objects/，由 valley/scripts/draw_objects.py 生成
 
 地面格子
-- 山顶 hill、草坡 slope、远景 far、水 water：不能走
-- 草坡画在山顶下面，两格高最好看；远景放在地图最上面，游戏里画成天空和远山
+- 山顶 hill、草坡 slope、石崖 cliff、远景 far、水 water：不能走
+- 草坡和石崖都画在山顶下面，两格高最好看；石崖只用在一两处，其余用草坡
+- 远景放在地图最上面，游戏里画成天空和远山
 
 图层
 - Ground   地面（Tile Layer）
