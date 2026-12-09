@@ -1,11 +1,38 @@
-import type { Tile } from './iso';
+import type { Tile } from './grid';
 import type { Area, ValleyMap } from './tmx';
 
-// Logic areas are in Tiled's object pixels; one tile is tileHeight on both axes.
-function inArea(map: ValleyMap, a: Area, tx: number, ty: number): boolean {
-  const x = tx * map.tileHeight;
+// Things you can walk over or that are just scenery on the ground.
+const WALK_THROUGH = ['bridge', 'dock', 'picnic', 'lily', 'flowers', 'stone_step'];
+
+const inArea = (map: ValleyMap, a: Area, tx: number, ty: number) => {
+  const x = tx * map.tileWidth;
   const y = ty * map.tileHeight;
   return x >= a.x && x < a.x + a.width && y >= a.y && y < a.y + a.height;
+};
+
+const solidCache = new WeakMap<ValleyMap, Set<number>>();
+
+// Each standing object blocks the strip of ground under its base, and Logic
+// "block" areas mark bigger footprints such as the house. Worked out once per map.
+function solids(map: ValleyMap): Set<number> {
+  let set = solidCache.get(map);
+  if (set) return set;
+  set = new Set();
+  const mark = (x0: number, y0: number, x1: number, y1: number) => {
+    for (let y = Math.floor(y0 / map.tileHeight); y <= Math.floor((y1 - 1) / map.tileHeight); y++) {
+      for (let x = Math.floor(x0 / map.tileWidth); x <= Math.floor((x1 - 1) / map.tileWidth); x++) {
+        set!.add(y * map.width + x);
+      }
+    }
+  };
+  for (const o of map.objects) {
+    if (WALK_THROUGH.some((n) => o.name.startsWith(n))) continue;
+    const half = Math.max(8, o.width * 0.25);
+    mark(o.x - half, o.y - 10, o.x + half, o.y);
+  }
+  for (const a of map.areas) if (a.type === 'block') mark(a.x, a.y, a.x + a.width, a.y + a.height);
+  solidCache.set(map, set);
+  return set;
 }
 
 export function blocked(map: ValleyMap, { tx, ty }: Tile): boolean {
@@ -13,6 +40,7 @@ export function blocked(map: ValleyMap, { tx, ty }: Tile): boolean {
   const y = Math.floor(ty);
   if (x < 0 || y < 0 || x >= map.width || y >= map.height) return true;
   if (map.areas.some((a) => a.type === 'walkable' && inArea(map, a, tx, ty))) return false;
+  if (solids(map).has(y * map.width + x)) return true;
   return map.tiles.get(map.ground[y * map.width + x])?.collides ?? false;
 }
 

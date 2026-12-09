@@ -14,7 +14,7 @@ const farms: Farm[] = [
 describe('farmsFrom', () => {
   it('converts Tiled farm areas to tile rectangles', () => {
     const area = { name: 'farm_li', type: 'farm', x: 704, y: 384, width: 96, height: 64, props: { owner: 'li' } };
-    expect(farmsFrom([area], 32)).toEqual([farms[0]]);
+    expect(farmsFrom([area], { width: 48, height: 32, tileWidth: 32, tileHeight: 32 })).toEqual([farms[0]]);
   });
 });
 

@@ -1,5 +1,6 @@
 import { cropStage, readyAt } from './crops';
 import type { Crop, FarmState, Player, PlayerId } from './types';
+import type { Grid } from '../map/grid';
 import type { Area } from '../map/tmx';
 
 export interface Farm {
@@ -21,15 +22,15 @@ export const emptyFarm = (): FarmState => ({ plots: {}, bag: { li: {}, ye: {} } 
 
 export const plotKey = (x: number, y: number) => `${x},${y}`;
 
-export function farmsFrom(areas: Area[], tileHeight: number): Farm[] {
+export function farmsFrom(areas: Area[], g: Grid): Farm[] {
   return areas
     .filter((a) => a.type === 'farm')
     .map((a) => ({
       owner: a.props.owner as PlayerId,
-      x: a.x / tileHeight,
-      y: a.y / tileHeight,
-      width: a.width / tileHeight,
-      height: a.height / tileHeight,
+      x: a.x / g.tileWidth,
+      y: a.y / g.tileHeight,
+      width: a.width / g.tileWidth,
+      height: a.height / g.tileHeight,
     }));
 }
 

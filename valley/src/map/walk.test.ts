@@ -6,7 +6,7 @@ import { blocked, findPath, move } from './walk';
 const map: ValleyMap = {
   width: 3,
   height: 3,
-  tileWidth: 64,
+  tileWidth: 32,
   tileHeight: 32,
   ground: [1, 2, 1, 1, 2, 1, 1, 2, 1],
   tiles: new Map([
@@ -28,6 +28,29 @@ describe('blocked', () => {
 
   it('lets you cross water on a walkable area', () => {
     expect(blocked(map, { tx: 1.5, ty: 0.5 })).toBe(false);
+  });
+});
+
+describe('blocked by objects', () => {
+  const world: ValleyMap = {
+    ...map,
+    ground: [1, 1, 1, 1, 1, 1, 1, 1, 1],
+    objects: [
+      { name: 'rock', gid: 3, x: 16, y: 96, width: 30, height: 20 },
+      { name: 'flowers_pink', gid: 4, x: 80, y: 96, width: 20, height: 14 },
+    ],
+    areas: [{ name: 'house', type: 'block', x: 64, y: 0, width: 32, height: 64, props: {} }],
+  };
+
+  it('blocks the ground under a standing object but not under flowers', () => {
+    expect(blocked(world, { tx: 0.5, ty: 2.5 })).toBe(true);
+    expect(blocked(world, { tx: 0.5, ty: 1.5 })).toBe(false);
+    expect(blocked(world, { tx: 2.5, ty: 2.5 })).toBe(false);
+  });
+
+  it('blocks Logic block areas', () => {
+    expect(blocked(world, { tx: 2.5, ty: 0.5 })).toBe(true);
+    expect(blocked(world, { tx: 2.5, ty: 1.5 })).toBe(true);
   });
 });
 

@@ -9,13 +9,13 @@ const map = parseMap(tmx, { 'lulu_ground.tsx': groundTsx, 'lulu_objects.tsx': ob
 
 describe('parseMap on the home map', () => {
   it('reads the grid and ground layer', () => {
-    expect(map).toMatchObject({ width: 30, height: 30, tileWidth: 64, tileHeight: 32 });
-    expect(map.ground).toHaveLength(900);
+    expect(map).toMatchObject({ width: 48, height: 32, tileWidth: 32, tileHeight: 32 });
+    expect(map.ground).toHaveLength(48 * 32);
   });
 
-  it('marks water tiles as blocking', () => {
-    const water = [...map.tiles.values()].filter((t) => t.collides).map((t) => t.kind);
-    expect(water.sort()).toEqual(['water', 'water_wave']);
+  it('marks water, hills and the far view as blocking', () => {
+    const solid = [...map.tiles.values()].filter((t) => t.collides).map((t) => t.kind);
+    expect(solid.sort()).toEqual(['far', 'hill', 'slope', 'water']);
   });
 
   it('resolves object gids to their images', () => {
