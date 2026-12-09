@@ -1,10 +1,10 @@
 import Phaser from 'phaser';
 import { setupHud } from './hud';
 import { speedFrom } from './logic/clock';
-import { lookFrom } from './look/pick';
+import look from './data/look.json';
 import { ValleyScene } from './scenes/ValleyScene';
 
-const scene = new ValleyScene(speedFrom(location.search), localStorage, lookFrom(location.search));
+const scene = new ValleyScene(speedFrom(location.search), localStorage, look);
 setupHud((id) => scene.switchTo(id));
 
 new Phaser.Game({

@@ -1,0 +1,13 @@
+{
+  "grass": ["#c9f08e", "#9edd78", "#76c76a", "#58a95c"],
+  "flowers": ["#ffffff", "#ffd84d", "#ff9cc2", "#ff8f9c"],
+  "water": ["#f4fffb", "#a3efe2", "#62d4d6", "#3aafc4"],
+  "sand": ["#fff0c2", "#f0d494"],
+  "soil": ["#c28050", "#a2633a", "#7d4a2a"],
+  "path": ["#fff1cf", "#f4dba8", "#dcbb80"],
+  "cliff": ["#58a95c", "#d39a63", "#b07a48", "#b0a6b4", "#8e8597"],
+  "lake": "#3fb5c6",
+  "shadow": "#2f6a4c",
+  "objects": { "saturation": 1.08, "brightness": 1.02, "warmth": 4 },
+  "vignette": 0.22
+}

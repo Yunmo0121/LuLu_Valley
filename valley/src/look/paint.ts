@@ -95,10 +95,11 @@ export function paintGround(map: ValleyMap, look: Look): Painting {
 
     if (groups[i] === 'water') {
       const shore = near(x, y, fx, fy, (g) => g !== 'water' && g !== 'edge');
-      const deep = Math.min(shore, depth[i] - 0.5 + Math.min(fx, fy, 1 - fx, 1 - fy)) + (d - 0.5) * 0.18;
+      const ripple = (valueNoise(px / 24, py / 12) - 0.5) * 1.2;
+      const deep = Math.min(shore, depth[i] - 0.5 + Math.min(fx, fy, 1 - fx, 1 - fy) + ripple) + (d - 0.5) * 0.18;
       if (deep < 0.07) return c.water[0];
       if (hash(px >> 3, py) < 0.025 && py % 3 === 0) return c.water[0];
-      return c.water[deep < 0.3 ? 1 : deep < 1.1 ? 2 : 3];
+      return c.water[deep < 0.3 ? 1 : deep < 1.5 ? 2 : 3];
     }
 
     const wet = near(x, y, fx, fy, (g) => g === 'water');
@@ -117,8 +118,9 @@ export function paintGround(map: ValleyMap, look: Look): Painting {
       return h > 0.97 ? c.path[0] : c.path[1];
     }
 
-    const patches = valueNoise(tx * 0.8, ty * 0.8) * 0.75 + valueNoise(tx * 3, ty * 3) * 0.25;
-    const shade = kind === 'grass_dark' || kind === 'cliff_top' ? 0.6 : 0;
+    // Noise in screen space gives soft, organic patches; in tile space they came out as diamonds.
+    const patches = valueNoise(px / 56, py / 28) * 0.7 + valueNoise(px / 14, py / 8) * 0.3;
+    const shade = kind === 'cliff_top' ? 0.6 : 0;
     const tone = Math.min(2, Math.max(0, Math.floor(patches * 3 + shade + (d - 0.5) * 0.5)));
     if (hash(px, py) < 0.02) return c.grass[3];
     if (hash(px, py + 1) < 0.02) return c.grass[0];
