@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.11.0" orientation="isometric" renderorder="right-down" width="30" height="30" tilewidth="64" tileheight="32" infinite="0" nextlayerid="5" nextobjectid="128">
+ <properties><property name="name" value="噜噜家 Lulu Home"/></properties>
+ <tileset firstgid="1" source="lulu_ground.tsx"/>
+ <tileset firstgid="9" source="lulu_objects.tsx"/>
+ <layer id="1" name="Ground" width="30" height="30">
+  <data encoding="csv">
+2,1,1,1,1,2,1,1,1,1,2,1,1,1,1,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,
+1,3,1,1,1,1,2,1,1,1,1,2,1,1,1,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,
+1,1,2,1,1,1,1,2,1,1,1,1,2,1,1,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,
+1,1,1,2,1,1,1,1,2,1,1,1,1,2,1,1,1,1,2,1,5,1,1,2,1,1,1,1,2,1,
+1,1,1,1,2,1,1,1,1,3,1,1,1,1,2,1,1,1,1,4,4,4,1,1,2,1,1,1,1,2,
+2,1,1,1,1,2,1,1,1,1,2,1,1,1,1,2,1,1,1,4,4,1,1,1,1,3,1,1,1,1,
+1,2,1,1,1,1,2,1,1,1,1,2,1,1,1,1,2,1,4,5,4,2,1,1,1,1,3,1,1,1,
+1,1,2,1,1,1,1,2,1,1,1,1,2,1,1,1,3,2,4,4,1,1,2,1,1,1,1,2,1,1,
+1,1,1,2,1,1,1,1,2,1,1,1,1,2,1,1,1,4,4,4,1,1,3,2,1,1,1,1,2,1,
+1,1,1,1,2,1,1,1,1,2,1,1,1,1,2,1,4,4,5,2,3,1,1,1,2,1,1,1,1,2,
+2,1,1,1,1,2,1,1,1,1,2,1,1,1,3,4,4,4,1,1,2,1,1,1,1,2,1,1,1,1,
+1,2,1,1,1,1,2,1,1,1,1,2,1,1,1,5,4,1,1,1,1,2,1,1,1,1,2,1,1,1,
+1,1,2,1,1,1,7,7,7,7,7,7,7,7,4,4,4,7,7,7,7,1,6,6,6,1,1,2,1,1,
+1,1,1,2,1,1,1,1,3,1,1,1,1,2,4,4,1,1,2,1,7,1,6,6,6,1,1,1,2,1,
+1,1,1,3,2,1,1,1,1,2,1,1,3,4,5,4,1,1,1,2,7,1,1,1,2,1,1,1,1,2,
+2,1,1,1,1,2,1,1,1,1,2,1,1,4,4,2,3,1,1,1,7,1,6,6,6,2,1,1,1,1,
+1,2,1,1,1,1,2,3,1,1,1,2,4,4,4,1,2,1,1,1,7,2,6,6,6,1,2,1,1,1,
+1,1,3,1,1,1,1,2,1,1,1,1,4,5,1,1,1,2,1,1,7,1,2,1,1,1,1,2,1,1,
+1,1,1,2,1,1,1,1,2,1,1,4,4,4,3,1,1,1,2,1,7,1,1,2,1,1,1,1,2,1,
+1,3,1,1,2,3,1,3,1,2,1,4,4,1,2,1,1,1,1,2,7,1,1,1,2,1,1,1,1,2,
+2,1,1,1,1,2,1,1,1,1,4,4,1,1,3,2,1,1,1,3,7,1,3,1,1,2,1,1,1,1,
+1,2,1,1,1,1,2,5,4,4,4,4,1,1,1,1,2,1,1,1,7,2,1,1,1,1,2,1,1,1,
+1,1,2,1,1,1,1,4,4,5,4,4,2,1,1,1,1,2,1,1,7,7,7,7,7,1,1,2,1,1,
+1,1,1,2,1,1,4,4,4,4,4,5,4,2,1,1,1,1,2,1,3,1,1,2,1,1,1,1,2,1,
+3,1,1,1,2,1,1,4,4,4,4,4,1,1,2,1,1,1,1,2,1,1,1,1,2,1,1,1,1,3,
+2,1,1,1,1,3,1,4,5,4,4,4,1,1,1,2,1,1,1,1,2,1,1,1,1,2,1,1,1,1,
+3,2,1,1,1,1,2,1,1,1,1,2,1,1,1,1,2,1,1,1,1,2,1,1,1,1,2,1,1,1,
+1,1,2,1,1,1,1,2,1,1,1,1,2,1,3,1,3,3,1,1,1,1,2,1,1,1,1,2,1,1,
+1,1,1,2,1,1,3,1,2,1,1,1,1,2,1,1,1,1,2,1,1,1,1,2,1,3,1,1,2,1,
+1,1,1,1,2,1,1,1,1,2,1,1,1,1,2,1,1,3,1,2,1,1,1,1,2,1,1,1,1,2
+</data>
+ </layer>
+ <objectgroup id="2" name="Decor">
+  <object id="1" name="flowers_pink" gid="15" x="151.4" y="176.0" width="22" height="26"/>
+  <object id="2" name="flowers_white" gid="16" x="64.3" y="295.7" width="22" height="26"/>
+  <object id="3" name="flowers_pink" gid="15" x="313.6" y="184.3" width="22" height="26"/>
+  <object id="4" name="flowers_pink" gid="15" x="139.2" y="393.9" width="22" height="26"/>
+  <object id="5" name="flowers_pink" gid="15" x="248.0" y="343.7" width="22" height="26"/>
+  <object id="6" name="flowers_white" gid="16" x="164.8" y="464.6" width="22" height="26"/>
+  <object id="7" name="flowers_pink" gid="15" x="246.1" y="443.5" width="22" height="26"/>
+  <object id="8" name="stone_step" gid="27" x="275.2" y="425.6" width="36" height="30"/>
+  <object id="9" name="flowers_white" gid="16" x="127.0" y="631.7" width="22" height="26"/>
+  <object id="10" name="stone_step" gid="27" x="339.2" y="425.6" width="36" height="30"/>
+  <object id="11" name="stone_step" gid="27" x="403.2" y="425.6" width="36" height="30"/>
+  <object id="12" name="lily" gid="21" x="256.0" y="755.2" width="32" height="32"/>
+  <object id="13" name="stone_step" gid="27" x="595.2" y="425.6" width="36" height="30"/>
+  <object id="14" name="flowers_white" gid="16" x="547.2" y="486.1" width="22" height="26"/>
+  <object id="15" name="flowers_white" gid="16" x="736.6" y="343.7" width="22" height="26"/>
+  <object id="16" name="lily" gid="21" x="294.4" y="825.6" width="32" height="32"/>
+  <object id="17" name="lily" gid="21" x="336.0" y="793.6" width="32" height="32"/>
+  <object id="18" name="stone_step" gid="27" x="672.0" y="464.0" width="36" height="30"/>
+  <object id="19" name="flowers_white" gid="16" x="326.7" y="835.8" width="22" height="26"/>
+  <object id="20" name="flowers_white" gid="16" x="726.1" y="448.3" width="22" height="26"/>
+  <object id="21" name="stone_step" gid="27" x="672.0" y="544.0" width="36" height="30"/>
+  <object id="22" name="stone_step" gid="27" x="672.0" y="627.2" width="36" height="30"/>
+  <object id="23" name="flowers_white" gid="16" x="850.6" y="504.0" width="22" height="26"/>
+  <object id="24" name="stone_step" gid="27" x="723.2" y="745.6" width="36" height="30"/>
+  <object id="25" name="flowers_white" gid="16" x="897.0" y="734.4" width="22" height="26"/>
+  <object id="26" name="flowers_white" gid="16" x="903.0" y="770.9" width="22" height="26"/>
+  <object id="27" name="flowers_pink" gid="15" x="891.8" y="805.8" width="22" height="26"/>
+ </objectgroup>
+ <objectgroup id="3" name="Objects">
+  <object id="28" name="tree_pine" gid="28" x="64.0" y="32.0" width="60" height="106"/>
+  <object id="29" name="tree_pine" gid="28" x="32.0" y="128.0" width="60" height="106"/>
+  <object id="30" name="tree_pine" gid="28" x="160.0" y="32.0" width="60" height="106"/>
+  <object id="31" name="tree_round" gid="29" x="32.0" y="256.0" width="60" height="98"/>
+  <object id="32" name="tree_round" gid="29" x="256.0" y="48.0" width="60" height="98"/>
+  <object id="33" name="tree_pine" gid="28" x="352.0" y="25.6" width="60" height="106"/>
+  <object id="34" name="tree_round" gid="29" x="320.0" y="192.0" width="60" height="98"/>
+  <object id="35" name="tree_pine" gid="28" x="448.0" y="80.0" width="60" height="106"/>
+  <object id="36" name="cherry_swing" gid="11" x="102.4" y="428.8" width="108" height="142"/>
+  <object id="37" name="fence_u" gid="13" x="96.0" y="454.4" width="72" height="36"/>
+  <object id="38" name="tree_pine" gid="28" x="544.0" y="32.0" width="60" height="106"/>
+  <object id="39" name="tree_pine" gid="28" x="32.0" y="544.0" width="60" height="106"/>
+  <object id="40" name="fence_u" gid="13" x="128.0" y="454.4" width="72" height="36"/>
+  <object id="41" name="house_home" gid="20" x="224.0" y="384.0" width="228" height="250"/>
+  <object id="42" name="fence_u" gid="13" x="160.0" y="454.4" width="72" height="36"/>
+  <object id="43" name="cliff" gid="12" x="512.0" y="128.0" width="72" height="88"/>
+  <object id="44" name="bush" gid="10" x="384.0" y="256.0" width="52" height="54"/>
+  <object id="45" name="mailbox" gid="22" x="243.2" y="416.0" width="32" height="66"/>
+  <object id="46" name="cliff" gid="12" x="544.0" y="128.0" width="72" height="88"/>
+  <object id="47" name="cliff" gid="12" x="576.0" y="128.0" width="72" height="88"/>
+  <object id="48" name="cliff" gid="12" x="608.0" y="128.0" width="72" height="88"/>
+  <object id="49" name="cliff" gid="12" x="640.0" y="128.0" width="72" height="88"/>
+  <object id="50" name="tree_pine" gid="28" x="736.0" y="32.0" width="60" height="106"/>
+  <object id="51" name="bush" gid="10" x="288.0" y="480.0" width="52" height="54"/>
+  <object id="52" name="bush" gid="10" x="128.0" y="640.0" width="52" height="54"/>
+  <object id="53" name="rock" gid="23" x="582.4" y="208.0" width="44" height="42"/>
+  <object id="54" name="waterfall" gid="30" x="672.0" y="128.0" width="72" height="88"/>
+  <object id="55" name="rock" gid="23" x="448.0" y="352.0" width="44" height="42"/>
+  <object id="56" name="cliff" gid="12" x="704.0" y="128.0" width="72" height="88"/>
+  <object id="57" name="cliff" gid="12" x="736.0" y="128.0" width="72" height="88"/>
+  <object id="58" name="fence_u" gid="13" x="704.0" y="160.0" width="72" height="36"/>
+  <object id="59" name="fence_v" gid="14" x="672.0" y="192.0" width="70" height="36"/>
+  <object id="60" name="rock" gid="23" x="684.8" y="192.0" width="44" height="42"/>
+  <object id="61" name="cliff" gid="12" x="768.0" y="128.0" width="72" height="88"/>
+  <object id="62" name="fence_u" gid="13" x="736.0" y="160.0" width="72" height="36"/>
+  <object id="63" name="fence_v" gid="14" x="672.0" y="224.0" width="70" height="36"/>
+  <object id="64" name="rock" gid="23" x="192.0" y="704.0" width="44" height="42"/>
+  <object id="65" name="rock" gid="23" x="368.0" y="531.2" width="44" height="42"/>
+  <object id="66" name="cliff" gid="12" x="800.0" y="128.0" width="72" height="88"/>
+  <object id="67" name="house_hill" gid="19" x="864.0" y="64.0" width="164" height="202"/>
+  <object id="68" name="fence_u" gid="13" x="768.0" y="160.0" width="72" height="36"/>
+  <object id="69" name="fence_v" gid="14" x="672.0" y="256.0" width="70" height="36"/>
+  <object id="70" name="cliff" gid="12" x="832.0" y="128.0" width="72" height="88"/>
+  <object id="71" name="bridge_u" gid="9" x="544.0" y="416.0" width="200" height="94"/>
+  <object id="72" name="fence_u" gid="13" x="800.0" y="160.0" width="72" height="36"/>
+  <object id="73" name="fence_v" gid="14" x="672.0" y="288.0" width="70" height="36"/>
+  <object id="74" name="tree_pine" gid="28" x="64.0" y="896.0" width="60" height="106"/>
+  <object id="75" name="tree_pine" gid="28" x="928.0" y="48.0" width="60" height="106"/>
+  <object id="76" name="cliff" gid="12" x="864.0" y="128.0" width="72" height="88"/>
+  <object id="77" name="fence_u" gid="13" x="832.0" y="160.0" width="72" height="36"/>
+  <object id="78" name="fence_v" gid="14" x="672.0" y="320.0" width="70" height="36"/>
+  <object id="79" name="cliff" gid="12" x="896.0" y="128.0" width="72" height="88"/>
+  <object id="80" name="fence_u" gid="13" x="704.0" y="320.0" width="72" height="36"/>
+  <object id="81" name="fence_u" gid="13" x="864.0" y="160.0" width="72" height="36"/>
+  <object id="82" name="sheep" gid="24" x="768.0" y="256.0" width="46" height="50"/>
+  <object id="83" name="rock" gid="23" x="569.6" y="454.4" width="44" height="42"/>
+  <object id="84" name="cliff" gid="12" x="928.0" y="128.0" width="72" height="88"/>
+  <object id="85" name="fence_u" gid="13" x="736.0" y="320.0" width="72" height="36"/>
+  <object id="86" name="fence_u" gid="13" x="896.0" y="160.0" width="72" height="36"/>
+  <object id="87" name="rock" gid="23" x="486.4" y="595.2" width="44" height="42"/>
+  <object id="88" name="cliff" gid="12" x="960.0" y="128.0" width="72" height="88"/>
+  <object id="89" name="fence_u" gid="13" x="768.0" y="320.0" width="72" height="36"/>
+  <object id="90" name="fence_u" gid="13" x="928.0" y="160.0" width="72" height="36"/>
+  <object id="91" name="sign_carrot" gid="25" x="691.2" y="416.0" width="40" height="78"/>
+  <object id="92" name="fence_u" gid="13" x="800.0" y="320.0" width="72" height="36"/>
+  <object id="93" name="fence_v" gid="14" x="928.0" y="192.0" width="70" height="36"/>
+  <object id="94" name="sheep" gid="24" x="825.6" y="294.4" width="46" height="50"/>
+  <object id="95" name="tree_round" gid="29" x="192.0" y="928.0" width="60" height="98"/>
+  <object id="96" name="rock" gid="23" x="256.0" y="870.4" width="44" height="42"/>
+  <object id="97" name="fence_u" gid="13" x="832.0" y="320.0" width="72" height="36"/>
+  <object id="98" name="fence_v" gid="14" x="928.0" y="224.0" width="70" height="36"/>
+  <object id="99" name="hay_shed" gid="17" x="912.0" y="240.0" width="144" height="132"/>
+  <object id="100" name="rock" gid="23" x="409.6" y="748.8" width="44" height="42"/>
+  <object id="101" name="fence_u" gid="13" x="864.0" y="320.0" width="72" height="36"/>
+  <object id="102" name="fence_v" gid="14" x="928.0" y="256.0" width="70" height="36"/>
+  <object id="103" name="sign_orange" gid="26" x="691.2" y="512.0" width="40" height="78"/>
+  <object id="104" name="fence_u" gid="13" x="896.0" y="320.0" width="72" height="36"/>
+  <object id="105" name="fence_v" gid="14" x="928.0" y="288.0" width="70" height="36"/>
+  <object id="106" name="fence_u" gid="13" x="928.0" y="320.0" width="72" height="36"/>
+  <object id="107" name="fence_v" gid="14" x="928.0" y="320.0" width="70" height="36"/>
+  <object id="108" name="bush" gid="10" x="880.0" y="384.0" width="52" height="54"/>
+  <object id="109" name="rock" gid="23" x="435.2" y="832.0" width="44" height="42"/>
+  <object id="110" name="fence_u" gid="13" x="736.0" y="614.4" width="72" height="36"/>
+  <object id="111" name="fence_u" gid="13" x="768.0" y="614.4" width="72" height="36"/>
+  <object id="112" name="tree_round" gid="29" x="944.0" y="448.0" width="60" height="98"/>
+  <object id="113" name="fence_u" gid="13" x="800.0" y="614.4" width="72" height="36"/>
+  <object id="114" name="tree_pine" gid="28" x="544.0" y="896.0" width="60" height="106"/>
+  <object id="115" name="bush" gid="10" x="608.0" y="864.0" width="52" height="54"/>
+  <object id="116" name="tree_pine" gid="28" x="944.0" y="608.0" width="60" height="106"/>
+  <object id="117" name="mailbox" gid="22" x="800.0" y="755.2" width="32" height="66"/>
+  <object id="118" name="house_blue" gid="18" x="864.0" y="768.0" width="164" height="160"/>
+  <object id="119" name="bush" gid="10" x="832.0" y="896.0" width="52" height="54"/>
+  <object id="120" name="tree_pine" gid="28" x="928.0" y="896.0" width="60" height="106"/>
+ </objectgroup>
+ <objectgroup id="4" name="Logic" visible="0">
+  <object id="121" name="farm_li" type="farm" x="704" y="384" width="96" height="64"><properties><property name="owner" value="li"/><property name="farmable" value="true"/></properties></object>
+  <object id="122" name="farm_ye" type="farm" x="704" y="480" width="96" height="64"><properties><property name="owner" value="ye"/><property name="farmable" value="true"/></properties></object>
+  <object id="123" name="door_home" type="door" x="160" y="371.2" width="32" height="19.2"><properties><property name="target" value="house_interior"/></properties></object>
+  <object id="124" name="pasture" type="zone" x="672" y="160" width="256" height="160"><properties><property name="unlock" value="chapter2"/></properties></object>
+  <object id="125" name="spawn_li" type="spawn" x="198.4" y="422.4"><properties><property name="player" value="li"/></properties><point/></object>
+  <object id="126" name="spawn_ye" type="spawn" x="230.4" y="435.2"><properties><property name="player" value="ye"/></properties><point/></object>
+  <object id="127" name="mailbox_home" type="mailbox" x="243.2" y="416.0"><properties></properties><point/></object>
+ </objectgroup>
+</map>
