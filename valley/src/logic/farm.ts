@@ -11,7 +11,8 @@ export interface Farm {
 }
 
 export type TapResult =
-  | { kind: 'planted' | 'harvested'; crop: string; count?: number }
+  | { kind: 'planted'; crop: string }
+  | { kind: 'harvested'; crop: string; to: PlayerId; count: number }
   | { kind: 'growing'; crop: string; msLeft: number }
   | { kind: 'notYours'; owner: PlayerId }
   | { kind: 'none' };
@@ -64,8 +65,8 @@ export function tapPlot(
   const plots = { ...state.plots };
   if (crop.regrowHours) plots[key] = { ...plot, regrowFrom: now };
   else delete plots[key];
-  const mine = state.bag[player.id];
-  const count = (mine[plot.crop] ?? 0) + 1;
-  const bag = { ...state.bag, [player.id]: { ...mine, [plot.crop]: count } };
-  return { state: { plots, bag }, result: { kind: 'harvested', crop: plot.crop, count } };
+  const to = player.partner;
+  const count = (state.bag[to][plot.crop] ?? 0) + 1;
+  const bag = { ...state.bag, [to]: { ...state.bag[to], [plot.crop]: count } };
+  return { state: { plots, bag }, result: { kind: 'harvested', crop: plot.crop, to, count } };
 }

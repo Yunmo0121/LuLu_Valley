@@ -141,12 +141,12 @@ export class ValleyScene extends Phaser.Scene {
   private say(r: TapResult) {
     if (r.kind === 'none') return;
     if (r.kind === 'notYours') {
-      showToast(t('notYours', { owner: players.find((p) => p.id === r.owner)!.name }));
+      showToast(t('notYours', { owner: nameOf(r.owner) }));
       return;
     }
     const crop = cropName(r.crop);
     if (r.kind === 'planted') showToast(t('planted', { crop }));
-    if (r.kind === 'harvested') showToast(t('harvested', { crop, count: r.count! }));
+    if (r.kind === 'harvested') showToast(t('harvested', { crop, to: nameOf(r.to), count: r.count }));
     if (r.kind === 'growing') showToast(t('growing', { crop, left: duration(r.msLeft / this.speed) }));
   }
 
@@ -224,6 +224,8 @@ export class ValleyScene extends Phaser.Scene {
     this.actors[id].setPosition(p.x, p.y).setDepth(p.y + 0.5);
   }
 }
+
+const nameOf = (id: PlayerId) => players.find((p) => p.id === id)!.name;
 
 function duration(ms: number): string {
   const mins = Math.max(1, Math.ceil(ms / 60_000));

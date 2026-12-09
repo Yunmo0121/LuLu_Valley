@@ -4,8 +4,8 @@ import { emptyFarm, farmsFrom, plotAt, tapPlot, type Farm } from './farm';
 import type { Player } from './types';
 
 const crops = { watermelon: { growHours: 24 }, mango: { growHours: 24, regrowHours: 12 } };
-const li: Player = { id: 'li', name: '李耘噜', crop: 'watermelon' };
-const ye: Player = { id: 'ye', name: '叶炜噜', crop: 'mango' };
+const li: Player = { id: 'li', name: '李耘噜', crop: 'mango', partner: 'ye' };
+const ye: Player = { id: 'ye', name: '叶炜噜', crop: 'watermelon', partner: 'li' };
 const farms: Farm[] = [
   { owner: 'li', x: 22, y: 12, width: 3, height: 2 },
   { owner: 'ye', x: 22, y: 15, width: 3, height: 2 },
@@ -28,13 +28,13 @@ describe('plotAt', () => {
 });
 
 describe('tapPlot', () => {
-  it('plants the player\'s own crop on an empty plot', () => {
-    const { state, result } = tapPlot(emptyFarm(), farms, crops, li, 22, 12, 5);
+  it('plants the partner\'s favourite on your own empty plot', () => {
+    const { state, result } = tapPlot(emptyFarm(), farms, crops, ye, 22, 15, 5);
     expect(result).toEqual({ kind: 'planted', crop: 'watermelon' });
-    expect(state.plots['22,12']).toEqual({ crop: 'watermelon', plantedAt: 5 });
+    expect(state.plots['22,15']).toEqual({ crop: 'watermelon', plantedAt: 5 });
   });
 
-  it('only lets players plant on their own farm', () => {
+  it('only lets players use their own farm', () => {
     const start = emptyFarm();
     const { state, result } = tapPlot(start, farms, crops, ye, 22, 12, 0);
     expect(result).toEqual({ kind: 'notYours', owner: 'li' });
@@ -46,26 +46,26 @@ describe('tapPlot', () => {
   });
 
   it('reports time left while growing', () => {
-    const planted = tapPlot(emptyFarm(), farms, crops, li, 22, 12, 0).state;
-    const { result } = tapPlot(planted, farms, crops, li, 22, 12, 20 * HOUR);
+    const planted = tapPlot(emptyFarm(), farms, crops, ye, 22, 15, 0).state;
+    const { result } = tapPlot(planted, farms, crops, ye, 22, 15, 20 * HOUR);
     expect(result).toEqual({ kind: 'growing', crop: 'watermelon', msLeft: 4 * HOUR });
   });
 
-  it('harvests a ripe watermelon into the bag and clears the plot', () => {
-    const planted = tapPlot(emptyFarm(), farms, crops, li, 22, 12, 0).state;
-    const { state, result } = tapPlot(planted, farms, crops, li, 22, 12, 24 * HOUR);
-    expect(result).toEqual({ kind: 'harvested', crop: 'watermelon', count: 1 });
-    expect(state.plots['22,12']).toBeUndefined();
+  it('sends a ripe watermelon to the partner\'s bag and clears the plot', () => {
+    const planted = tapPlot(emptyFarm(), farms, crops, ye, 22, 15, 0).state;
+    const { state, result } = tapPlot(planted, farms, crops, ye, 22, 15, 24 * HOUR);
+    expect(result).toEqual({ kind: 'harvested', crop: 'watermelon', to: 'li', count: 1 });
+    expect(state.plots['22,15']).toBeUndefined();
     expect(state.bag.li).toEqual({ watermelon: 1 });
     expect(state.bag.ye).toEqual({});
   });
 
   it('keeps a harvested mango on the plot to fruit again', () => {
-    const planted = tapPlot(emptyFarm(), farms, crops, ye, 23, 15, 0).state;
-    const { state } = tapPlot(planted, farms, crops, ye, 23, 15, 30 * HOUR);
-    expect(state.plots['23,15']).toEqual({ crop: 'mango', plantedAt: 0, regrowFrom: 30 * HOUR });
+    const planted = tapPlot(emptyFarm(), farms, crops, li, 23, 12, 0).state;
+    const { state } = tapPlot(planted, farms, crops, li, 23, 12, 30 * HOUR);
+    expect(state.plots['23,12']).toEqual({ crop: 'mango', plantedAt: 0, regrowFrom: 30 * HOUR });
     expect(state.bag.ye).toEqual({ mango: 1 });
-    const again = tapPlot(state, farms, crops, ye, 23, 15, 42 * HOUR);
-    expect(again.result).toEqual({ kind: 'harvested', crop: 'mango', count: 2 });
+    const again = tapPlot(state, farms, crops, li, 23, 12, 42 * HOUR);
+    expect(again.result).toEqual({ kind: 'harvested', crop: 'mango', to: 'ye', count: 2 });
   });
 });

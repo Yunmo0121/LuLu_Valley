@@ -1,4 +1,4 @@
 [
-  { "id": "li", "name": "李耘噜", "crop": "watermelon" },
-  { "id": "ye", "name": "叶炜噜", "crop": "mango" }
+  { "id": "li", "name": "李耘噜", "crop": "mango", "partner": "ye" },
+  { "id": "ye", "name": "叶炜噜", "crop": "watermelon", "partner": "li" }
 ]
