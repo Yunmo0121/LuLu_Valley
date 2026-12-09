@@ -1,18 +1,20 @@
 import { describe, expect, it } from 'vitest';
 import look from '../data/look.json';
 import type { ValleyMap } from '../map/tmx';
-import { CLIFF, paintGround } from './paint';
+import { paintGround } from './paint';
 
-// 2x2 map: grass everywhere except one water tile at (1, 0).
+// 3x3 map: a hill row with its bank below, then grass with one water tile.
 const map: ValleyMap = {
-  width: 2,
-  height: 2,
-  tileWidth: 64,
+  width: 3,
+  height: 3,
+  tileWidth: 32,
   tileHeight: 32,
-  ground: [1, 2, 1, 1],
+  ground: [3, 3, 3, 4, 4, 4, 1, 1, 2],
   tiles: new Map([
     [1, { kind: 'grass', collides: false }],
     [2, { kind: 'water', collides: true }],
+    [3, { kind: 'hill', collides: true }],
+    [4, { kind: 'slope', collides: true }],
   ]),
   decor: [],
   objects: [],
@@ -25,22 +27,18 @@ const hex = (p: Uint8ClampedArray, w: number, x: number, y: number) =>
 describe('paintGround', () => {
   const { width, height, pixels } = paintGround(map, look);
 
-  it('covers the diamond plus the cliff below it', () => {
-    expect(width).toBe(128);
-    expect(height).toBe(64 + CLIFF);
+  it('covers the whole map', () => {
+    expect([width, height]).toEqual([96, 96]);
+    expect(pixels.every((v, i) => i % 4 !== 3 || v === 255)).toBe(true);
   });
 
-  it('paints water and grass from the palette', () => {
-    // Centre of tile (1, 0) and of tile (0, 1).
-    expect(look.water).toContain(hex(pixels, width, 96, 16));
-    expect(look.grass.concat(look.flowers)).toContain(hex(pixels, width, 32, 48));
+  it('paints water, grass and the bank from the palette', () => {
+    expect(look.water).toContain(hex(pixels, width, 80, 80));
+    expect(look.grass.concat(look.flowers)).toContain(hex(pixels, width, 16, 84));
+    expect(look.grass.concat(look.soil)).toContain(hex(pixels, width, 40, 50));
   });
 
-  it('leaves the corners outside the island transparent', () => {
-    expect(pixels[3]).toBe(0);
-  });
-
-  it('draws the lit left cliff face under the island', () => {
-    expect(look.cliff.concat(look.water)).toContain(hex(pixels, width, 60, 62 + 20));
+  it('lights the top lip of the bank', () => {
+    expect(hex(pixels, width, 40, 32)).toBe(look.grass[0]);
   });
 });

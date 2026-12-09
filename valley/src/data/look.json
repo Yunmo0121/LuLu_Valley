@@ -5,9 +5,10 @@
   "sand": ["#fff0c2", "#f0d494"],
   "soil": ["#c28050", "#a2633a", "#7d4a2a"],
   "path": ["#fff1cf", "#f4dba8", "#dcbb80"],
-  "cliff": ["#58a95c", "#d39a63", "#b07a48", "#b0a6b4", "#8e8597"],
-  "lake": "#3fb5c6",
+  "sky": ["#a9dcff", "#e4f5ff"],
+  "mountains": ["#d2ecf7", "#9ccbe4", "#7fb5d6"],
+  "treeline": ["#8fcf72", "#6db462"],
   "shadow": "#2f6a4c",
-  "objects": { "saturation": 1.08, "brightness": 1.02, "warmth": 4 },
-  "vignette": 0.22
+  "objects": { "saturation": 1.05, "brightness": 1.0, "warmth": 2 },
+  "vignette": 0.2
 }

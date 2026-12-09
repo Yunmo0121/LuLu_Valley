@@ -5,8 +5,9 @@ export interface Look {
   sand: string[];
   soil: string[];
   path: string[];
-  cliff: string[];
-  lake: string;
+  sky: string[];
+  mountains: string[];
+  treeline: string[];
   shadow: string;
   objects: Grade;
   vignette: number;

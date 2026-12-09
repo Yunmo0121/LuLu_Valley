@@ -1,15 +1,11 @@
-import { toTile } from '../map/iso';
 import type { ValleyMap } from '../map/tmx';
 import { bayer, hash, valueNoise } from './noise';
 import type { Look } from './types';
 
-export const CLIFF = 56;
-
 type Rgb = [number, number, number];
-type Group = 'grass' | 'water' | 'soil' | 'path' | 'edge';
+type Group = 'grass' | 'water' | 'soil' | 'path' | 'hill' | 'slope' | 'far' | 'edge';
 
 const rgb = (hex: string): Rgb => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) as Rgb;
-const darker = ([r, g, b]: Rgb, f: number): Rgb => [r * f, g * f, b * f];
 
 const NEIGHBOURS = [
   [-1, 0], [1, 0], [0, -1], [0, 1],
@@ -19,27 +15,45 @@ const NEIGHBOURS = [
 function groupOf(kind: string | undefined): Group {
   if (kind === undefined) return 'edge';
   if (kind.startsWith('water')) return 'water';
-  if (kind === 'soil' || kind === 'path') return kind;
-  return 'grass';
+  if (kind.startsWith('grass')) return 'grass';
+  return kind as Group;
 }
 
-// How far, in tiles, each water tile is from the nearest land.
+// Share of water in the 5x5 tiles around each tile: high in the middle of a
+// pond, low near its banks. Blended between tiles it shades deep water smoothly.
 function waterDepth(map: ValleyMap, groups: Group[]): number[] {
-  const depth = groups.map((g) => (g === 'water' ? Infinity : 0));
-  for (let pass = 0; pass < 4; pass++) {
-    for (let i = 0; i < depth.length; i++) {
-      if (groups[i] !== 'water') continue;
-      const x = i % map.width;
-      const y = Math.floor(i / map.width);
-      for (const [dx, dy] of NEIGHBOURS) {
-        const nx = x + dx;
-        const ny = y + dy;
-        if (nx < 0 || ny < 0 || nx >= map.width || ny >= map.height) continue;
-        depth[i] = Math.min(depth[i], depth[ny * map.width + nx] + 1);
+  return groups.map((_, i) => {
+    const x = i % map.width;
+    const y = Math.floor(i / map.width);
+    let wet = 0;
+    for (let dy = -2; dy <= 2; dy++) {
+      for (let dx = -2; dx <= 2; dx++) {
+        const nx = Math.min(map.width - 1, Math.max(0, x + dx));
+        const ny = Math.min(map.height - 1, Math.max(0, y + dy));
+        if (groups[ny * map.width + nx] === 'water') wet++;
       }
     }
+    return wet / 25;
+  });
+}
+
+// For every slope tile: where its run of slope tiles starts and how tall it is,
+// so the slope is shaded as one smooth bank rather than tile by tile.
+function slopeRuns(map: ValleyMap, groups: Group[]): { top: number; rows: number }[] {
+  const runs = groups.map(() => ({ top: 0, rows: 1 }));
+  for (let x = 0; x < map.width; x++) {
+    let y = 0;
+    while (y < map.height) {
+      if (groups[y * map.width + x] !== 'slope') {
+        y++;
+        continue;
+      }
+      const top = y;
+      while (y < map.height && groups[y * map.width + x] === 'slope') y++;
+      for (let k = top; k < y; k++) runs[k * map.width + x] = { top, rows: y - top };
+    }
   }
-  return depth;
+  return runs;
 }
 
 export interface Painting {
@@ -48,16 +62,16 @@ export interface Painting {
   pixels: Uint8ClampedArray<ArrayBuffer>;
 }
 
-// Paints the whole ground layer pixel by pixel from the Tiled data, so shores,
-// paths and the island edge blend into each other instead of showing tile seams.
+// Paints the whole ground pixel by pixel from the Tiled data, so shores, paths
+// and hill banks blend into each other instead of showing tile seams.
 export function paintGround(map: ValleyMap, look: Look): Painting {
-  const width = ((map.width + map.height) * map.tileWidth) / 2;
-  const groundHeight = ((map.width + map.height) * map.tileHeight) / 2;
-  const height = groundHeight + CLIFF;
+  const width = map.width * map.tileWidth;
+  const height = map.height * map.tileHeight;
   const pixels = new Uint8ClampedArray(width * height * 4);
   const kinds = map.ground.map((gid) => map.tiles.get(gid)?.kind);
   const groups = kinds.map(groupOf);
   const depth = waterDepth(map, groups);
+  const runs = slopeRuns(map, groups);
   const c = {
     grass: look.grass.map(rgb),
     flowers: look.flowers.map(rgb),
@@ -65,11 +79,29 @@ export function paintGround(map: ValleyMap, look: Look): Painting {
     sand: look.sand.map(rgb),
     soil: look.soil.map(rgb),
     path: look.path.map(rgb),
-    cliff: look.cliff.map(rgb),
+    sky: look.sky.map(rgb),
+    mountains: look.mountains.map(rgb),
+    treeline: look.treeline.map(rgb),
   };
+
+  // Bilinear blend of "is this tile X" between tile centres. Thresholding it at
+  // 0.5 rounds the corners of ponds, streams and paths into smooth curves.
+  const blend = (value: (x: number, y: number) => number, tx: number, ty: number) => {
+    const x0 = Math.floor(tx - 0.5);
+    const y0 = Math.floor(ty - 0.5);
+    const sx = tx - 0.5 - x0;
+    const sy = ty - 0.5 - y0;
+    const v = (x: number, y: number) => value(Math.min(map.width - 1, Math.max(0, x)), Math.min(map.height - 1, Math.max(0, y)));
+    const top = v(x0, y0) + (v(x0 + 1, y0) - v(x0, y0)) * sx;
+    const bottom = v(x0, y0 + 1) + (v(x0 + 1, y0 + 1) - v(x0, y0 + 1)) * sx;
+    return top + (bottom - top) * sy;
+  };
+  const field = (want: Group, tx: number, ty: number) => blend((x, y) => (groupAt(x, y) === want ? 1 : 0), tx, ty);
+  const deepAt = (tx: number, ty: number) => blend((x, y) => depth[y * map.width + x], tx, ty);
 
   const groupAt = (x: number, y: number): Group =>
     x < 0 || y < 0 || x >= map.width || y >= map.height ? 'edge' : groups[y * map.width + x];
+  const raised = (g: Group) => g === 'hill' || g === 'slope' || g === 'far';
 
   // Distance (in tiles) from a point inside tile (x, y) to the nearest neighbour of a given group.
   function near(x: number, y: number, fx: number, fy: number, want: (g: Group) => boolean): number {
@@ -83,78 +115,114 @@ export function paintGround(map: ValleyMap, look: Look): Painting {
     return best;
   }
 
-  function ground(px: number, py: number, tx: number, ty: number): Rgb {
+  function grassAt(px: number, py: number, lift: number): Rgb {
+    const d = bayer(px, py);
+    // Noise in pixel space gives soft, organic patches; in tile space they came out blocky.
+    const patches = valueNoise(px / 56, py / 40) * 0.7 + valueNoise(px / 14, py / 10) * 0.3;
+    const tone = Math.min(2, Math.max(0, Math.floor(patches * 3 - lift + (d - 0.5) * 0.5)));
+    if (hash(px, py) < 0.02) return c.grass[3];
+    if (hash(px, py + 1) < 0.02) return c.grass[0];
+    return c.grass[tone];
+  }
+
+  function far(px: number, py: number): Rgb {
+    const d = bayer(px, py);
+    const ridge = 62 - 26 * Math.abs(Math.sin(px / 70)) - 14 * Math.abs(Math.sin(px / 23 + 1));
+    const trees = 104 + 4 * Math.sin(px / 6) + 3 * Math.sin(px / 2.3);
+    if (py > trees) return c.treeline[py > trees + 8 || hash(px, py) < 0.2 ? 1 : 0];
+    if (py > ridge) {
+      if (py < ridge + 2) return c.mountains[0];
+      return c.mountains[py > ridge + 24 + 6 * Math.sin(px / 11) ? 2 : 1];
+    }
+    return c.sky[py / 90 + (d - 0.5) * 0.3 > 0.6 ? 1 : 0];
+  }
+
+  function slope(px: number, py: number, x: number, y: number): Rgb {
+    const { top, rows } = runs[y * map.width + x];
+    const u = (py - top * map.tileHeight) / (rows * map.tileHeight);
+    const d = bayer(px, py);
+    // A grassy bank: bright lip, then darker towards the foot, with tufts
+    // hanging over in soft rows so it reads as a slope rather than a wall.
+    const lip = 0.07 + Math.sin(px / 6 + top) * 0.025;
+    if (u < lip) return c.grass[0];
+    if (u < lip + 0.04) return c.grass[1];
+    if (u > 0.94) return c.grass[3];
+    const row = (py - top * map.tileHeight + Math.sin(px / 5 + top) * 2.5) % 14;
+    if (row < 1.5) return c.grass[u < 0.5 ? 1 : 2];
+    if (hash(px, py) < 0.025) return c.flowers[Math.floor(hash(px, py + 1) * c.flowers.length)];
+    return c.grass[u + (d - 0.5) * 0.3 < 0.55 ? 2 : 3];
+  }
+
+  function ground(px: number, py: number): Rgb {
+    const tx = px / map.tileWidth;
+    const ty = py / map.tileHeight;
     const x = Math.floor(tx);
     const y = Math.floor(ty);
     const fx = tx - x;
     const fy = ty - y;
     const i = y * map.width + x;
-    const kind = kinds[i];
+    const group = groups[i];
     const d = bayer(px, py);
     const h = hash(px, py);
 
-    if (groups[i] === 'water') {
-      const shore = near(x, y, fx, fy, (g) => g !== 'water' && g !== 'edge');
-      const ripple = (valueNoise(px / 24, py / 12) - 0.5) * 1.2;
-      const deep = Math.min(shore, depth[i] - 0.5 + Math.min(fx, fy, 1 - fx, 1 - fy) + ripple) + (d - 0.5) * 0.18;
-      if (deep < 0.07) return c.water[0];
-      if (hash(px >> 3, py) < 0.025 && py % 3 === 0) return c.water[0];
-      return c.water[deep < 0.3 ? 1 : deep < 1.5 ? 2 : 3];
+    if (group === 'far') {
+      // Let the hills on either side curve down into the gap instead of a hard frame.
+      const side = near(x, y, fx, fy, (g) => g === 'hill');
+      const shoulder = 1.6 * Math.pow(1 - py / (4 * map.tileHeight), 2) + Math.sin(py / 9) * 0.05;
+      if (side < shoulder - 0.06) return grassAt(px, py, 1.3);
+      if (side < shoulder) return c.grass[2];
+      return far(px, py);
+    }
+    if (group === 'slope') return slope(px, py, x, y);
+    if (group === 'hill') {
+      // Lips where the hill top drops to lower ground at the sides or the bottom of the map.
+      const drop = near(x, y, fx, fy, (g) => !raised(g) && g !== 'edge');
+      if (drop < 0.05) return c.grass[3];
+      if (drop < 0.1) return c.grass[0];
+      return grassAt(px, py, 1.3);
     }
 
-    const wet = near(x, y, fx, fy, (g) => g === 'water');
-    if (wet < 0.1) return c.sand[wet < 0.05 ? 1 : 0];
-    if (wet < 0.14 && d > 0.5) return c.sand[0];
+    // Soft shadow cast by a bank onto the ground right below it.
+    const underBank = groupAt(x, y - 1) === 'slope' && fy < 0.12 + (d - 0.5) * 0.08;
+    const wiggle = (valueNoise(px / 7, py / 7) - 0.5) * 0.12;
+    const wf = group === 'soil' ? 0 : field('water', tx, ty) + wiggle;
 
-    if (groups[i] === 'soil') {
-      if (near(x, y, fx, fy, (g) => g !== 'soil') < 0.05) return c.soil[2];
+    if (wf > 0.5) {
+      const ripple = (valueNoise(px / 24, py / 16) - 0.5) * 0.8;
+      const deep = deepAt(tx, ty) * 2.2 + ripple + (d - 0.5) * 0.15;
+      if (wf < 0.56) return c.water[0];
+      if (hash(px >> 3, py) < 0.025 && py % 3 === 0) return c.water[0];
+      return c.water[underBank ? 3 : deep < 0.75 ? 1 : deep < 1.45 ? 2 : 3];
+    }
+    if (wf > 0.4) return c.sand[wf > 0.46 ? 1 : 0];
+    if (wf > 0.36 && d > 0.5) return c.sand[0];
+
+    if (group === 'soil') {
+      if (near(x, y, fx, fy, (g) => g !== 'soil') < 0.06) return c.soil[2];
       if (h < 0.05) return c.soil[2];
       return c.soil[Math.floor(fy * 6) % 2];
     }
 
-    if (groups[i] === 'path') {
-      if (near(x, y, fx, fy, (g) => g === 'grass') < 0.07 && d > 0.5) return c.grass[1];
+    const pf = field('path', tx, ty) + wiggle;
+    if (pf > 0.5) {
+      if (pf < 0.56 && d > 0.5) return c.path[2];
       if (h < 0.04) return c.path[2];
-      return h > 0.97 ? c.path[0] : c.path[1];
+      return underBank ? c.path[2] : h > 0.97 ? c.path[0] : c.path[1];
     }
 
-    // Noise in screen space gives soft, organic patches; in tile space they came out as diamonds.
-    const patches = valueNoise(px / 56, py / 28) * 0.7 + valueNoise(px / 14, py / 8) * 0.3;
-    const shade = kind === 'cliff_top' ? 0.6 : 0;
-    const tone = Math.min(2, Math.max(0, Math.floor(patches * 3 + shade + (d - 0.5) * 0.5)));
-    if (hash(px, py) < 0.02) return c.grass[3];
-    if (hash(px, py + 1) < 0.02) return c.grass[0];
+    if (underBank) return c.grass[3];
     const cx = Math.floor(px / 5);
     const cy = Math.floor(py / 4);
-    const bloom = kind === 'grass_flower' ? 0.3 : 0.012;
+    const bloom = kinds[i] === 'grass_flower' ? 0.3 : 0.012;
     if (hash(cx, cy + 9999) < bloom && px % 5 < 2 && py % 4 === 1) {
       return c.flowers[Math.floor(hash(cx, cy) * c.flowers.length)];
     }
-    return c.grass[tone];
-  }
-
-  function cliff(px: number, below: number): Rgb {
-    const lit = px < width / 2;
-    let col: Rgb;
-    if (below < 3) col = c.cliff[0];
-    else if (below > CLIFF - 5) col = c.water[below > CLIFF - 3 ? 1 : 0];
-    else if (below < 30) col = c.cliff[(below + (px >> 4)) % 9 === 0 ? 2 : 1];
-    else col = c.cliff[hash(px >> 1, below >> 1) < 0.15 ? 4 : 3];
-    return lit ? col : darker(col, 0.82);
+    return grassAt(px, py, 0);
   }
 
   for (let py = 0; py < height; py++) {
     for (let px = 0; px < width; px++) {
-      const t = toTile(map, { x: px + 0.5, y: py + 0.5 });
-      let col: Rgb | undefined;
-      if (t.tx >= 0 && t.ty >= 0 && t.tx < map.width && t.ty < map.height) {
-        col = ground(px, py, t.tx, t.ty);
-      } else {
-        const edge = px < width / 2 ? groundHeight / 2 + px / 2 : groundHeight - (px - width / 2) / 2;
-        const below = py - edge;
-        if (below >= 0 && below < CLIFF) col = cliff(px, below);
-      }
-      if (!col) continue;
+      const col = ground(px, py);
       const o = (py * width + px) * 4;
       pixels[o] = col[0];
       pixels[o + 1] = col[1];
