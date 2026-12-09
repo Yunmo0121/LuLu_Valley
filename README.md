@@ -10,6 +10,7 @@
 |---|---|---|
 | **Lulu Gold Rush 捞金子** | [`minigames/gold-rush/index.html`](minigames/gold-rush/index.html) | 单人闯关 · 双人同屏比赛 |
 | **Lulu Adventure 橘子炮大冒险** | [`minigames/adventure/index.html`](minigames/adventure/index.html) | 单人（手机也能玩）· 双人合作（电脑键盘） |
+| **Lulu Kitchen 噜闹厨房** | [`minigames/kitchen/index.html`](minigames/kitchen/index.html) | 单人营业（手机也能玩）· 双人一起开店（电脑键盘） |
 
 每个游戏都是**一个独立的 HTML 文件**，代码、像素画、关卡和音效都在里面，不需要安装任何东西：
 
@@ -29,9 +30,16 @@
 - 单人：`← →` / `A D` 移动，`↑` / `W` 跳，`空格` / `J` 发射橘子炮；手机用屏幕按钮。
 - 双人：李耘噜 `A D W` + `空格`，叶炜噜 `← → ↑` + `Enter`。爱心用完会被装进泡泡，另一个噜碰一下就能救回来。
 
+### 噜闹厨房 Kitchen
+
+- 两只噜开了一家小厨房：拿食材 → 切菜 → 下锅 → 装盘 → 送到出菜口，赶在客人等不及之前上菜。菜单都是两只噜最爱吃的东西。
+- 每天营业 3 分钟，打烊时把赚到的金币存进山谷钱包；双人模式两个噜平分。
+- 单人：`WASD` / 方向键走路，`Space` 拿起或放下，按住 `F` 切菜；手机用画面下方的方向键和「拿 / 放」「切 / 用」按钮。
+- 双人：李耘噜 `WASD` + `Space` 拿放 + 按住 `F` 切菜，叶炜噜 方向键 + `Enter` 拿放 + 按住 `/` 切菜。
+
 ## 山谷钱包
 
-所有小游戏的金币都存进同一个浏览器本地钱包 `luluValley:wallet:<玩家名>`，以后山谷本体放在同一个 GitHub Pages 网站下就能直接读取。接入方式见 [`docs/MINIGAMES_WALLET.md`](docs/MINIGAMES_WALLET.md)。
+三个小游戏的金币都存进同一个浏览器本地钱包 `luluValley:wallet:<玩家名>`，以后山谷本体放在同一个 GitHub Pages 网站下就能直接读取。接入方式见 [`docs/MINIGAMES_WALLET.md`](docs/MINIGAMES_WALLET.md)。
 
 ## 角色
 
