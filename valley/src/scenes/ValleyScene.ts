@@ -15,6 +15,7 @@ import { homeMap as map, objectImages } from '../map/home';
 import { objectTile, toScreen, toTile, toTileDelta, type Tile } from '../map/iso';
 import { findPath, move } from '../map/walk';
 import { CROP_FRAME, sprites } from '../sprites';
+import { addAmbient } from './ambient';
 
 const crops: Record<string, Crop> = cropData;
 const players = playerData as Player[];
@@ -61,6 +62,7 @@ export class ValleyScene extends Phaser.Scene {
     this.drawObjects();
     this.drawPlots();
     this.spawnActors();
+    addAmbient(this, map, this.look);
 
     const cam = this.cameras.main;
     cam.setBackgroundColor(this.look.lake);
@@ -69,8 +71,7 @@ export class ValleyScene extends Phaser.Scene {
     const mapH = ((map.width + map.height) * map.tileHeight) / 2;
     cam.setBounds(-160, -160, mapW + 320, mapH + 320).setRoundPixels(true);
     cam.startFollow(this.actors[this.active], true);
-    this.fitZoom();
-    this.scale.on('resize', () => this.fitZoom());
+    cam.setZoom(2);
 
     this.keys = this.input.keyboard!.createCursorKeys();
     this.input.keyboard!.on('keydown-ONE', () => this.switchTo('li'));
@@ -157,11 +158,6 @@ export class ValleyScene extends Phaser.Scene {
     if (r.kind === 'planted') showToast(t('planted', { crop }));
     if (r.kind === 'harvested') showToast(t('harvested', { crop, to: nameOf(r.to), count: r.count }));
     if (r.kind === 'growing') showToast(t('growing', { crop, left: duration(r.msLeft / this.speed) }));
-  }
-
-  // Whole-number zoom only, so pixels stay square; phones get 1x to see more of the valley.
-  private fitZoom() {
-    this.cameras.main.setZoom(this.scale.width < 700 ? 1 : 2);
   }
 
   switchTo(id: PlayerId) {
