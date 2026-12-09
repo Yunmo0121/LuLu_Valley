@@ -16,5 +16,6 @@
   "hours": "{h} 小时 {m} 分",
   "minutes": "{m} 分钟",
   "crop.watermelon": "西瓜",
-  "crop.mango": "芒果"
+  "crop.mango": "芒果",
+  "desktopOnly": "山谷要在电脑上打开哦。小游戏机里的小游戏手机也能玩。"
 }

@@ -41,3 +41,11 @@ body { font: 15px/1.4 "Pixelify Sans", "PingFang SC", "Microsoft YaHei", sans-se
 }
 #toast.on { opacity: 1; transform: translate(-50%, 0); }
 @media (prefers-reduced-motion: reduce) { #toast { transition: none; } }
+#narrow { display: none; }
+/* The valley is built for a desktop window; on small screens say so instead of a cramped view. */
+@media (max-width: 899px) {
+  #narrow {
+    display: flex; position: fixed; inset: 0; z-index: 3; align-items: center; justify-content: center;
+    padding: 24px; text-align: center; font-size: 20px; background: #d4ece8;
+  }
+}

@@ -20,6 +20,7 @@ export function setupHud(onPick: (id: PlayerId) => void): void {
   $('subtitle').textContent = t('subtitle');
   $('back').textContent = t('back');
   $('help').textContent = t('help');
+  $('narrow').textContent = t('desktopOnly');
 }
 
 export function drawHud(v: HudView): void {
