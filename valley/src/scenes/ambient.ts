@@ -5,8 +5,8 @@ import { toScreen } from '../map/grid';
 import type { ValleyMap } from '../map/tmx';
 
 // Small moving things that make the valley feel alive. None of it affects
-// gameplay, so it lives apart from the scene's logic.
-export function addAmbient(scene: Phaser.Scene, map: ValleyMap, look: Look): void {
+// gameplay, so it lives apart from the scenes' logic.
+export function addOutdoor(scene: Phaser.Scene, map: ValleyMap, look: Look): void {
   makeTextures(scene, look);
   sparkles(scene, map);
   petals(scene, map);
@@ -18,10 +18,22 @@ export function addAmbient(scene: Phaser.Scene, map: ValleyMap, look: Look): voi
   foam(scene, map);
 }
 
+export function addIndoor(scene: Phaser.Scene, map: ValleyMap): void {
+  fire(scene, map);
+}
+
 // Offsets from an object's bottom-centre anchor to a spot on its drawing,
 // matching the art made by draw_objects.py.
 const HUB = { x: -1, y: -104 };
-const CHIMNEY = { x: 57, y: -206 };
+const CHIMNEY = { x: 57, y: -276 };
+const HEARTH = { y: -16 };
+
+// Per-frame effects must stop with their scene, or a restarted scene would keep
+// driving objects that no longer exist.
+function onUpdate(scene: Phaser.Scene, fn: (time: number) => void) {
+  scene.events.on('update', fn);
+  scene.events.once('shutdown', () => scene.events.off('update', fn));
+}
 
 const named = (map: ValleyMap, name: string) => map.objects.filter((o) => o.name === name);
 
@@ -54,7 +66,7 @@ function ducks(scene: Phaser.Scene, map: ValleyMap) {
       scene.add.image(0, 0, 'objects/duckling.png'),
       scene.add.image(0, 0, 'objects/duckling.png'),
     ];
-    scene.events.on('update', (time: number) => {
+    onUpdate(scene, (time: number) => {
       family.forEach((d, k) => {
         const t = time / 6000 - k * 0.09;
         const x = spot.x + Math.cos(t) * 64;
@@ -82,6 +94,7 @@ function foam(scene: Phaser.Scene, map: ValleyMap) {
 }
 
 function makeTextures(scene: Phaser.Scene, look: Look) {
+  if (scene.textures.exists('spark')) return;
   const g = scene.add.graphics();
   g.fillStyle(0xffffff).fillRect(0, 0, 3, 1).fillRect(1, -1, 1, 3);
   g.generateTexture('spark', 3, 2);
@@ -160,7 +173,7 @@ function butterflies(scene: Phaser.Scene, map: ValleyMap) {
     const home = toScreen(map, { tx: Phaser.Math.Between(6, map.width - 6), ty: Phaser.Math.Between(9, map.height - 4) });
     const fly = scene.add.image(home.x, home.y, 'fly-open').setDepth(9999);
     const phase = Math.random() * 10;
-    scene.events.on('update', (time: number) => {
+    onUpdate(scene, (time: number) => {
       const t = time / 1000 + phase;
       fly.setPosition(Math.round(home.x + Math.sin(t * 0.4) * 60 + Math.sin(t * 1.7) * 8), Math.round(home.y - 30 + Math.cos(t * 0.5) * 30 + Math.sin(t * 3) * 4));
       fly.setTexture(Math.floor(time / 140 + phase) % 2 ? 'fly-open' : 'fly-shut');
@@ -179,5 +192,22 @@ function clouds(scene: Phaser.Scene, map: ValleyMap) {
       scene.tweens.add({ targets: cloud, x: width + 200, y: y + 120, duration: 90_000, delay: i * 30_000, onComplete: drift });
     };
     drift();
+  }
+}
+
+function fire(scene: Phaser.Scene, map: ValleyMap) {
+  for (const o of named(map, 'fireplace')) {
+    const glow = scene.add.ellipse(o.x, o.y + HEARTH.y + 20, 150, 70, 0xffb347, 0.12).setDepth(-0.5);
+    scene.tweens.add({ targets: glow, alpha: 0.05, duration: 380, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+    const flame = scene.add.graphics().setDepth(o.y + 0.1);
+    onUpdate(scene, (time: number) => {
+      flame.clear();
+      for (let k = 0; k < 7; k++) {
+        const x = o.x - 12 + k * 4;
+        const h = 6 + Math.round(5 * Math.abs(Math.sin(time / 110 + k * 1.7)));
+        flame.fillStyle(0xff8a3d).fillRect(x, o.y + HEARTH.y - h, 3, h);
+        flame.fillStyle(0xffd84d).fillRect(x + 1, o.y + HEARTH.y - h + 3, 1, h - 3);
+      }
+    });
   }
 }

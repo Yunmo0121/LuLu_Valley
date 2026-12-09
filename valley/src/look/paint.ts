@@ -2,10 +2,10 @@ import type { ValleyMap } from '../map/tmx';
 import { bayer, hash, valueNoise } from './noise';
 import type { Look } from './types';
 
-type Rgb = [number, number, number];
+export type Rgb = [number, number, number];
 type Group = 'grass' | 'water' | 'soil' | 'path' | 'hill' | 'slope' | 'cliff' | 'far' | 'edge';
 
-const rgb = (hex: string): Rgb => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) as Rgb;
+export const rgb = (hex: string): Rgb => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) as Rgb;
 
 const NEIGHBOURS = [
   [-1, 0], [1, 0], [0, -1], [0, 1],

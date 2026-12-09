@@ -1,0 +1,72 @@
+import type { ValleyMap } from '../map/tmx';
+import { bayer, hash, valueNoise } from './noise';
+import { rgb, type Painting, type Rgb } from './paint';
+import type { Look } from './types';
+
+// Paints a room: the back wall seen face-on (beam, plaster, wainscot), plank
+// floor, and the thick edges of the side and front walls seen from above.
+export function paintRoom(map: ValleyMap, look: Look): Painting {
+  const width = map.width * map.tileWidth;
+  const height = map.height * map.tileHeight;
+  const pixels = new Uint8ClampedArray(width * height * 4);
+  const kinds = map.ground.map((gid) => map.tiles.get(gid)?.kind);
+  const c = {
+    floor: look.room.floor.map(rgb),
+    wall: look.room.wall.map(rgb),
+    wainscot: look.room.wainscot.map(rgb),
+    beam: look.room.beam.map(rgb),
+    edge: look.room.edge.map(rgb),
+  };
+  const kindAt = (x: number, y: number) =>
+    x < 0 || y < 0 || x >= map.width || y >= map.height ? 'edge' : kinds[y * map.width + x];
+  let wallRows = 0;
+  while (wallRows < map.height && kinds.some((k, i) => k === 'wall' && Math.floor(i / map.width) === wallRows)) wallRows++;
+  const wallHeight = wallRows * map.tileHeight;
+
+  function wall(px: number, py: number): Rgb {
+    const u = py / wallHeight;
+    const d = bayer(px, py);
+    if (u < 0.13) return c.beam[py % 6 === 5 || px % 48 === 0 ? 1 : 0];
+    if (u < 0.15) return c.beam[1];
+    if (u > 0.96) return c.edge[0];
+    if (u > 0.74) return c.wainscot[px % 12 === 0 || u < 0.76 ? 1 : 0];
+    const tone = valueNoise(px / 30, py / 50) + (d - 0.5) * 0.3 > 0.62 ? 1 : 0;
+    return c.wall[u > 0.7 ? 2 : tone];
+  }
+
+  function floor(px: number, py: number, x: number, y: number): Rgb {
+    const row = Math.floor(py / 8);
+    const offset = Math.floor(hash(row, 3) * 48);
+    const plank = Math.floor((px + offset) / 48);
+    if (py % 8 === 7 || (px + offset) % 48 === 0) return c.floor[3];
+    let tone = hash(plank, row) < 0.5 ? 1 : 0;
+    if (valueNoise(px / 6, py / 2) > 0.8) tone = 2;
+    // A soft shadow along the foot of the back wall and the side walls.
+    const nearWall = (kindAt(x, y - 1) === 'wall' && py % 32 < 6) || (kindAt(x - 1, y) === 'edge' && px % 32 < 4) || (kindAt(x + 1, y) === 'edge' && px % 32 > 27);
+    if (nearWall && bayer(px, py) < 0.75) tone = 2;
+    return c.floor[tone];
+  }
+
+  function edge(px: number, py: number, x: number, y: number): Rgb {
+    const inner =
+      (kindAt(x + 1, y) === 'floor' && px % 32 > 28) ||
+      (kindAt(x - 1, y) === 'floor' && px % 32 < 3) ||
+      (kindAt(x, y - 1) === 'floor' && py % 32 < 3);
+    return inner ? c.beam[0] : c.edge[(px + py) % 9 === 0 ? 0 : 1];
+  }
+
+  for (let py = 0; py < height; py++) {
+    for (let px = 0; px < width; px++) {
+      const x = Math.floor(px / map.tileWidth);
+      const y = Math.floor(py / map.tileHeight);
+      const kind = kinds[y * map.width + x];
+      const col = kind === 'wall' ? wall(px, py) : kind === 'floor' ? floor(px, py, x, y) : edge(px, py, x, y);
+      const o = (py * width + px) * 4;
+      pixels[o] = col[0];
+      pixels[o + 1] = col[1];
+      pixels[o + 2] = col[2];
+      pixels[o + 3] = 255;
+    }
+  }
+  return { width, height, pixels };
+}

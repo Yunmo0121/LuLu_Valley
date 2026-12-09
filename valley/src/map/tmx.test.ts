@@ -27,7 +27,8 @@ describe('parseMap on the home map', () => {
   it('reads farms and spawn points from the Logic layer', () => {
     const farms = map.areas.filter((a) => a.type === 'farm');
     expect(farms.map((f) => f.props.owner).sort()).toEqual(['li', 'ye']);
-    const spawns = map.areas.filter((a) => a.type === 'spawn').map((a) => a.props.player);
+    const spawns = map.areas.filter((a) => a.type === 'spawn' && a.props.player).map((a) => a.props.player);
     expect(spawns.sort()).toEqual(['li', 'ye']);
+    expect(map.areas.some((a) => a.name === 'door_out')).toBe(true);
   });
 });
