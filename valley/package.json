@@ -7,7 +7,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "sprites": "python3 scripts/make_sprites.py"
+    "sprites": "python3 scripts/make_sprites.py",
+    "objects": "python3 scripts/draw_objects.py"
   },
   "dependencies": {
     "phaser": "^3.90.0"
