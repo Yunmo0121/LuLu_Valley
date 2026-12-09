@@ -4,6 +4,8 @@
 用 Tiled 打开 lulu_home.tmx。.tmx、两个 .tsx、lulu_ground.png 和 objects 文件夹要放在一起。
 
 文件说明
+- house_1f.tmx / house_2f.tmx  小屋的一楼客厅、二楼卧室，16×11 格
+- room.tsx/.png        房间地面格子：地板 floor、后墙 wall、侧墙和前墙 edge（后两种不能走）
 - lulu_home.tmx        地图本体，48×32 格，正交（斜上方俯视），每格 32×32
 - lulu_ground.tsx/.png 地面格子：草地、带花草地、水、耕地、小路、山顶、草坡、远景、石崖
                        （游戏里的地面是代码按这些格子重新画的，这里的颜色只用来看位置）
@@ -27,6 +29,13 @@
            mailbox_home       信箱位置
            ducks              鸭子一家绕着游的中心点
            pasture            牧场区域，unlock=chapter2（还没用）
+           door_out           从屋里出来时站的位置
+
+房间的 Logic 图层
+- exit                 一楼门口，走进去回到山谷
+- stairs               楼梯，属性 to=1f / 2f
+- spawn                进房间时站的位置，属性 from=outside / 1f / 2f（从哪里来）
+- block                床、楼梯这些大家具占的地
 
 注意
 - 物件的落脚点在图片底部中间（objectalignment=bottom）。
