@@ -13,9 +13,9 @@ describe('parseMap on the home map', () => {
     expect(map.ground).toHaveLength(48 * 32);
   });
 
-  it('marks water, hills and the far view as blocking', () => {
+  it('marks water, hills, banks and the far view as blocking', () => {
     const solid = [...map.tiles.values()].filter((t) => t.collides).map((t) => t.kind);
-    expect(solid.sort()).toEqual(['far', 'hill', 'slope', 'water']);
+    expect(solid.sort()).toEqual(['cliff', 'far', 'hill', 'slope', 'water']);
   });
 
   it('resolves object gids to their images', () => {

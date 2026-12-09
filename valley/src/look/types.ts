@@ -5,6 +5,7 @@ export interface Look {
   sand: string[];
   soil: string[];
   path: string[];
+  rock: string[];
   sky: string[];
   mountains: string[];
   treeline: string[];

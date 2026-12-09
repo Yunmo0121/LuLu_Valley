@@ -3,7 +3,7 @@ import { bayer, hash, valueNoise } from './noise';
 import type { Look } from './types';
 
 type Rgb = [number, number, number];
-type Group = 'grass' | 'water' | 'soil' | 'path' | 'hill' | 'slope' | 'far' | 'edge';
+type Group = 'grass' | 'water' | 'soil' | 'path' | 'hill' | 'slope' | 'cliff' | 'far' | 'edge';
 
 const rgb = (hex: string): Rgb => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) as Rgb;
 
@@ -37,19 +37,20 @@ function waterDepth(map: ValleyMap, groups: Group[]): number[] {
   });
 }
 
-// For every slope tile: where its run of slope tiles starts and how tall it is,
-// so the slope is shaded as one smooth bank rather than tile by tile.
+// For every bank tile (slope or cliff): where its run starts and how tall it is,
+// so a bank is shaded as one face rather than tile by tile.
 function slopeRuns(map: ValleyMap, groups: Group[]): { top: number; rows: number }[] {
   const runs = groups.map(() => ({ top: 0, rows: 1 }));
   for (let x = 0; x < map.width; x++) {
     let y = 0;
     while (y < map.height) {
-      if (groups[y * map.width + x] !== 'slope') {
+      const bank = groups[y * map.width + x];
+      if (bank !== 'slope' && bank !== 'cliff') {
         y++;
         continue;
       }
       const top = y;
-      while (y < map.height && groups[y * map.width + x] === 'slope') y++;
+      while (y < map.height && groups[y * map.width + x] === bank) y++;
       for (let k = top; k < y; k++) runs[k * map.width + x] = { top, rows: y - top };
     }
   }
@@ -82,6 +83,7 @@ export function paintGround(map: ValleyMap, look: Look): Painting {
     sky: look.sky.map(rgb),
     mountains: look.mountains.map(rgb),
     treeline: look.treeline.map(rgb),
+    rock: look.rock.map(rgb),
   };
 
   // Bilinear blend of "is this tile X" between tile centres. Thresholding it at
@@ -101,7 +103,7 @@ export function paintGround(map: ValleyMap, look: Look): Painting {
 
   const groupAt = (x: number, y: number): Group =>
     x < 0 || y < 0 || x >= map.width || y >= map.height ? 'edge' : groups[y * map.width + x];
-  const raised = (g: Group) => g === 'hill' || g === 'slope' || g === 'far';
+  const raised = (g: Group) => g === 'hill' || g === 'slope' || g === 'cliff' || g === 'far';
 
   // Distance (in tiles) from a point inside tile (x, y) to the nearest neighbour of a given group.
   function near(x: number, y: number, fx: number, fy: number, want: (g: Group) => boolean): number {
@@ -127,14 +129,13 @@ export function paintGround(map: ValleyMap, look: Look): Painting {
 
   function far(px: number, py: number): Rgb {
     const d = bayer(px, py);
-    const ridge = 62 - 26 * Math.abs(Math.sin(px / 70)) - 14 * Math.abs(Math.sin(px / 23 + 1));
-    const trees = 104 + 4 * Math.sin(px / 6) + 3 * Math.sin(px / 2.3);
+    const back = 58 - 22 * Math.abs(Math.sin(px / 90 + 0.6)) - 8 * Math.abs(Math.sin(px / 31));
+    const front = 46 + 40 * Math.pow(Math.abs(Math.cos(px / 120)), 1.5) - 10 * Math.abs(Math.sin(px / 27));
+    const trees = 106 + 4 * Math.sin(px / 6) + 3 * Math.sin(px / 2.3);
     if (py > trees) return c.treeline[py > trees + 8 || hash(px, py) < 0.2 ? 1 : 0];
-    if (py > ridge) {
-      if (py < ridge + 2) return c.mountains[0];
-      return c.mountains[py > ridge + 24 + 6 * Math.sin(px / 11) ? 2 : 1];
-    }
-    return c.sky[py / 90 + (d - 0.5) * 0.3 > 0.6 ? 1 : 0];
+    if (py > front) return c.mountains[py < front + 2 ? 1 : 2];
+    if (py > back) return c.mountains[py < back + 2 ? 0 : 1];
+    return c.sky[py / 70 + (d - 0.5) * 0.3 > 0.6 ? 1 : 0];
   }
 
   function slope(px: number, py: number, x: number, y: number): Rgb {
@@ -151,6 +152,22 @@ export function paintGround(map: ValleyMap, look: Look): Painting {
     if (row < 1.5) return c.grass[u < 0.5 ? 1 : 2];
     if (hash(px, py) < 0.025) return c.flowers[Math.floor(hash(px, py + 1) * c.flowers.length)];
     return c.grass[u + (d - 0.5) * 0.3 < 0.55 ? 2 : 3];
+  }
+
+  function cliff(px: number, py: number, x: number, y: number): Rgb {
+    const { top, rows } = runs[y * map.width + x];
+    const u = (py - top * map.tileHeight) / (rows * map.tileHeight);
+    const lip = 0.08 + Math.sin(px / 5 + top) * 0.03;
+    if (u < lip) return c.grass[1];
+    if (u < lip + 0.03) return c.grass[3];
+    // Vertical rock columns, lit on their left edge, like a weathered cliff face.
+    const col = px + Math.floor(valueNoise(px / 20, py / 30) * 6);
+    const w = 9 + Math.floor(hash(Math.floor(col / 11), top) * 5);
+    const k = col % w;
+    if (k === 0) return c.rock[3];
+    if (k === 1) return c.rock[0];
+    if (hash(px >> 1, py >> 2) < 0.06) return c.rock[3];
+    return c.rock[u > 0.75 ? 2 : 1];
   }
 
   function ground(px: number, py: number): Rgb {
@@ -174,16 +191,18 @@ export function paintGround(map: ValleyMap, look: Look): Painting {
       return far(px, py);
     }
     if (group === 'slope') return slope(px, py, x, y);
+    if (group === 'cliff') return cliff(px, py, x, y);
     if (group === 'hill') {
       // Lips where the hill top drops to lower ground at the sides or the bottom of the map.
       const drop = near(x, y, fx, fy, (g) => !raised(g) && g !== 'edge');
       if (drop < 0.05) return c.grass[3];
       if (drop < 0.1) return c.grass[0];
-      return grassAt(px, py, 1.3);
+      return grassAt(px, py, 1.8);
     }
 
     // Soft shadow cast by a bank onto the ground right below it.
-    const underBank = groupAt(x, y - 1) === 'slope' && fy < 0.12 + (d - 0.5) * 0.08;
+    const above = groupAt(x, y - 1);
+    const underBank = (above === 'slope' || above === 'cliff') && fy < 0.12 + (d - 0.5) * 0.08;
     const wiggle = (valueNoise(px / 7, py / 7) - 0.5) * 0.12;
     const wf = group === 'soil' ? 0 : field('water', tx, ty) + wiggle;
 
@@ -194,13 +213,17 @@ export function paintGround(map: ValleyMap, look: Look): Painting {
       if (hash(px >> 3, py) < 0.025 && py % 3 === 0) return c.water[0];
       return c.water[underBank ? 3 : deep < 0.75 ? 1 : deep < 1.45 ? 2 : 3];
     }
+    if (wf > 0.36 && valueNoise(px / 4, py / 3) > 0.74) return c.rock[valueNoise(px / 4, py / 3 + 0.3) > 0.8 ? 0 : 2];
     if (wf > 0.4) return c.sand[wf > 0.46 ? 1 : 0];
     if (wf > 0.36 && d > 0.5) return c.sand[0];
 
     if (group === 'soil') {
-      if (near(x, y, fx, fy, (g) => g !== 'soil') < 0.06) return c.soil[2];
+      // Each row of a farm is its own raised bed with a wooden edge, like the reference picture.
+      const side = near(x, y, fx, fy, (g) => g !== 'soil');
+      if (fy < 0.07 || fy > 0.93 || side < 0.07) return c.path[2];
+      if (fy < 0.12 || fy > 0.88 || side < 0.12) return c.soil[2];
       if (h < 0.05) return c.soil[2];
-      return c.soil[Math.floor(fy * 6) % 2];
+      return c.soil[fy < 0.4 ? 0 : 1];
     }
 
     const pf = field('path', tx, ty) + wiggle;
@@ -217,7 +240,7 @@ export function paintGround(map: ValleyMap, look: Look): Painting {
     if (hash(cx, cy + 9999) < bloom && px % 5 < 2 && py % 4 === 1) {
       return c.flowers[Math.floor(hash(cx, cy) * c.flowers.length)];
     }
-    return grassAt(px, py, 0);
+    return grassAt(px, py, -0.35);
   }
 
   for (let py = 0; py < height; py++) {
