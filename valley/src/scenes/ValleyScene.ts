@@ -8,7 +8,10 @@ import { farmsFrom, plotAt, plotKey, tapPlot, type TapResult } from '../logic/fa
 import { gameNow } from '../logic/clock';
 import { loadFarm, readWallet, saveFarm, saveKey, type Store } from '../logic/storage';
 import type { Crop, FarmState, Player, PlayerId } from '../logic/types';
-import { groundImage, homeMap as map, objectImages } from '../map/home';
+import { grade } from '../look/grade';
+import { paintGround } from '../look/paint';
+import type { Look } from '../look/types';
+import { homeMap as map, objectImages } from '../map/home';
 import { objectTile, toScreen, toTile, toTileDelta, type Tile } from '../map/iso';
 import { findPath, move } from '../map/walk';
 import { CROP_FRAME, sprites } from '../sprites';
@@ -16,6 +19,8 @@ import { CROP_FRAME, sprites } from '../sprites';
 const crops: Record<string, Crop> = cropData;
 const players = playerData as Player[];
 const WALK = 110;
+// Things that sit flush on the ground or the water and would look odd with a blob under them.
+const NO_SHADOW = ['cliff', 'waterfall', 'bridge', 'fence', 'stone_step', 'house'];
 
 export class ValleyScene extends Phaser.Scene {
   private farms = farmsFrom(map.areas, map.tileHeight);
@@ -23,7 +28,9 @@ export class ValleyScene extends Phaser.Scene {
   private active: PlayerId = 'li';
   private pos = {} as Record<PlayerId, Tile>;
   private actors = {} as Record<PlayerId, Phaser.GameObjects.Image>;
+  private shadows = {} as Record<PlayerId, Phaser.GameObjects.Ellipse>;
   private plots = new Map<string, Phaser.GameObjects.Sprite>();
+  private pads = new Map<string, number>();
   private route: Tile[] = [];
   private tapOnArrive?: { x: number; y: number };
   private keys!: Phaser.Types.Input.Keyboard.CursorKeys;
@@ -31,6 +38,7 @@ export class ValleyScene extends Phaser.Scene {
   constructor(
     private speed: number,
     private store: Store,
+    private look: Look,
   ) {
     super('valley');
   }
@@ -40,7 +48,6 @@ export class ValleyScene extends Phaser.Scene {
   }
 
   preload() {
-    this.load.spritesheet('ground', groundImage, { frameWidth: map.tileWidth, frameHeight: map.tileHeight });
     for (const [path, url] of Object.entries(objectImages)) this.load.image(path, url);
     for (const p of players) {
       this.load.image(p.id, sprites[p.id]);
@@ -56,6 +63,8 @@ export class ValleyScene extends Phaser.Scene {
     this.spawnActors();
 
     const cam = this.cameras.main;
+    cam.setBackgroundColor(this.look.lake);
+    cam.postFX.addVignette(0.5, 0.5, 0.9, this.look.vignette);
     const mapW = map.width * map.tileWidth;
     const mapH = ((map.width + map.height) * map.tileHeight) / 2;
     cam.setBounds(-160, -160, mapW + 320, mapH + 320).setRoundPixels(true);
@@ -179,11 +188,35 @@ export class ValleyScene extends Phaser.Scene {
   }
 
   private drawGround() {
-    map.ground.forEach((gid, i) => {
-      if (!gid) return;
-      const p = toScreen(map, { tx: i % map.width, ty: Math.floor(i / map.width) });
-      this.add.image(p.x, p.y, 'ground', gid - 1).setOrigin(0.5, 0).setDepth(-2);
-    });
+    const { width, height, pixels } = paintGround(map, this.look);
+    const tex = this.textures.createCanvas('ground', width, height)!;
+    tex.context.putImageData(new ImageData(pixels, width, height), 0, 0);
+    tex.refresh();
+    this.add.image(0, 0, 'ground').setOrigin(0).setDepth(-3);
+  }
+
+  // Returns the graded texture and how many transparent rows sit under the art,
+  // so shadows land at the object's real base.
+  private gradedTexture(key: string): { key: string; pad: number } {
+    const graded = `${key}#graded`;
+    if (!this.textures.exists(graded)) {
+      const src = this.textures.get(key).getSourceImage() as HTMLImageElement;
+      const tex = this.textures.createCanvas(graded, src.width, src.height)!;
+      tex.context.drawImage(src, 0, 0);
+      const data = tex.context.getImageData(0, 0, src.width, src.height);
+      grade(data.data, this.look.objects);
+      tex.context.putImageData(data, 0, 0);
+      tex.refresh();
+      this.pads.set(graded, bottomPad(data));
+    }
+    return { key: graded, pad: this.pads.get(graded)! };
+  }
+
+  private shadow(x: number, y: number, width: number): Phaser.GameObjects.Ellipse {
+    const w = Math.round(width);
+    const h = Math.max(4, Math.round(w * 0.32));
+    const color = Phaser.Display.Color.HexStringToColor(this.look.shadow).color;
+    return this.add.ellipse(Math.round(x), Math.round(y), w, h, color, 0.22).setDepth(-1.5);
   }
 
   private drawObjects() {
@@ -191,8 +224,10 @@ export class ValleyScene extends Phaser.Scene {
     for (const [list, flat] of [[map.decor, true], [map.objects, false]] as const) {
       for (const o of list) {
         const p = toScreen(map, objectTile(map, o.x, o.y));
-        const img = this.add.image(p.x, p.y, map.tiles.get(o.gid)!.image!).setOrigin(0.5, 1);
+        const { key, pad } = this.gradedTexture(map.tiles.get(o.gid)!.image!);
+        const img = this.add.image(p.x, p.y, key).setOrigin(0.5, 1);
         img.setDisplaySize(o.width, o.height).setDepth(flat ? -1 : p.y);
+        if (!flat && !NO_SHADOW.some((n) => o.name.startsWith(n))) this.shadow(p.x, p.y - pad - 1, o.width * 0.6);
       }
     }
   }
@@ -213,6 +248,7 @@ export class ValleyScene extends Phaser.Scene {
     for (const p of players) {
       const spawn = map.areas.find((a) => a.type === 'spawn' && a.props.player === p.id)!;
       this.pos[p.id] = objectTile(map, spawn.x, spawn.y);
+      this.shadows[p.id] = this.shadow(0, 0, 34);
       this.actors[p.id] = this.add.image(0, 0, p.id).setOrigin(0.5, 1);
       this.placeActor(p.id);
     }
@@ -222,7 +258,15 @@ export class ValleyScene extends Phaser.Scene {
     const p = toScreen(map, this.pos[id]);
     // +0.5 keeps a character in front of a crop on the tile it stands on.
     this.actors[id].setPosition(p.x, p.y).setDepth(p.y + 0.5);
+    this.shadows[id].setPosition(Math.round(p.x), Math.round(p.y - 2));
   }
+}
+
+function bottomPad({ data, width, height }: ImageData): number {
+  for (let y = height - 1; y >= 0; y--) {
+    for (let x = 0; x < width; x++) if (data[(y * width + x) * 4 + 3]) return height - 1 - y;
+  }
+  return 0;
 }
 
 const nameOf = (id: PlayerId) => players.find((p) => p.id === id)!.name;
