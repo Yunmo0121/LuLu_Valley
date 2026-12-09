@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lulu Kitchen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+/* VOICE: busy, giggly, cosy — two capybaras running a tiny kitchen
+   IDEA: a wooden arcade cabinet in Lulu Valley, sister to Gold Rush and Adventure, with an order rail on top
+   PICTURE: top-down pixel kitchen — crates, chopping boards, fryer, grill, pots, serving hatch
+   COLOUR and TYPE: peach and cream kitchen tiles, warm wood housing, tomato-red accent; Pixelify Sans + Kai
+   LAYOUT: modest title, cabinet with order rail, stats bar, canvas, touch pad; overlays inside the cabinet */
+:root{color-scheme:light dark;--sky:light-dark(#ffe1d6,#3b2a4a);--bg:light-dark(#ffd0bd,#2d2238);--ink:light-dark(#2b2118,#fff7e6);--wood:#d39552;--deep:#5a3a1e;--cream:#fff7e6;--gold:#ffd23f;--red:#ff6b5a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:linear-gradient(var(--sky) 0 150px,var(--bg) 150px);color:var(--ink);font:16px/1.5 "Pixelify Sans","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.kai{font-family:"KaiTi","STKaiti","Kaiti SC","BiauKai",serif}
+main{max-width:760px;margin:auto;padding:22px max(4vw,12px) 36px}
+h1{font:700 clamp(34px,7vw,52px)/1.05 "Pixelify Sans",sans-serif;margin:0;text-shadow:3px 3px 0 var(--red);text-wrap:balance}
+.sub{margin:4px 0 0;font-size:18px}
+.cab{position:relative;margin-top:16px;background:var(--wood);border:4px solid var(--deep);border-radius:8px;padding:10px;box-shadow:0 6px 0 var(--deep),0 18px 30px rgba(40,25,10,.25)}
+.rail{display:flex;gap:6px;min-height:78px;margin-bottom:8px;overflow:hidden;background:#8f5a2e;border:2px solid var(--deep);border-radius:4px;padding:5px}
+.rail .empty{color:var(--cream);font-size:14px;align-self:center;padding-left:6px}
+.ord{flex:0 0 auto;width:118px;background:var(--cream);color:#2b2118;border:2px solid var(--deep);border-radius:3px;padding:3px 5px;line-height:1.2}
+.ord b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ord .ic{display:flex;gap:3px;margin:3px 0}
+.ord img{width:24px;height:24px;image-rendering:pixelated;background:#fde9d2;border-radius:2px}
+.ord .t{height:6px;background:#e8d5bf;border-radius:2px;overflow:hidden}
+.ord .t i{display:block;height:100%;background:#7cc96a}
+.ord.hurry .t i{background:var(--red)}
+.ord.hurry{animation:wob .4s steps(2) infinite}
+@keyframes wob{50%{transform:translateY(1px)}}
+.bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:8px}
+.pill{background:var(--cream);color:#2b2118;border:2px solid var(--deep);border-radius:4px;padding:3px 8px;text-align:center;line-height:1.25}
+.pill small{display:block;font-size:13px}
+.pill b{font:400 13px/1.6 "Press Start 2P",monospace;white-space:nowrap}
+.pill.warn{background:#ff9b8a}
+canvas{display:block;width:100%;height:auto;image-rendering:pixelated;image-rendering:crisp-edges;border:3px solid var(--deep);border-radius:2px;touch-action:none;background:#fff3e0;outline:none}
+.ctrl{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:8px;flex-wrap:wrap}
+.touch{display:none;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;user-select:none;-webkit-user-select:none}
+.touch.on{display:flex}
+.pad{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(3,46px);gap:3px}
+.pad button{min-height:0;padding:0;font-size:18px;touch-action:none}
+.pad [data-k=u]{grid-area:1/2}.pad [data-k=l]{grid-area:2/1}.pad [data-k=r]{grid-area:2/3}.pad [data-k=d]{grid-area:3/2}
+.acts{display:flex;gap:8px}
+.acts button{min-width:76px;min-height:64px;font-size:18px;touch-action:none}
+.hint{color:var(--cream);font-size:14px;margin:8px 2px 0;text-shadow:1px 1px 0 var(--deep)}
+button{font:700 16px "Pixelify Sans","PingFang SC",sans-serif;min-height:44px;padding:0 14px;border:2px solid var(--deep);border-radius:4px;background:var(--gold);color:#2b2118;box-shadow:0 3px 0 var(--deep);cursor:pointer}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--deep)}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button.ghost{background:var(--cream)}
+button.red{background:var(--red);color:#fff}
+#ov{position:absolute;inset:0;display:none;place-items:center;background:rgba(58,36,18,.55);padding:12px;overflow:auto;border-radius:4px}
+#ov.on{display:grid}
+.panel{background:var(--cream);color:#2b2118;border:3px solid var(--deep);box-shadow:4px 4px 0 var(--deep);padding:16px;width:min(470px,100%);text-align:center}
+.panel h2{font:700 30px/1.05 "Pixelify Sans",sans-serif;margin:0 0 6px}
+.panel p{margin:6px 0}
+.small{font-size:14px;opacity:.85}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.keys{display:grid;gap:6px;margin-top:10px;text-align:left}
+.keys div{border:2px dashed #c9a074;padding:6px 8px;font-size:14px}
+.keys b{display:block;font-size:16px}
+.keys img{width:20px;height:20px;image-rendering:pixelated;vertical-align:-5px;background:#fde9d2;border-radius:2px}
+kbd{font:400 11px/1 "Press Start 2P",monospace;background:#fff;border:2px solid var(--deep);border-radius:3px;padding:3px 4px;white-space:nowrap}
+.stars{font:400 26px/1 "Press Start 2P",monospace;color:#e9a21a;letter-spacing:6px;margin:8px 0}
+.stars .off{color:#d9c7b0}
+.num{font-family:"Press Start 2P",monospace;font-size:13px;white-space:nowrap}
+.note{font-size:13px;margin:14px 2px 0;opacity:.85}
+@media(prefers-reduced-motion:reduce){.ord.hurry{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Lulu Kitchen</h1>
+  <p class="sub kai">噜噜山谷 · 噜闹厨房</p>
+
+  <div class="cab">
+    <div class="rail" id="rail" aria-label="订单"><span class="empty kai">订单会出现在这里</span></div>
+    <div class="bar">
+      <div class="pill"><small class="kai">今天 Day</small><b id="hDay">1</b></div>
+      <div class="pill"><small class="kai">金币 Coins</small><b id="hCoins">$0</b></div>
+      <div class="pill" id="tPill"><small class="kai">时间 Time</small><b id="hTime">3:00</b></div>
+    </div>
+    <canvas id="cv" width="320" height="176" tabindex="0" aria-label="噜闹厨房游戏画面"></canvas>
+    <div class="touch" id="touch">
+      <div class="pad"><button data-k="u" aria-label="上">▲</button><button data-k="l" aria-label="左">◀</button><button data-k="r" aria-label="右">▶</button><button data-k="d" aria-label="下">▼</button></div>
+      <div class="acts"><button data-k="a">拿 / 放</button><button data-k="c" class="red">切 / 用</button></div>
+    </div>
+    <div class="ctrl">
+      <span class="hint kai" id="hint">拿食材 → 切 → 下锅 → 装盘 → 送到出菜口</span>
+      <div class="row" style="margin:0"><button id="helpBtn" class="ghost">玩法</button><button id="muteBtn" class="ghost" aria-pressed="false">Sound on</button></div>
+    </div>
+    <div id="ov" class="on" role="dialog" aria-live="polite"></div>
+  </div>
+
+  <p class="note kai">菜单都是两只噜最爱吃的东西。每天营业 3 分钟，赚到的金币在打烊时存进山谷钱包，双人模式两个噜平分。</p>
+</main>
+
+<script>
+{
+const W=320,H=176,TS=16,COLS=20,ROWS=11,SPD=74,DAYLEN=180;
+const $=id=>document.getElementById(id);
+const cv=$('cv'),ctx=cv.getContext('2d');ctx.imageSmoothingEnabled=false;
+const R=(a,b)=>a+Math.random()*(b-a);
+function mk(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.imageSmoothingEnabled=false;return [c,g]}
+function spr(rows,pal){const [c,g]=mk(rows[0].length,rows.length);rows.forEach((r,y)=>{for(let x=0;x<r.length;x++){const col=pal[r[x]];if(col){g.fillStyle=col;g.fillRect(x,y,1,1)}}});return c}
+
+/* ---------- characters (Kristie's art) ---------- */
+const SP={"li_front": ["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAAcCAYAAABsxO8nAAADm0lEQVR42oWVTWxUVRiGn+/MTKOklKijFlIvE0qEktGWxI0YpkpMDBNsXegO0CZuFFqcxuiGLiWGaCzWBfEnDbRxowuYxZhoM1BM2IgynRlKTYT+aFNCSxNqMyi9cz8X987cmVqmZ3NPvnvOm/e87/cDNVY8amk8amlpX+usqQXiNBRwNhWIRy3t+XZvTbAg66zXepsRLfLHtYma52oCbSuEePvWLAioraQIEI9amsrPCOtpUvra41+pvXhF7cVf1B7/xvt+qe+2bdFK7UpLKkHOD8XoPHQJACvoMPDGMgRDfDf6EK/vWebY9xuYtgMAJIdjdBy8RImdlECSw+0uojqw7TMQYWXhL0LhJpZzF9n47Ev8Oz9LXXgz3HgPxAXsODhKKj8j1a5NXofmfpYyP6EX9hMKN9H7Yhv1G86hKHXhLdy9OgLNp+BmHlSrnxaPWpq8/CtLmREa2l5G0/uRSAtC6aCipUxxHNjeD8Cxva1MFoOrGSmKwI0EJtLCjlfTIIJ6cUHZcSDtPulmL3czI5z6ecxPyDKb7Ch9R3sR77KI8PSBNILxHBHECDs70wjKpoYfWMpeJHn5N+JRSw3A0dhuTLCOz8/ucx+rCvcL/P7RI2gug+bG0FwG7heYONcOIiBggnWoOpUlItTv2gMKms1APuvxFV9J8fbjOTR7FdShvuV5Ol94rkIjVe7NTfoXBCY+aaqQT0C1IiYIwj9zk1jGIR61tOyaFXD4YjAG1695trqOdX8wC6oMnHyqbAoiYISek3eYsg2p/IzI6vJIHn8M7KIHJL5mpSIQARE6TiwCVGd2JdjWoENQlBNnhnk41+Nrg3JvVz/Huw6x4himiobK4q1ilDw9CAg6N4+8ss/9kcm4jEwAWp9Bf7yANIZBoeOdrjJYdRtx1CWw+XHIjHnPMJ4uwFgOCRgoKoj+v0PGo5Ymh2JIw1m0WARVJPCpy8RRZHerJ5lA+FE3vvEM54fay9r6JeKJmEh0eU3g/bI7mskivi8kEm+BmKpYlUZP6Apfnx4u5xKO55gRv9LF3R85cpg/nUBZozKjVH5GbkvIBylldsB4zIyf6VAFsnbPdhQxgjoOEjB+y1Gt6j/rjqOe7sM4Cx+CGNQuwvwd9PaC24dE4O8+urvfrD1FUvkZiUctlchOYBBuTdPRN8XWoM3Ax83QGIH67UwXZ1k9SR4wIL0zjREApu0gPGlV1eADbqw9lipraa1Y5foPCBygTG9xuXkAAAAASUVORK5CYII="], "li_back": ["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABMAAAAcCAYAAACDBoQZAAADxElEQVR42o2WXWgcVRzFf//Z2cQ0SoPWbRrKBrQIpttCHwqpiIVWX5Zig49+panaGqUhto0i9EHUBpT6UPxAtEQo4quND/sgrW0hShG0iiuthT7sdvO5G03oR3ZzZ+7fh7u73bW7qcMMzJ2Ze+65555z/yOscCQTca3cp9JZqbRT6aw0+t5bCahjc5GDYz10bC6STMT14FgPHYmlukFqD78ZWCqdlSRxVRWee30TUd9HFRbSbU2Z+XebYmrkCh/2t4PC0W9urKQK0gxo/PQ4eBHEiwKCqoIaFOjbsashO2kmOMCW+33e+fwDil/1o6rcs+ckh15+i6s3gjo5GrLZ3/uQBr8P6PATG3R5dlLNdE5Hd25QM53T6yPtaqZzamYmdWj7RjUXB9T8ukdrCUgt2Hdf70AU7Lr3QKWJKO65TB0BgQOvniNzMySVzkq9NQp5piYyoE0UVkDdS133Lsznq0DVYZKJuJ46cwFRC1bLvQREaig1GCHigSq7d26rZybqAErXMrdBVJtf1kIQVpkCeMlEXL89fQEAMz3J4lQOrBLkZwEIC7OE+ZlqGyDIzxDOz1VZn/r+R5KJuPquqYgq0VgnsVgnQWEWgXIHKZ9KWHCAImUJbFjGczPxUums9D25DSuAJ5j8DGGp5D7Qin6KiCAiKBBZs5ZgqQheBEToe+qxes327XocxKOls4vW9d1EHlzrsngtR1AsElkTw1qL/0AMBFrj3U5Wz6Ohz8Y/etQxDhXdMoaUF1UrIosH1iJ/vAKiEMLTI5fqrVEBi7UJJ0Z7QG3ZVs4SDrRsDxEEsCLsHv6zLk53ZLO7/T6EIsfff6RqN1QdK7UgHoeOXEJ1FVdvXW+ezcHeTWrOTag5O6HL81NqFubULMzpmQODahbzahbyahYLan44r+bshL7Wu7Eum3X7mSV0oyt4v11Bo1GwyvZnnkUv/uVIWpeS5fk55D+p8Cqs1t/bwqefbeXLY0NuWn4UUZByl4rC4nmI79P68DjHP9lKvC1S3bqq61oMAsBj33CXi5a1qLWo2tues1reJJXRw7+AQHYpbLya8VVRPj56Anwfqfin4yQEJSTSgl3sR/wIumxcwIeer1sAr3bHzN4yqHHhLeYmXZjDZafV/BSEIaVMDqxl6O3BlUtdKp2Vvjf3otbS2tWJ2hDNv8DA3vPY4A0IAlq7OrFhSObmnbZoWJ0iq78AsaAe+s/fFMIQiRxzAW9fzfDIz/zvIrxn/0+Ah10q8eLIZQBeOnwZFUHEJ7Nk7l6dmlWp2l+DlX4P/gVilRKygRaa9gAAAABJRU5ErkJggg=="], "li_side": ["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABMAAAAcCAYAAACDBoQZAAAEJUlEQVR42pWWW2xUVRSGv7XPmSnQgnQo+CCORSgo1GhiFH0hEjTEvqkRTYQ2CBKolQY0hQBeYoxoIDZCRH0QTDTxkogisZLGSsIlXFIRYkk1pFym1EIqFWjndi57+TADbbFTdD2dc3L2v/+11r/2v4UCUVUZ1+G+N7UlpNAaUwiodFaW+u0zKLvPI3Z3lrqPKyibmSm4CYCMxKz+k7tAhNAL+eH9Ns60R0dk5jJC7K5rZ3ONA9ESDvdGiN0aAeJaCFAKsfq2ZRfGCCIAFqxie0+xZtkG/uj1hq2fFCr8vROjvDavH4wijiCRImTJUTAOL1fN4WrGoyftFU67qjKu/vFqDU4s1pdm36F+51n1/+xUvyuhmZPH1U9d1Qt7vlY/2afZnoQuf3i6Dm6IGQw0uVgQq2j7SRp3HUQAWzIKYqW4UytQP80E91M+WjCT3mNHsTYs3IDiaASJjgOraGjRWCkEHhxYgFpFnAgSm0TtW/Oor13N+eTQuslgZjubD+KoRRyDjo+xfdFDLF17P0ouE2uKcCQAtVgb8NzSffT7A4Dmevd+OoTjOCAG/1IPmk2ydMMD4Bhwipg49zvK5+8EFEUITTGHupIFJiD0wYZIaSm7Ntbw1QuzIbSgihAwZlQR1ipqQVAirnL6g1lMGRtcV4BcYzZtwjg2bvsMd9JEzMlVmHHFKDmdKQI4EKShqxtRC9aiqqhVVm7u4FzKxa2qjGt5WRmbvm9GRBAnitwyNk8333UNQRU6zyP5Mmuei6Bo7iWXZjqdpv/wfo68s4oPn75nAEhzPwoCpzsgVNTa3BbX1CWGrQ0zcmBNbQm5mEwy5rbbmf7IE1zJDKRAnsfgxZJ/DomgKihQ/17HgM6a2hLy1DNPKkAsarGX+3DGl6ACiEAQQPlkONeVB7Q4RkGFEJezfUJTW0KGnc14sWHrvnZEDGH6Ks5vtUjERTsvII6DDXxWbTqDj6UzZa7rbFiwb1qO0PPFlwRXLhNfsxZQrJfCREdxcNlydv9+iCxCR+omg15VGdcXZ09Vf+8BDVp/0WD/UW2pWah+Jqk/1yzU7i3bNGg9pplfj+mNp+6Qcaooi2DTWRq3PQqiNG89wWPPNiJRFw1CTPFobF8a60DDuuc5lQqGMBviAdlUgKMBqhbBkLh4CY04qFUwgk2lsW5uoNxQqCiRIZ4w5NTo8yxb1pezesVepo2PsmLd5xjjgBEwBlRwbIj6AZ6Bjn4dnllTW0L+DoS6Td2EEmXJ4rcRC+p5IAbNZFEvg9fZjVpLR9r/V/HNjZ54PqWcTfk0NK5n85vVmFgMm8lCZDTvvlGHW1LCK6/W8p+jqjKuyx+8U4PWag1bF6nX/Li+PmeK+nvmq//jfC3knSP65gRj2bFjLqrKyhX7kFDoD+GvUIfVl9yM4f+5IvwDaTMyty4Dxt0AAAAASUVORK5CYII=", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAcCAYAAABh2p9gAAAEW0lEQVR42o2Wf2hVZRjHP897ztmu2yzanUpWd06kdN1cRVJQYQRF3kDtt/2R4PAP0WxNjUSCMkM0RZhJhYHDIMpKEpFlIUgi9U9Q6pLSdPPuB6XOOb27d/f8eJ/+uJtu8272woHznsPzfb/P83zP9znCOCuVTOjQfUtrWob2La1pGSvGjAcWn+2zZnctUx7Ik0omtHHXLKpmRSMOGr3kZgzf2l1LbsAQK4nY33SCU7+74zKUm6V7f5XHOwsixDV8sN/Hz8f445I/JqiMBXbPpIls/uoLpPdPiNeCOGAjFEGB5558lmL1lGKsJnsR5wOHaWXCthcGMI6DhgWwYCDH2wfjlMQmEii09fQWZ5tKJvT1uTUa/LZYwxPLdPkjCQ260hp2d2jQ0aZB1znNHf9Vg+wV7frhWw1yGc33XdCVc+t0eJNGdDnwFYPAyWN89MkCRAQVUMeBykrc6mpEhMPN7/H14tlc+uUnrmb7RxBzh29UlehMGuPG0KpVqFq0ogzxYnDkRTAeqpZFax5EjNCwfDXnczoiZRlKtzpeSdOeAxhrQQxhXw9m6lT2LHmYV5bdjVMZR1VAPMRxEIEIh9eWHOSKfx3UpJIJnRavpOmb7zEKOC62PIZbM4O9y5/g1XWPYuK3o04F0+cf4o6n9mLFwVqLKhz7N1PsS1HURuQ62xlInwUFPfoyLzXOQcQp5KF5wiCk1CtFQx9QHCMc31F3ow5TyYTOnFTJpn2HwM9DiYdpW4uoooP9E8dFxYOgH0l3gljUKqiiFhasb6OlNS2FlCtvY9O+Q4jr8d2qeZjTawpggycKoFEEQQ7a06iNwOq1d8YI1RVKKplQF8AGIZrPceHnwwRhBGJQ1WGqFwRF29q4ViJM4ZlSYDkkmyFbemPh0zga4lqfRVjAoAoiBYDr0DooMUuEi2MEayMG/BDwCk1paU1Lx5V+2q/m8UXhcg+iCmoL4TLsGsbbaISNQhq2/MV536OlNS0ylstML1c8PGqqBKOWyFpWbHgcOrrBKqpK45ZTBCp05JxrOhzTbWZOvIWNK9djYy6hH1C2cB7Wz6IK6555iFBDTmecGxynqNtM8Ur5dOsuHMeAKnguGobYwOfA56uY33gf4FBf/yM94UjDdYeDTS6FnU33IhM2Qk8fyKB0grAgGxEWvlnHYGOpiLn0ZMaZKTHPxUg59nIfUj4BpMDwSPPHiI3Y/H5DATgKUWs5lxnHYFPJhN5ZYSixSuA77NjWjJSUDukGUdBcjv7TZ3i3eSOnckFRYzXDx2RnxnI2q4inSFUVQec/5Lu6IZ/H7+omf/ECZTNq+HBTM9PKpOj0u6EpiTLDjm1zINvP3p0nOdrhIeIRRpatDRvw7voSU1GBCtQvPcxFX0YwHVHDlta0pLMWDbPgGJ5fWkukIX9nMrTnsqzdvhqJ8oWOKNxaXvL/p17cUSzQG11nkEomtMqDz7Y/Rv2KI/RaM/7UK6bJ0QGjf09Gx/0HiyxK21zaAR8AAAAASUVORK5CYII=", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAcCAYAAABh2p9gAAAEWklEQVR42o2Wa2xURRTHf2fuvX0ttOUVApSl1UQBt6JGlESUmpAYV0iQYBQjwfAWKYZnoYmKgBB5qyiaEI0SiX5QKCZNjAnERDRCFCUlUMFSFiwJXV59QXfvneOH3ZZu+pD5NJOZ859z5v8/54zQx4hGwtoxr66JSce6uiYmvdmYvsAGP+iz/LP7KIzcJhoJ68ovxjJ4TDLjorsGrK6JSfykiyDMXf4oBaU3ERXa2/y+gsLlf0bV6jqM28LeydlUrjxJczy3z/PSV8iPDOvPm/u+xPGyQX00CODqaVYv3kxtvJme3tPti4hrza3Yz6diCRAExKAa4DCIccMG03D9JtFIWHslKRoJa/LELE38NV8XTRil7ZcuaPLyJfUbLqrfENPEqT800XRVk7daNHHziiaaGrV8Uql2dcJ0BRvV34AazNladn8yBSMC1oJjsP1CUDQScVyq5j2GYGg8ehix2jspikGcHFRcGLomdV9eNuplc2DeUwTqM2NOEdPmP4CeWMiGt3/v9mrS1cMDh3/DtN9GPI/klcuY4cP5dskzqAgvrngYEQNeCPXbAMWqMm32kQxiTAfYwSPHkSAALwubl4szqgTxsjCO5aWKCeDm4I/9mJGTvwYnCxGDcXLId20GkSYaCWtRfgHiJzHGgFEkcZtDr5fBn4uZsfxxVFMsK6BWAQUxgCXLCOFQohNUOjwcPWwoG7bvwRs+AvGykHPL0kaCCGA8FMBPQn19ChQFBavC0h1/E2t2Ux7eM3QI7+6vImvECMT1qFoyiRQKaUPAJsH6UH8e1IJqeksxWAjcOyybIMAN9efnrZWcOf49C9aXoUgaTFBNrairu3OHSKeHILhpAZrqmpici18j8U8tpU9PIdDUwU4HOzyUTG2oWjQtYwVs+pzbkY8vzJyuAEOyAxbGG3CGFHVaa9fo03NjBKuKigMK9S1CdU1MpKf0Kw75fLB5IgStfLrzJAs2RRFNIIGiFy6ACogFDEvfO0N9m9upRektp0vyPLZv2oszvhSycsA4VJbdj0VxsLQkLMYV6lrdDGH3WG3u7VfIjo27kfwQZ3fsJPAcfjy6j3e++QHxQux6eSKbtj3B3PJf+i6w0UhYi/MK2b5mCwj89EElZauKUZtg9LNPsvGVqUTHPceqt8aD9clxbLei72aEGRrErq0fIYFFQ7lMWlmCBrdSAlfwHMtDs15l2aLpJCXgYrvbrcBmFIdDH36VEqxJZYgGloq1M7EIEsCWbfsR32IHFrDitedp8pM0JkwGaAZgcb983t+4G1CCG004AwcgFjQFiX/jOm5xMao7EEdRMZQvPEysTTpBTdcuV9/SxPyKOWjTOg5+tw4pLAQ/IH76FP8e+xUpyEfjqzpFrzbIAOuR5VzP4hTkMWN2NsQreGNdLedbUq2zpGoPu9aPQa9dQb0Q5WuPdVNej8Ie4CgFOUJru6XRv/NG0UhYBzkWEK4G0mPXk7v5gvS011un+w/5rv6t1YM27wAAAABJRU5ErkJggg==", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABUAAAAcCAYAAACOGPReAAAEkUlEQVR42pWWW2xUVRSGv7XPzHSmg6WVthiEAY33DKkkRiRpSCC+MFUSIWlAwFQkGg0KEi6GByVRBC2JEAyBB5V4aTSGKBebIEhQMCYqF2Fswq1CQaFMC6XtdNo55+zlw5ReKdWVnORkn73/86/1/3vtDcNEIh7TRDymA99vFzIcYHFZFlWl+UQexXGXSMTh4m+G2mTDkGsDw/21askkfFx2bU/yzMIyrPX4rLWOBDEdCnhYpgD3lrqMnOSQOuYSGh2g/qQDwP8GTcRj+shdUcLWZU3N19ivnkG9LGbeLqzJY+XcuZxpbL0lcGAodgAhhDc/fAfa6zEVG3KD7Rdw/Cx42jN/ILAMBBw/Qsl4wtVOeLC4AONnWDs9BWpBBMTBBsMEXj/DqhlTSGd9LrWl+zGWvoD3jwqyYWM5JhDCul3omHUYEbA+enOygo2GuXH8CIWPPoai2K4Ms6aX9wCbvkyrNz+FCeSjySQSGIkRweaH0MKRMCKCdz2FjUawIuzdtgLNdtBy/HfE94cW5sXH79HsjifVq5ms7sV6dRsvqZtp02+rJqrb2qTZpn+0q+mS1iyYqPboAu3cX6GLJw/eEHIT8L6SUVR/sRsjoFj85mbMuHHseXU6M58dy86a83gIsxY+jFMQBQHthnruhX20uIGe9CURj2lpJMy2PQcxqrmZ0TBqLRLKQ/5cDI4DKIKgahHjoN1VVgJMq/yGgrz8/jXNj4QRwG2+ihTcwc5XpiJ/LEbqXssBigAGqzC3ai8VlbvwTQQxIYwRDtZU8FBRrx170n+gpIh3N31EYMxYJBTAnF3RwyYXiqog4gMGdcI55qfrEGOwqix57zQXMgECiXhMS6NRqr/7GcHip1sxp1aijtMPEMklCwYRgXOnwLe5JNRigE43V2QDEDZg0200/7iP2hUzwJjB9tBebbW+Hqzt801BhHAwR8LUJhukoS3NssoZRIpL2Je83s1Pex7pYxURwPMRtYBiVVAxYAxWpJdpbbJB/kpdY87z89GAwb+WQlQRvUlEETEgJsfKSG5MLYJFreJ7cLHDoTbZIHKrTVAUtHy8fiICmFGjUQQTCvL52weY/8YUNJOBy1dyQolhaXU99Wnp9elQXWp81MFYYeP+X3PKI0gowvsz42Rci+BwvcPFinI+fZuTIBGP6UtPTFD3p9natWOarpsaVy/Tru6NJs1+/4O6Bw5p18FDmr2R0i/nlKl74mXNHl0waJsOkrnLtYh2sn7TeZa/tQV+OQZH6hAxSF4IRxzk3N/MXlWG+BkEw/io9OvDg0AjDixddpLVaz7NieR53XYSCIWwjSn2fzC/W7hun8htOn9tskES8ZhOCILeWYRpbYW8EHhebnFLC9s/2cS8RWtYvmgZGMGEgzS0662bdE/nzzds3lKes0zeamxTEyYQ7DapAc8H69HZ2Ai+T+X6VYNEGpR+2vVADAbD7rXzENfDu9IIno92dKBdnWRTTRiEUGkJ4/IMwwoVDjmgoGp5uuputm9cCtbSefkyZw8fAjEECws5vHcdEtnK5q3lwx/R/+VaMzAGpv8vP1s49ESe++YAAAAASUVORK5CYII="], "ye_front": ["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAAcCAYAAABsxO8nAAADgklEQVR42pWVT2ibdRzGP99fUreuS1Jot1ZaopQNzRZU1JFC3UVwh9imE5yCjqIX5w4qiAwGA2HePXjV69TpYSaZxXWll4m0UnuYYdM5YataWnHCmoQxlryPh9+bN4tstr7w4w0/nvfJ832+/2ATTz6b1kYYtxmSoF7fkMw2ImnerEZAl0owXVm2/0WUz6ZVelsgAQIzxk/WcL3Je5LF/9MLC/Hhbcz8z7txLVLXoeDUI5SmX0frNajWGD9Z5c7FVRqVNRoX1yJiVeuUP99LsF6LSOORoes1WLmGvl/k7Nej/q8tVBMSFN8IQoUi+G4ekzqzNl1ZNpfcTuHIDdzoKABBpuj9UdMfhJlDmRIWi2HDfR0Wd3iklvRHSzzY3weItQtjoQhjcP+3SH2s3fgb0ySWqnR6lM+mpWqdcnlfRNrbHWf1whg6v4TOL2Hm72JdW7HLEx5UbXsUmV0u78NaUj8a8u/ZJY9woNlFAFZOgGZ/AESpnGsnOJ9Ny6o1iuUcNrOInGEEHaEia9uhMAsSHHiayefnUTLhFUnCzJABChAW1qFhLdEKSUT7zCzSSlw8wvz5G6ao9gDj2RPVjszMfdATAkLUYzuBFZ/+6cqyWTLB+Gu/c2f1FjSBpqAp5t5PcO69Y3zz7jFiDmgYBAZBiEEQ9p91VPaHCRrnrmNOxHZsC72wti8mGmt1kIgdeIjCkVUseQ8iqjWKnwxhBDRnrqPAh6CgHU78uWEMMfHmXxFJ1P35bFqq1TlbfNJ/ePUnT6KWW0IYU8frFD7OcajfV/n4+AKW2O4V5bNpUatTLj4F5sJvhWSYybeb+fAWtuwmd/tKWG9+FEy8esm3WCv9UWcHoEwJ1zWIMiUUG2C+axfzD+wmd/sXDIdaRAYKJ4CLiswcwa8/Y/EUBjTmclH9SGK0pcT8Ca5eCgeE6PDIra8jxJkfL7enYgg7/MReTr3oQ40qXXDwC6FUsh3adGXZgmSSr16OcfjxPbieHYDhenZi3f18eshwccNiYauYfP+l2mO3Y4y8cFqcecnQ8QH+uHYLi6wTEgyNbItG8ORngtR91pE33b+HHu4GE0fnt3B0Yatvs8DPJTWBVOcScHcPcaWSFE6D25/CjSUYemUAelOQSjE8NYh7JklsKsfBL7W5BWkje7CRDIV3qtFd4a2b2K4MmGHmNt5r/15JLfn3u289/wAH3q9Mj7d6iQAAAABJRU5ErkJggg=="], "ye_back": ["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABEAAAAcCAYAAACH81QkAAAC/ElEQVR42oWVz2tUVxTHP+fGqHl5M6OEqoWaVRetM2EEcaskpC6yEGq6qLhooVBCodsWl/4H3boRdCEuTFQkAcEmzb6UqIPuukjLUJ7FmXlvfphf73Tx7rtzHzbJ29yZ+879nu/5fs87Fw555mqTeliMOQygkwwOBTIHAXTjAT/erpLEBwPJvgzaXdZvjYIqiIIarv5yjJXGphzIxM+mqWYpjGS5RAtxfqwU6CcDwtIYAJ1WF0m9CoyAMZQrAUk8YMQIQXiclcamHMkB4k6f9UdVFIHgE+j9DaSggHgVaJZ69qs3H5YjAum/bxEU6f9lo0FEEPte7Ik0aqKqRZCVxqaUygEy8RHqjtvEmv3PVxTMmbOMl8ecyGZYzqB4ykmWowwlFN0j6fSdEa6c9aVztnQpdoAYb0vd+7WlKr3ue+Zqk2rmapOaxAOvBB0uPisnrqKWlVr3jJ/bF6uQXYv4OaE8xKw0NiUsj6FR0zohloEWbVUtEo2ajpzTZGahlVknghjjeZqzErsn6NsmswstglLmUKFjk04PVFm9PfFBc/m/v/ih7QBcjrzlVxdroCkb5TrH7z7gsy8/B02tqNYpTUEMM/MNQgvkyllbrCKaAsL55CVb397IqhXjOZXmXyerD6vDjs0s7oOmQzdVqbf/4EWlzkalbntFLOiIXXFzxlosznsE1ApYjzc4H7/iRaXOzLXXYI4iI8dQGQX1dM8GUI8R4Pl3JUw5RLCsjHHBv89Nc+Hjm86p6doUAoTlIOuTyonxjI8omsSkcRdNuqTtBC6dIk26/DR7fyiwHXZhOSgKq64hbH+IcOfZO0T3QODX70tEP1/kSq3OdHWKsBIULc5tvnd5FwVOnBql9c8Ou3uaTUcjTJweBYF2tMv84/eEJ8eLoyB/rj3ZAhHa0Q4IXF/e5uvlbQRoRTu0ol2AAgDAER9ERTj5zaeICGnUhKfbBJWA+ac9fns0NQxc/3P/KyNr/b7bzOvO7qC+HVFC6E21/713/KvAD9xvH+A/ABBwF+EYtPEAAAAASUVORK5CYII="], "ye_side": ["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABEAAAAcCAYAAACH81QkAAADI0lEQVR42o2UT2hUVxTGf+fOmMlLJqlpqlZoBm1X1dlYKPQPSEEngSEmCC26qW0VxFJwWagKdd1l20VbKGRpwUCNJdD8qZlNUkEFYVoMMdWZ1AaNFonz3rxJmHu6eG/+OdMkBw6Xex/3O9937vcOtIh0MqHpZELZYphWAK7rU3B9tgpkWh8qv53rxCsUtwQkTSyeeUyf7wK1oIAIQ99YxrN52TKTSCQCf/yNqCB1VTZiZOpZeK7P5NhBUmM9aPYB+ucy+s6bjP1yGt8r/S+Q1INc/ektAFQh0KKgICIoQmoog9MRa5LWICc1OBMcSXisQZn1vm/Zl54j5ynFFq9malKKTPzwKoqC2hpFVQTY1uYgCJNj71H0GoGqTKa+fy28EGTwMEFrI/nPKBUeM38xDrM3mfy8iytfv10FiqaTCS25PlgLr+xBNdAgoR4R85wRwmbO38APGUVr7VWkyoHqCgqZW9z5cnu4laZumsp1EDS/WPuqldQww33dq2lYx4xn89LeEePwmXsgCrkFEGmUIFIDsZW0WLU1JuPZvHTEHdYfrASXcwuQuwu5BcQYWHwM958EKAKCkvpqlc54B+PZvDSYzfd8rAUR5ce5D0jcnAulWZi5T/9oG6rgxB0qxZsc6xaKTI+8jry0C7XK0s7d9D1ZCUDCGDr++8aOnR7Zh/TuDDom0LeyzNKLPaGDBTB4GznWd0ugGvokpGiVvpVH5Hu2Q3sSnP1MTZ3F89ZaOxYsA6fuBFUrrQqXk++OQnmN8o7T6NVuvssMN46CgIWPKlwaiNF/5Bq69Bep4QyM3obLtzEI5V2fgi1jP36fvd0Xm+eJiCACPb1tTJx4Aa4/ZeLD7oBJRJn4qIvCP4tVdgMH3mieJ+lkQouFIpf6Y/S+HAMjVU9UB4wYUiOrgOB0Ns6UqtmcuMMns4Z/H5ZYvueCMXUtCxwrqk0ATYO6wurnC21QtsG/HBXUwsAXT3FCh2467QHWiiV+vXIQ1KIq9A9nUAxOZ6zBqZWI1gMcTR3Ccdpx3VUODU5ijKCqGBGOHTlMJLqNtXULzGg9UEsmm8XzTP4DgH6B7FKQQXcAAAAASUVORK5CYII="]};
+const IMG=s=>{const i=new Image();i.src=s;return i};
+const CH=[{front:IMG(SP.li_front[0]),back:IMG(SP.li_back[0]),side:SP.li_side.map(IMG)},{front:IMG(SP.ye_front[0]),back:IMG(SP.ye_back[0]),side:SP.ye_side.map(IMG)}];
+const PLAYERS=['李耘噜','叶炜噜'],PCOL=['#ff8fb8','#ffa630'];
+
+/* ---------- food icons (8x8) ---------- */
+const FP={g:'#3f9a3a',G:'#8be062',r:'#ff5a6e',k:'#2b1d14',w:'#fff3e8',b:'#7a4a24',B:'#a8743f',o:'#f5931e',y:'#ffd23f',l:'#4caf50',p:'#ff6fb1',t:'#c9935a',T:'#e6bb84',Y:'#ffe680',R:'#e8433a',d:'#7a4424',D:'#a8642f',m:'#f09a9a',M:'#b0582d',S:'#d9b98a',n:'#f3dc8a',u:'#d79a4a',U:'#f2c97d',x:'#3a3030',X:'#6a5a5a'};
+const ICONS={
+ 'watermelon:raw':["..gggg..",".gGgGgg.","gGgGgGgg","gggGgGgg","gGgggGgg","ggGgGgg.",".gggggg.","..gggg.."],
+ 'watermelon:chopped':["........","rrrrrrrr","rkrrrkrr","rrrkrrrr",".rrrrrr.","..wwww..","...gg...","........"],
+ 'kiwi:raw':["........","..bbbb..",".bbBbbb.","bbbbbBbb","bBbbbbbb",".bbbbbb.","..bbbb..","........"],
+ 'kiwi:chopped':["..gggg..",".gGGGGg.","gGkGkGGg","gGGwwGGg","gGGwwGkg","gGkGGGGg",".gGGGGg.","..gggg.."],
+ 'mango:raw':["......l.","...oool.",".oooyoo.","ooyyyooo","oyyyyyoo","ooyyyoo.",".ooooo..","........"],
+ 'mango:chopped':["........",".yy.yy..",".yo.yo..","........","..yy.yy.","..yo.yo.","........","........"],
+ 'dragonfruit:raw':["...g....","..pgp...",".pppppg.","gpppppp.",".pppppg.","..pgpp..","...g....","........"],
+ 'dragonfruit:chopped':["..pppp..",".pwwwwp.","pwkwwkwp","pwwwkwwp","pwkwwwwp","pwwwkwwp",".pwwwwp.","..pppp.."],
+ 'potato:raw':["........","..tttt..",".tTtttt.","tttttTtt","ttTttttt",".tttttt.","..tttt..","........"],
+ 'potato:chopped':["........",".T.T.T..",".T.T.T..",".T.T.T..",".T.T.T..","........","........","........"],
+ 'potato:fried':[".Y.Y.Y..",".Y.YY.Y.",".YYYYYY.","RRRRRRRR",".RRwwRR.",".RRRRRR.",".RRRRRR.","..RRRR.."],
+ 'bun:raw':["........","..UUUU..",".UwUUwU.","UUUUUUUU","uuuuuuuu",".uuuuuu.","........","........"],
+ 'beef:raw':["........",".rrrrr..","rrwrrrr.","rrrwwrr.","rrrrrwr.",".rrrrr..","........","........"],
+ 'beef:chopped':["........","rrr..rr.","rwr..rrr","rrr..rwr","........",".rrr....",".rrw....","........"],
+ 'beef:cooked':["........","..dddd..",".dDddDd.","dddDdddd","dDddddDd",".dddddd.","..dddd..","........"],
+ 'lamb:raw':["........",".mmmmm..","mmwmmmm.","mmmwwmm.","mmmmmwm.",".mmmmm..","........","........"],
+ 'lamb:chopped':["S.......",".Smm....",".mSmm...","..mSmm..","...mSm..","....mS..",".....S..","......S."],
+ 'lamb:grilled':["S.......",".SMM....",".MSMy...","..MSMM..","...MSy..","....MS..",".....S..","......S."],
+ 'noodle:raw':["........",".nnnnnn.",".n.n.n..","nnnnnnn.",".n.n.n..",".nnnnnn.","........","........"],
+ 'noodle:boiled':["........","n.n.n.n.",".n.n.n.n","n.n.n.n.",".n.n.n.n","n.n.n.n.","........","........"],
+ 'burnt':["........","..xxxx..",".xXxxxx.","xxxxXxxx","xXxxxxxx",".xxxxXx.","..xxxx..","........"]
+};
+const ICON={};for(const k in ICONS)ICON[k]=spr(ICONS[k],FP);
+const iconOf=it=>it.s==='burnt'?ICON.burnt:ICON[it.k+':'+it.s]||ICON.burnt;
+const URL_CACHE={};
+function iconURL(key){if(URL_CACHE[key])return URL_CACHE[key];const [c,g]=mk(8,8);g.drawImage(key==='burnt'?ICON.burnt:ICON[key],0,0);return URL_CACHE[key]=c.toDataURL()}
+
+/* ---------- recipes & days ---------- */
+const NAMES={watermelon:'西瓜',kiwi:'猕猴桃',mango:'芒果',dragonfruit:'火龙果',potato:'土豆',bun:'面包',beef:'牛肉',lamb:'羊肉',noodle:'面条'};
+const RECIPES={
+ fruit1:{name:'西瓜猕猴桃拼盘',parts:['watermelon:chopped','kiwi:chopped'],price:30,time:55},
+ fruit2:{name:'芒果火龙果拼盘',parts:['mango:chopped','dragonfruit:chopped'],price:30,time:55},
+ fries:{name:'薯条',parts:['potato:fried'],price:25,time:50},
+ burger:{name:'汉堡',parts:['bun:raw','beef:cooked'],price:45,time:65},
+ noodle:{name:'牛肉面',parts:['noodle:boiled','beef:chopped'],price:45,time:65},
+ bbq:{name:'烤羊肉串',parts:['lamb:grilled','lamb:grilled'],price:55,time:75}
+};
+const DAYS=[
+ {name:'水果小吃日',menu:['fruit1','fruit2','fries'],gap:[13,19],mult:1,stars:[80,160,240]},
+ {name:'汉堡烤串日',menu:['burger','noodle','bbq','fries'],gap:[14,20],mult:1.05,stars:[100,200,300]},
+ {name:'噜闹忙翻天',menu:['fruit1','fruit2','fries','burger','noodle','bbq'],gap:[10,15],mult:.9,stars:[140,280,420]}
+];
+const CHOP=['watermelon','kiwi','mango','dragonfruit','potato','beef','lamb'];
+const COOK={F:{'potato:chopped':['fried',4]},G:{'beef:chopped':['cooked',5],'lamb:chopped':['grilled',5]},P:{'noodle:raw':['boiled',6]}};
+const BURN=8;
+const CRATE={w:'watermelon',k:'kiwi',m:'mango',d:'dragonfruit',p:'potato',b:'bun',r:'beef',l:'lamb',n:'noodle'};
+
+/* ---------- kitchen map ---------- */
+const MAP=[
+ "WWWWWWWWWWWWWWWWWWWW",
+ "W#wkmd#CC##FFGG#PP#W",
+ "Wp................#W",
+ "Wb................DW",
+ "Wr................#W",
+ "Wl......####......SW",
+ "Wn......####......SW",
+ "W#................#W",
+ "W#................TW",
+ "W#####C####C#######W",
+ "WWWWWWWWWWWWWWWWWWWW"];
+let tiles;
+function buildMap(){tiles=MAP.map(r=>[...r].map(t=>({t,item:null,prog:0,cook:0,done:0})))}
+const tileAt=(x,y)=>(y<0||y>=ROWS||x<0||x>=COLS)?null:tiles[y][x];
+const solid=(x,y)=>{const t=tileAt(x,y);return !t||t.t!=='.'};
+
+/* ---------- state ---------- */
+const game={mode:'title',vs:false,day:0,startDay:0,time:DAYLEN,coins:0,served:0,missed:0,next:3};
+let P=[],orders=[],floats=[],parts=[],paused=false,muted=false,T=0,uid=0;
+const inputs=[{u:0,d:0,l:0,r:0,c:0},{u:0,d:0,l:0,r:0,c:0}];
+function mkPlayer(i,ki,x,y){return{i,ki,name:PLAYERS[i],x,y,face:'d',hold:null,anim:0,moving:0,chop:0,served:0}}
+
+/* ---------- sound ---------- */
+let ac=null;
+const SFX={pick:[520,700,.06,'square'],put:[400,300,.06,'square'],chop:[900,500,.04,'square'],ding:[880,1320,.18,'triangle'],cash:[660,1320,.18,'square'],bad:[200,120,.2,'sawtooth'],burn:[160,90,.3,'sawtooth'],order:[740,990,.12,'triangle'],end:[523,1046,.4,'triangle']};
+function sfx(n){if(muted)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const S=SFX[n],o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
+  o.type=S[3];o.frequency.setValueAtTime(S[0],t);o.frequency.exponentialRampToValueAtTime(S[1],t+S[2]);g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+S[2]);
+  o.connect(g).connect(ac.destination);o.start(t);o.stop(t+S[2]+.02)}catch(e){}}
+
+/* ---------- food logic ---------- */
+const key=it=>it.k+':'+it.s;
+function bag(list){const m={};list.forEach(k=>m[k]=(m[k]||0)+1);return m}
+function subset(a,b){const A=bag(a),B=bag(b);return Object.keys(A).every(k=>(B[k]||0)>=A[k])}
+const menu=()=>DAYS[game.day].menu;
+function canAdd(plate,it){if(!it||it.plate||it.s==='burnt')return false;const cur=[...plate.parts.map(key),key(it)];return menu().some(r=>subset(cur,RECIPES[r].parts))}
+function dishOf(plate){const cur=plate.parts.map(key);return menu().find(r=>RECIPES[r].parts.length===cur.length&&subset(cur,RECIPES[r].parts))||null}
+function float(x,y,txt,col){floats.push({x,y,txt,col,life:1.2})}
+
+function target(p){const v={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]}[p.face];
+  const tx=Math.floor((p.x+v[0]*11)/TS),ty=Math.floor((p.y-4+v[1]*11)/TS);
+  const t=tileAt(tx,ty);return t&&t.t!=='.'&&t.t!=='W'?{t,tx,ty}:null}
+
+function act(p){
+  if(game.mode!=='play')return;const tg=target(p);if(!tg)return;const t=tg.t,h=p.hold,cx=tg.tx*TS+8,cy=tg.ty*TS;
+  if(CRATE[t.t]){const it={k:CRATE[t.t],s:'raw'};
+    if(!h){p.hold=it;sfx('pick')}else if(h.plate&&canAdd(h,it)){h.parts.push(it);sfx('pick')}else no(cx,cy);return}
+  if(t.t==='D'){if(!h){p.hold={plate:1,parts:[]};sfx('pick')}return}
+  if(t.t==='T'){if(!h)return;if(h.plate)h.parts=[];else p.hold=null;sfx('put');return}
+  if(t.t==='S'){if(h&&h.plate)serve(p,h,cx,cy);else if(h)no(cx,cy);return}
+  // holders: counter, board, cookers
+  const cook=COOK[t.t];
+  if(!h&&t.item){p.hold=t.item;t.item=null;t.prog=0;t.cook=0;t.done=0;sfx('pick');return}
+  if(h&&!t.item){
+    if(cook){if(h.plate||!cook[key(h)]){no(cx,cy);return}}
+    t.item=h;p.hold=null;t.prog=0;t.cook=0;t.done=0;sfx('put');return}
+  if(h&&t.item){
+    if(h.plate&&!t.item.plate&&canAdd(h,t.item)){h.parts.push(t.item);t.item=null;t.cook=0;t.done=0;t.prog=0;sfx('pick');return}
+    if(!h.plate&&t.item.plate&&canAdd(t.item,h)){t.item.parts.push(h);p.hold=null;sfx('put');return}
+    no(cx,cy)}}
+function no(x,y){sfx('bad');float(x,y,'×','#ff6b5a')}
+function serve(p,plate,x,y){
+  const r=dishOf(plate);if(!r){no(x,y);float(x,y-8,'还没做完','#fff');return}
+  const o=orders.find(o=>o.r===r);if(!o){no(x,y);float(x,y-8,'没人点','#fff');return}
+  const tip=Math.round(RECIPES[r].price*.5*o.t/o.max),v=RECIPES[r].price+tip;
+  game.coins+=v;game.served++;p.served++;orders.splice(orders.indexOf(o),1);p.hold=null;
+  sfx('cash');float(x,y,'+$'+v,'#fff27a');for(let i=0;i<10;i++)parts.push({x,y:y+6,vx:R(-40,40),vy:R(-70,-20),life:R(.4,.8),col:['#fff27a','#ffffff','#ff8fb8'][i%3]})}
+
+function newOrder(){const m=menu(),r=m[Math.floor(Math.random()*m.length)],max=RECIPES[r].time*DAYS[game.day].mult;orders.push({id:++uid,r,t:max,max});sfx('order')}
+
+/* ---------- update ---------- */
+function moveP(p,dt){
+  const k=inputs[p.ki];let dx=(k.r?1:0)-(k.l?1:0),dy=(k.d?1:0)-(k.u?1:0);
+  p.moving=dx||dy;if(!p.moving)return;
+  if(Math.abs(dx)>=Math.abs(dy))p.face=dx>0?'r':'l';else p.face=dy>0?'d':'u';
+  const n=Math.hypot(dx,dy);dx=dx/n*SPD*dt;dy=dy/n*SPD*dt;p.anim+=SPD*dt;
+  const box=(x,y)=>{const x0=Math.floor((x-5)/TS),x1=Math.floor((x+4)/TS),y0=Math.floor((y-6)/TS),y1=Math.floor((y-1)/TS);
+    for(let ty=y0;ty<=y1;ty++)for(let tx=x0;tx<=x1;tx++)if(solid(tx,ty))return true;
+    return P.some(q=>q!==p&&Math.abs(q.x-x)<9&&Math.abs(q.y-y)<6)};
+  if(!box(p.x+dx,p.y))p.x+=dx;if(!box(p.x,p.y+dy))p.y+=dy}
+function update(dt){
+  T+=dt;game.time-=dt;
+  if(game.time<=0){game.time=0;return endDay()}
+  P.forEach(p=>{moveP(p,dt);p.chop=0;
+    if(inputs[p.ki].c){const tg=target(p);if(tg&&tg.t.t==='C'&&tg.t.item&&!tg.t.item.plate&&tg.t.item.s==='raw'&&CHOP.includes(tg.t.item.k)){
+      const t=tg.t;p.chop=1;const before=Math.floor(t.prog*5);t.prog+=dt/1.4;if(Math.floor(t.prog*5)>before)sfx('chop');
+      if(t.prog>=1){t.item.s='chopped';t.prog=0;sfx('ding')}}}});
+  for(const row of tiles)for(const t of row){const c=COOK[t.t];if(!c||!t.item)continue;
+    const rule=c[key(t.item)];
+    if(rule){t.cook+=dt;if(t.cook>=rule[1]){t.item.s=rule[0];t.cook=0;t.done=0;sfx('ding')}}
+    else if(t.item.s!=='burnt'){t.done+=dt;if(t.done>=BURN){t.item.s='burnt';sfx('burn')}}}
+  game.next-=dt;
+  if(game.next<=0){if(orders.length<4)newOrder();const g=DAYS[game.day].gap;game.next=R(g[0],g[1])}
+  for(const o of orders)o.t-=dt;
+  orders.filter(o=>o.t<=0).forEach(o=>{game.missed++;game.coins=Math.max(0,game.coins-10);float(W/2,30,'-$10 '+RECIPES[o.r].name+' 超时了','#ff9b8a');sfx('bad')});
+  orders=orders.filter(o=>o.t>0)}
+function ambient(dt){
+  parts.forEach(p=>{p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=160*dt});parts=parts.filter(p=>p.life>0);
+  floats.forEach(f=>{f.life-=dt;f.y-=14*dt});floats=floats.filter(f=>f.life>0);
+  if(Math.random()<dt*12)for(const row of tiles)for(const t of row)if(COOK[t.t]&&t.item&&Math.random()<.3){
+    const x=(row.indexOf(t))*TS+R(4,12),y=tiles.indexOf(row)*TS+2,b=t.item.s==='burnt'||t.done>BURN*.6;
+    parts.push({x,y,vx:R(-4,4),vy:R(-18,-10),life:R(.5,.9),col:b?'#6a5a5a':'rgba(255,255,255,.8)',sm:1})}}
+
+/* ---------- drawing ---------- */
+function counter(x,y,top='#e7b277',front='#b8783f'){ctx.fillStyle=top;ctx.fillRect(x,y,TS,12);ctx.fillStyle='#f3c98f';ctx.fillRect(x,y,TS,1);ctx.fillStyle=front;ctx.fillRect(x,y+12,TS,4);ctx.fillStyle='#8f5a2e';ctx.fillRect(x,y+12,TS,1)}
+function drawTile(t,tx,ty){
+  const x=tx*TS,y=ty*TS;
+  if(t.t==='.'){ctx.fillStyle=(tx+ty)%2?'#ffe9dc':'#fff4ea';ctx.fillRect(x,y,TS,TS);return}
+  if(t.t==='W'){if(ty===0){ctx.fillStyle='#bfe6d6';ctx.fillRect(x,y,TS,TS);ctx.fillStyle='#a6d8c3';ctx.fillRect(x,y+7,TS,1);ctx.fillRect(x+(ty%2?0:8),y,1,7);ctx.fillRect(x+4,y+8,1,8);
+      if(tx===5||tx===14){ctx.fillStyle='#fff';ctx.fillRect(x+2,y+2,12,10);ctx.fillStyle='#9fe0ff';ctx.fillRect(x+3,y+3,10,8);ctx.fillStyle='#fff';ctx.fillRect(x+8,y+3,1,8)}}
+    else{ctx.fillStyle='#8f5a2e';ctx.fillRect(x,y,TS,TS);ctx.fillStyle='#a8743f';ctx.fillRect(x+1,y+1,TS-2,TS-2)}return}
+  counter(x,y);
+  const c=t.t;
+  if(CRATE[c]){ctx.fillStyle='#c98a4b';ctx.fillRect(x+1,y+1,14,10);ctx.fillStyle='#8f5a2e';ctx.fillRect(x+1,y+1,14,1);ctx.fillRect(x+1,y+10,14,1);ctx.drawImage(ICON[CRATE[c]+':raw'],x+4,y+2)}
+  else if(c==='C'){ctx.fillStyle='#f6dcb0';ctx.fillRect(x+2,y+2,12,8);ctx.fillStyle='#d9b27a';ctx.fillRect(x+2,y+9,12,1);ctx.fillStyle='#aab4bf';ctx.fillRect(x+12,y+3,1,5)}
+  else if(c==='F'){ctx.fillStyle='#7b8794';ctx.fillRect(x+1,y+1,14,11);ctx.fillStyle='#ffd24a';ctx.fillRect(x+3,y+3,10,7);if(t.item&&Math.floor(T*6)%2){ctx.fillStyle='#fff3a0';ctx.fillRect(x+4+Math.floor(T*13)%8,y+4,1,1)}}
+  else if(c==='G'){ctx.fillStyle='#4a4f57';ctx.fillRect(x+1,y+1,14,11);ctx.fillStyle='#2e3238';for(let i=0;i<4;i++)ctx.fillRect(x+3,y+3+i*2,10,1);if(t.item){ctx.fillStyle='rgba(255,120,40,.35)';ctx.fillRect(x+2,y+2,12,9)}}
+  else if(c==='P'){ctx.fillStyle='#6a6f78';ctx.fillRect(x+1,y+1,14,11);ctx.fillStyle='#b9c2cc';ctx.fillRect(x+3,y+1,10,10);ctx.fillStyle='#8f9aa6';ctx.fillRect(x+3,y+9,10,2);ctx.fillStyle=t.item?'#ffe9b0':'#cfe9ff';ctx.fillRect(x+4,y+2,8,3)}
+  else if(c==='S'){ctx.fillStyle='#ff6b5a';ctx.fillRect(x,y,TS,4);ctx.fillStyle='#fff';for(let i=0;i<4;i++)ctx.fillRect(x+i*4,y,2,4);ctx.fillStyle='#ffd23f';ctx.fillRect(x+6,y+6,4,3);ctx.fillRect(x+7,y+5,2,1);ctx.fillRect(x+5,y+9,6,1)}
+  else if(c==='T'){ctx.fillStyle='#9aa4b0';ctx.fillRect(x+3,y+1,10,11);ctx.fillStyle='#6f7884';ctx.fillRect(x+2,y+1,12,2);ctx.fillRect(x+5,y+5,1,5);ctx.fillRect(x+8,y+5,1,5);ctx.fillRect(x+11,y+5,1,5)}
+  else if(c==='D'){for(let i=0;i<3;i++)plateAt(x+2,y+7-i*2,true)}}
+function plateAt(x,y,empty){ctx.fillStyle='#d8dde3';ctx.fillRect(x+1,y+1,12,4);ctx.fillStyle='#ffffff';ctx.fillRect(x,y,12,4);ctx.fillStyle='#e8edf2';ctx.fillRect(x+2,y+1,8,2)}
+function drawItem(it,x,y){ // x,y = top-left of 16px tile-ish box
+  if(it.plate){plateAt(x+2,y+8);it.parts.forEach((q,i)=>ctx.drawImage(iconOf(q),x+1+i*6-(it.parts.length>1?0:-3),y+2-(i%2)));
+    if(dishOf(it)&&Math.floor(T*3)%2){ctx.fillStyle='#fff27a';ctx.fillRect(x+13,y+1,2,2)}return}
+  ctx.drawImage(iconOf(it),x+4,y+2)}
+function bar(x,y,f,col){ctx.fillStyle='#3a2412';ctx.fillRect(x+1,y-4,14,4);ctx.fillStyle=col;ctx.fillRect(x+2,y-3,Math.round(12*Math.min(1,f)),2)}
+function drawTileTop(t,tx,ty){
+  const x=tx*TS,y=ty*TS;if(!t.item)return;
+  drawItem(t.item,x,y);
+  if(t.t==='C'&&t.prog>0)bar(x,y,t.prog,'#7cc96a');
+  const c=COOK[t.t];if(c){const rule=c[key(t.item)];
+    if(rule)bar(x,y,t.cook/rule[1],'#ffb02e');
+    else if(t.item.s!=='burnt'&&t.done>BURN*.5&&Math.floor(T*6)%2){ctx.fillStyle='#ff4d3a';ctx.fillRect(x+6,y-9,4,7);ctx.fillStyle='#fff';ctx.fillRect(x+7,y-8,2,3);ctx.fillRect(x+7,y-4,2,1)}}}
+function drawPlayer(p){
+  const C=CH[p.i];let img=C.front,flip=0,bob=0;
+  if(p.face==='u')img=C.back;else if(p.face==='l'||p.face==='r'){img=C.side.length>1&&p.moving?C.side[Math.floor(p.anim/7)%C.side.length]:C.side[0];flip=p.face==='l'}
+  if(p.moving&&!(C.side.length>1&&(p.face==='l'||p.face==='r')))bob=Math.floor(p.anim/6)%2;
+  if(p.chop)bob=Math.floor(T*10)%2;
+  const iw=img.width||18,ih=img.height||28,x=Math.round(p.x-iw/2),y=Math.round(p.y-ih)-bob;
+  ctx.fillStyle='rgba(90,58,30,.18)';ctx.fillRect(Math.round(p.x)-6,Math.round(p.y)-2,12,3);
+  const held=()=>{if(!p.hold)return;const hx=p.face==='l'?x-9:p.face==='r'?x+iw-7:x+iw/2-8;drawItem(p.hold,Math.round(hx),y+ih-18)};
+  if(p.face==='u')held();
+  if(flip){ctx.save();ctx.translate(x+iw,y);ctx.scale(-1,1);ctx.drawImage(img,0,0);ctx.restore()}else ctx.drawImage(img,x,y);
+  if(p.face!=='u')held();
+  if(game.vs){ctx.fillStyle=PCOL[p.i];ctx.fillRect(Math.round(p.x)-1,y-4,3,2)}}
+function draw(){
+  const tg=P.map(p=>game.mode==='play'?target(p):null);
+  for(let ty=0;ty<ROWS;ty++){
+    for(let tx=0;tx<COLS;tx++)drawTile(tiles[ty][tx],tx,ty);
+    tg.forEach((g,i)=>{if(g&&g.ty===ty){ctx.strokeStyle=game.vs?PCOL[P[i].i]:'#ffffff';ctx.lineWidth=1;ctx.strokeRect(g.tx*TS+.5,g.ty*TS+.5,TS-1,TS-1)}});
+    P.filter(p=>Math.floor((p.y-1)/TS)===ty).sort((a,b)=>a.y-b.y).forEach(drawPlayer)}
+  for(let ty=0;ty<ROWS;ty++)for(let tx=0;tx<COLS;tx++)drawTileTop(tiles[ty][tx],tx,ty);
+  parts.forEach(p=>{ctx.fillStyle=p.col;ctx.fillRect(Math.round(p.x),Math.round(p.y),p.sm?1:2,p.sm?1:2)});
+  ctx.textAlign='center';
+  floats.forEach(f=>{const cn=/[^\x00-\x7f]/.test(f.txt);ctx.font=cn?'bold 9px "PingFang SC","Microsoft YaHei",sans-serif':'8px "Press Start 2P",monospace';
+    const x=Math.round(f.x),y=Math.round(f.y);ctx.fillStyle='#3a2412';ctx.fillText(f.txt,x+1,y+1);ctx.fillStyle=f.col;ctx.fillText(f.txt,x,y)})}
+
+/* ---------- HUD ---------- */
+let railKey='';
+function hud(){
+  $('hDay').textContent=game.day+1;$('hCoins').textContent='$'+game.coins;
+  const s=Math.ceil(game.time);$('hTime').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+  $('tPill').classList.toggle('warn',game.mode==='play'&&game.time<20);
+  const k=orders.map(o=>o.id+':'+Math.ceil(o.t/o.max*20)).join(',')+game.mode;
+  if(k===railKey)return;railKey=k;
+  const rail=$('rail');
+  if(!orders.length){rail.innerHTML='<span class="empty kai">'+(game.mode==='play'?'等客人点菜…':'订单会出现在这里')+'</span>';return}
+  rail.innerHTML=orders.map(o=>{const rc=RECIPES[o.r],f=o.t/o.max;
+    return '<div class="ord'+(f<.3?' hurry':'')+'"><b class="kai">'+rc.name+'</b><div class="ic">'+rc.parts.map(p=>'<img alt="" src="'+iconURL(p)+'">').join('')+'</div><div class="t"><i style="width:'+Math.round(f*100)+'%"></i></div></div>'}).join('')}
+
+/* ---------- screens ---------- */
+const WKEY=p=>'luluValley:wallet:'+p;
+const wallet=p=>{try{return +localStorage.getItem(WKEY(p))||0}catch(e){return 0}};
+const deposit=(p,v)=>{const t=wallet(p)+v;try{localStorage.setItem(WKEY(p),t)}catch(e){}return t};
+const bestKey=d=>'luluKitchen:best:'+d;
+const best=d=>{try{return +localStorage.getItem(bestKey(d))||0}catch(e){return 0}};
+const setBest=(d,v)=>{try{localStorage.setItem(bestKey(d),v)}catch(e){}};
+function report(name,coins,total){try{if(window.parent!==window)window.parent.postMessage({source:'lulu-kitchen',type:'deposit',player:name,coins,level:game.day+1,mode:game.vs?'coop':'solo',wallet:total},'*')}catch(e){}}
+const num=v=>'<span class="num">$'+v+'</span>';
+const ov=$('ov');
+function show(html){ov.innerHTML='<div class="panel">'+html+'</div>';ov.classList.add('on');const b=ov.querySelector('button');if(b)b.focus({preventScroll:true})}
+function hide(){ov.classList.remove('on');ov.innerHTML=''}
+function starsOf(d,c){return DAYS[d].stars.filter(s=>c>=s).length}
+function starHTML(n){return '<div class="stars">'+[0,1,2].map(i=>'<span class="'+(i<n?'':'off')+'">★</span>').join('')+'</div>'}
+function showTitle(){
+  game.mode='title';
+  show('<h2>Lulu Kitchen</h2><p class="kai">两只噜开了一家小厨房！拿食材、切菜、下锅、装盘，赶在客人等不及之前把菜送到出菜口。</p>'
+   +'<p class="small kai">选一天</p><div class="row" style="margin-top:4px">'+DAYS.map((d,i)=>'<button class="'+(game.startDay===i?'':'ghost')+'" aria-pressed="'+(game.startDay===i)+'" data-day="'+i+'">第 '+(i+1)+' 天 · '+d.name+'</button>').join('')+'</div>'
+   +'<p class="small kai">最好成绩：'+DAYS.map((d,i)=>'第'+(i+1)+'天 '+num(best(i))).join(' · ')+'</p>'
+   +'<p class="small kai" style="margin-top:12px">单人营业（手机也能玩）</p><div class="row" style="margin-top:4px">'+PLAYERS.map((p,i)=>'<button data-p="'+i+'">'+p+' 开店</button>').join('')+'</div>'
+   +'<p class="small kai" style="margin-top:12px">双人营业（电脑键盘）</p><div class="row" style="margin-top:4px"><button data-act="coop">两个噜一起开店</button></div>'
+   +'<div class="row"><button class="ghost" data-act="help">玩法说明 · 菜谱</button></div>')}
+let prevMode='title';
+function showHelp(){if(game.mode!=='title'&&game.mode!=='play')return;prevMode=game.mode;game.mode='help';inputs.forEach(k=>Object.assign(k,{u:0,d:0,l:0,r:0,c:0}));
+  const im=k=>'<img alt="" src="'+iconURL(k)+'">';
+  show('<h2>How to play</h2><div class="keys kai">'
+   +'<div><b>目标</b>上方是客人的订单，每张单子有倒计时。把菜做好装进盘子，送到右边红白条纹的出菜口。越快送到小费越多，超时扣 $10。每天营业 3 分钟。</div>'
+   +'<div><b>单人操作</b><kbd>WASD</kbd> / 方向键走路 · <kbd>Space</kbd> 拿起或放下 · 按住 <kbd>F</kbd> 切菜。手机用画面下方的方向键和「拿 / 放」「切 / 用」按钮。</div>'
+   +'<div><b>双人操作（电脑键盘）</b>李耘噜：<kbd>WASD</kbd> 走路，<kbd>Space</kbd> 拿 / 放，按住 <kbd>F</kbd> 切菜<br>叶炜噜：方向键走路，<kbd>Enter</kbd> 拿 / 放，按住 <kbd>/</kbd> 切菜</div>'
+   +'<div><b>厨房</b>左边和上面的木箱里是食材；砧板用来切；黄色油锅炸、黑色铁板煎烤、银色汤锅煮；右边有盘子、出菜口和垃圾桶。做错了就扔进垃圾桶（盘子会留下）。</div>'
+   +'<div><b>菜谱</b>'
+   +im('watermelon:chopped')+im('kiwi:chopped')+' 西瓜猕猴桃拼盘：两样都切好，放进同一个盘子<br>'
+   +im('mango:chopped')+im('dragonfruit:chopped')+' 芒果火龙果拼盘：两样都切好装盘<br>'
+   +im('potato:fried')+' 薯条：土豆切条 → 放进油锅炸<br>'
+   +im('bun:raw')+im('beef:cooked')+' 汉堡：牛肉切好 → 铁板煎成肉饼，盘子里再放一个面包<br>'
+   +im('noodle:boiled')+im('beef:chopped')+' 牛肉面：面条放进汤锅煮；牛肉切片；一起装盘<br>'
+   +im('lamb:grilled')+im('lamb:grilled')+' 烤羊肉串：羊肉切块串好 → 铁板烤，一盘要两串</div>'
+   +'<div><b>小心烧焦</b>锅里的东西熟了会「叮」一声，不拿走的话上面会闪红色感叹号，再等一会儿就烧焦变黑，只能扔掉。</div>'
+   +'<div><b>小技巧</b>拿着盘子对着锅或砧板按「拿 / 放」，会直接把菜装进盘子。先把盘子放在台面上，再把做好的东西一样样放上去也可以。</div>'
+   +'</div><div class="row"><button data-act="closehelp">好的，开店！</button></div>')}
+function closeHelp(){if(prevMode==='play'){hide();game.mode='play';cv.focus({preventScroll:true})}else showTitle()}
+function setTouch(){$('touch').classList.toggle('on',!game.vs);
+  $('hint').textContent=game.vs?'李耘噜 WASD + Space 拿放 + F 切 · 叶炜噜 方向键 + Enter 拿放 + / 切':'拿食材 → 切 → 下锅 → 装盘 → 送到出菜口'}
+function startGame(vs,who){game.vs=vs;game.day=game.startDay;
+  P=vs?[mkPlayer(0,0,6*TS+8,4*TS+12),mkPlayer(1,1,14*TS+8,4*TS+12)]:[mkPlayer(who,0,9*TS+8,4*TS+12)];setTouch();startDay()}
+function startDay(){buildMap();orders=[];floats=[];parts=[];Object.assign(game,{time:DAYLEN,coins:0,served:0,missed:0,next:2.5});
+  P.forEach((p,i)=>{p.hold=null;p.served=0;p.x=(game.vs?(i?14:6):9)*TS+8;p.y=4*TS+12;p.face='d'});
+  inputs.forEach(k=>Object.assign(k,{u:0,d:0,l:0,r:0,c:0}));newOrder();railKey='';hide();game.mode='play';cv.focus({preventScroll:true})}
+function endDay(){
+  game.mode='over';sfx('end');const c=game.coins,st=starsOf(game.day,c),nb=c>best(game.day);if(nb)setBest(game.day,c);
+  const share=P.length>1?Math.floor(c/2):c;
+  const lines=P.map(p=>{const t=deposit(p.name,share);report(p.name,share,t);return '<div><b>'+p.name+'</b> 送出 '+p.served+' 份 · 存进钱包 '+num(share)+'，现在共 '+num(t)+'</div>'}).join('');
+  const lastDay=game.day===DAYS.length-1;
+  show('<h2>打烊啦！</h2><p class="kai">第 '+(game.day+1)+' 天「'+DAYS[game.day].name+'」</p>'+starHTML(st)
+   +'<p class="kai">今天赚了 '+num(c)+'（'+(nb?'新纪录！':'最好成绩 '+num(best(game.day)))+'）· 送出 '+game.served+' 份 · 超时 '+game.missed+' 份</p>'
+   +'<p class="small kai">星星线：'+DAYS[game.day].stars.map(num).join(' / ')+'</p>'
+   +'<div class="keys kai">'+lines+'</div>'
+   +'<div class="row">'+(lastDay?'':'<button data-act="nextday">第 '+(game.day+2)+' 天 · '+DAYS[game.day+1].name+'</button>')+'<button class="'+(lastDay?'':'ghost')+'" data-act="again">再开一次</button><button class="ghost" data-act="title">回到首页</button></div>')}
+
+/* ---------- input ---------- */
+const MAP2=[{w:'u',a:'l',s:'d',d:'r',f:'c'},{ArrowUp:'u',ArrowLeft:'l',ArrowDown:'d',ArrowRight:'r','/':'c'}],ACT2=[[' '],['Enter','.']];
+const MAP1={w:'u',a:'l',s:'d',d:'r',ArrowUp:'u',ArrowLeft:'l',ArrowDown:'d',ArrowRight:'r',f:'c',k:'c','/':'c'},ACT1=[' ','Enter','j','e'];
+function norm(e){return e.key.length===1?e.key.toLowerCase():e.key}
+addEventListener('keydown',e=>{if(game.mode!=='play')return;const k=norm(e);
+  if(!game.vs){if(ACT1.includes(k)){e.preventDefault();if(!e.repeat)act(P[0]);return}if(MAP1[k]){e.preventDefault();inputs[0][MAP1[k]]=1}return}
+  for(let i=0;i<2;i++){if(ACT2[i].includes(k)){e.preventDefault();if(!e.repeat)act(P[i]);return}if(MAP2[i][k]){e.preventDefault();inputs[i][MAP2[i][k]]=1;return}}});
+addEventListener('keyup',e=>{const k=norm(e);
+  if(!game.vs){if(MAP1[k])inputs[0][MAP1[k]]=0;return}
+  for(let i=0;i<2;i++)if(MAP2[i][k])inputs[i][MAP2[i][k]]=0});
+document.querySelectorAll('#touch button').forEach(b=>{const a=b.dataset.k;
+  const on=e=>{e.preventDefault();if(game.mode!=='play')return;if(a==='a')act(P[0]);else inputs[0][a]=1},off=e=>{e.preventDefault();if(a!=='a')inputs[0][a]=0};
+  b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointerleave',off);b.addEventListener('pointercancel',off);b.addEventListener('contextmenu',e=>e.preventDefault())});
+ov.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.day!==undefined){game.startDay=+b.dataset.day;showTitle()}
+  else if(b.dataset.p!==undefined)startGame(false,+b.dataset.p);
+  else if(b.dataset.act==='coop')startGame(true);
+  else if(b.dataset.act==='nextday'){game.day++;startDay()}
+  else if(b.dataset.act==='again')startDay();
+  else if(b.dataset.act==='title')showTitle();
+  else if(b.dataset.act==='help')showHelp();
+  else if(b.dataset.act==='closehelp')closeHelp()});
+$('helpBtn').addEventListener('click',showHelp);
+$('muteBtn').addEventListener('click',e=>{muted=!muted;e.currentTarget.textContent=muted?'Sound off':'Sound on';e.currentTarget.setAttribute('aria-pressed',muted)});
+document.addEventListener('visibilitychange',()=>{paused=document.hidden});
+
+/* ---------- loop ---------- */
+let last=0;
+function frame(ts){const dt=Math.min(1/30,(ts-last)/1000||0);last=ts;
+  if(!paused&&game.mode==='play')update(dt);else T+=dt;
+  ambient(dt);draw();hud();requestAnimationFrame(frame)}
+buildMap();P=[mkPlayer(0,0,6*TS+8,4*TS+12),mkPlayer(1,1,14*TS+8,4*TS+12)];showTitle();requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
