@@ -7,7 +7,7 @@
 | `assets/residents/` | 12 位居民（含团子出门装），透明底 | Kristie | 文件名用居民名 |
 | `valley/src/assets/sprites/` | 山谷里用的小精灵：李耘噜、叶炜噜（72 像素高），西瓜、芒果各 4 个生长阶段（48×48 一格） | Kristie 原画，用 `valley/scripts/make_sprites.py` 缩小、去相框、去底色 | 原画改了就重新跑 `npm run sprites` |
 | `assets/concept/` | 噜噜家两版、小镇广场概念图 | Kristie | 只做参考，不直接进游戏 |
-| `maps/lulu_home/` | 噜噜家 Tiled 地图、地面和物件素材 | Claude 生成 | 物件以后可以换成 Kristie 画的同名图片 |
-| `minigames/*` | 三个小游戏，角色精灵内嵌在文件里 | Claude 生成，角色画像来自 Kristie | |
+| `maps/lulu_home/` | 噜噜家 Tiled 地图、地面和物件素材 | 项目内生成 | 物件以后可以换成 Kristie 画的同名图片 |
+| `minigames/*` | 三个小游戏，角色精灵内嵌在文件里 | 项目内生成，角色画像来自 Kristie | |
 
 所有原画只用于本项目，请勿另作他用。
