@@ -1,139 +1,69 @@
-import Phaser from 'phaser';
 import cropData from '../data/crops.json';
-import playerData from '../data/players.json';
-import { drawHud, showToast } from '../hud';
+import { showToast } from '../hud';
 import { cropName, t } from '../i18n/t';
+import { gameNow } from '../logic/clock';
 import { cropStage } from '../logic/crops';
 import { farmsFrom, plotAt, plotKey, tapPlot, type TapResult } from '../logic/farm';
-import { gameNow } from '../logic/clock';
-import { loadFarm, readWallet, saveFarm, saveKey, type Store } from '../logic/storage';
-import type { Crop, FarmState, Player, PlayerId } from '../logic/types';
-import { grade } from '../look/grade';
+import { loadFarm, saveFarm, saveKey } from '../logic/storage';
+import type { Crop, FarmState, PlayerId } from '../logic/types';
 import { paintGround } from '../look/paint';
+import { toScreen, type Tile } from '../map/grid';
+import { homeMap } from '../map/maps';
+import type { Area } from '../map/tmx';
+import type { Store } from '../logic/storage';
 import type { Look } from '../look/types';
-import { homeMap as map, objectImages } from '../map/home';
-import { toScreen, toTile, toTileDelta, type Tile } from '../map/grid';
-import { findPath, move } from '../map/walk';
-import { CROP_FRAME, sprites } from '../sprites';
-import { addAmbient } from './ambient';
+import { addOutdoor } from './ambient';
+import { players, WalkScene } from './WalkScene';
 
 const crops: Record<string, Crop> = cropData;
-const players = playerData as Player[];
-const WALK = 110;
 // Things that sit flush on the ground or the water and would look odd with a blob under them.
 const NO_SHADOW = ['waterfall', 'bridge', 'fence', 'house', 'greenhouse', 'windmill', 'dock'];
 
-export class ValleyScene extends Phaser.Scene {
-  private farms = farmsFrom(map.areas, map);
+export class ValleyScene extends WalkScene {
+  private farms = farmsFrom(homeMap.areas, homeMap);
   private farm!: FarmState;
-  private active: PlayerId = 'li';
-  private pos = {} as Record<PlayerId, Tile>;
-  private actors = {} as Record<PlayerId, Phaser.GameObjects.Image>;
-  private shadows = {} as Record<PlayerId, Phaser.GameObjects.Ellipse>;
   private plots = new Map<string, Phaser.GameObjects.Sprite>();
-  private pads = new Map<string, number>();
-  private route: Tile[] = [];
-  private tapOnArrive?: { x: number; y: number };
-  private keys!: Phaser.Types.Input.Keyboard.CursorKeys;
+  private entry = 'start';
 
-  constructor(
-    private speed: number,
-    private store: Store,
-    private look: Look,
-  ) {
-    super('valley');
+  constructor(...args: [number, Store, Look]) {
+    super('valley', ...args);
+    this.map = homeMap;
+  }
+
+  init(data: { entry?: string }) {
+    this.entry = data.entry ?? 'start';
   }
 
   private now() {
     return gameNow(Date.now(), this.speed);
   }
 
-  preload() {
-    for (const [path, url] of Object.entries(objectImages)) this.load.image(path, url);
-    for (const p of players) {
-      this.load.image(p.id, sprites[p.id]);
-      this.load.spritesheet(p.crop, sprites[p.crop], { frameWidth: CROP_FRAME, frameHeight: CROP_FRAME });
-    }
-  }
-
   create() {
     this.farm = loadFarm(this.store, saveKey(this.speed));
-    this.drawGround();
-    this.drawObjects();
+    this.plots.clear();
+    this.paint('ground', () => paintGround(this.map, this.look));
     this.drawPlots();
-    this.spawnActors();
-    addAmbient(this, map, this.look);
+    this.startWorld(this.spot(this.entry === 'door' ? 'door_out' : `spawn_${this.active}`), NO_SHADOW);
+    addOutdoor(this, this.map, this.look);
 
     const cam = this.cameras.main;
     cam.postFX.addVignette(0.5, 0.5, 0.9, this.look.vignette);
-    cam.setBounds(0, 0, map.width * map.tileWidth, map.height * map.tileHeight).setRoundPixels(true);
-    cam.startFollow(this.actors[this.active], true);
+    cam.setBounds(0, 0, this.map.width * this.map.tileWidth, this.map.height * this.map.tileHeight).setRoundPixels(true);
     cam.setZoom(2);
-
-    this.keys = this.input.keyboard!.createCursorKeys();
-    this.input.keyboard!.on('keydown-ONE', () => this.switchTo('li'));
-    this.input.keyboard!.on('keydown-TWO', () => this.switchTo('ye'));
-    this.input.on('pointerdown', (p: Phaser.Input.Pointer) => this.onTap(toTile(map, { x: p.worldX, y: p.worldY })));
-
-    this.time.addEvent({ delay: 1000, loop: true, callback: () => this.refresh() });
-    const refresh = () => this.refresh();
-    window.addEventListener('focus', refresh);
-    window.addEventListener('storage', refresh);
-    this.refresh();
+    this.follow();
   }
 
-  update(_time: number, delta: number) {
-    const k = this.keys;
-    const dx = Number(k.right.isDown) - Number(k.left.isDown);
-    const dy = Number(k.down.isDown) - Number(k.up.isDown);
-    if (dx || dy) {
-      this.stop();
-      const len = Math.hypot(dx, dy);
-      this.walk((dx / len) * WALK * (delta / 1000), (dy / len) * WALK * (delta / 1000));
-    } else if (this.route.length) {
-      this.walkRoute(WALK * (delta / 1000));
-    }
+  protected onArea(area: Area) {
+    if (area.type === 'door') this.leave('house', { floor: '1f', from: 'outside' });
   }
 
-  private walk(sx: number, sy: number): boolean {
-    const id = this.active;
-    const next = move(map, this.pos[id], toTileDelta(map, sx, sy));
-    const moved = next !== this.pos[id];
-    this.pos[id] = next;
-    this.placeActor(id);
-    return moved;
-  }
-
-  private walkRoute(step: number) {
-    const from = toScreen(map, this.pos[this.active]);
-    const to = toScreen(map, this.route[0]);
-    const dist = Math.hypot(to.x - from.x, to.y - from.y);
-    const s = Math.min(step, dist);
-    const moved = dist > 0 && this.walk(((to.x - from.x) / dist) * s, ((to.y - from.y) / dist) * s);
-    if (dist <= step) {
-      this.route.shift();
-      if (!this.route.length && this.tapOnArrive) this.tap(this.tapOnArrive.x, this.tapOnArrive.y);
-      if (!this.route.length) this.tapOnArrive = undefined;
-    } else if (!moved) {
-      this.stop();
-    }
-  }
-
-  private stop() {
-    this.route = [];
-    this.tapOnArrive = undefined;
-  }
-
-  private onTap(tile: Tile) {
+  protected onTap(tile: Tile) {
     const x = Math.floor(tile.tx);
     const y = Math.floor(tile.ty);
     const onPlot = plotAt(this.farms, x, y);
-    if (onPlot && onPlot.owner !== this.active) {
-      this.tap(x, y);
-      return;
-    }
-    this.route = findPath(map, this.pos[this.active], onPlot ? { tx: x + 0.5, ty: y + 0.5 } : tile);
-    this.tapOnArrive = onPlot && this.route.length ? { x, y } : undefined;
+    if (!onPlot) return this.goTo(tile);
+    if (onPlot.owner !== this.active) return this.tap(x, y);
+    this.goTo({ tx: x + 0.5, ty: y + 0.5 }, () => this.tap(x, y));
   }
 
   private tap(x: number, y: number) {
@@ -157,109 +87,27 @@ export class ValleyScene extends Phaser.Scene {
     if (r.kind === 'growing') showToast(t('growing', { crop, left: duration(r.msLeft / this.speed) }));
   }
 
-  switchTo(id: PlayerId) {
-    this.active = id;
-    this.stop();
-    this.cameras.main.startFollow(this.actors[id], true);
-    this.refresh();
-  }
-
-  private refresh() {
+  protected refresh() {
     const now = this.now();
     for (const [key, sprite] of this.plots) {
       const plot = this.farm.plots[key];
       sprite.setVisible(!!plot);
       if (plot) sprite.setTexture(plot.crop, cropStage(crops[plot.crop], plot, now));
     }
-    drawHud({
-      players,
-      active: this.active,
-      wallets: { li: readWallet(this.store, players[0].name), ye: readWallet(this.store, players[1].name) },
-      bag: this.farm.bag[this.active],
-      speed: this.speed,
-    });
-  }
-
-  private drawGround() {
-    const { width, height, pixels } = paintGround(map, this.look);
-    const tex = this.textures.createCanvas('ground', width, height)!;
-    tex.context.putImageData(new ImageData(pixels, width, height), 0, 0);
-    tex.refresh();
-    this.add.image(0, 0, 'ground').setOrigin(0).setDepth(-3);
-  }
-
-  // Returns the graded texture and how many transparent rows sit under the art,
-  // so shadows land at the object's real base.
-  private gradedTexture(key: string): { key: string; pad: number } {
-    const graded = `${key}#graded`;
-    if (!this.textures.exists(graded)) {
-      const src = this.textures.get(key).getSourceImage() as HTMLImageElement;
-      const tex = this.textures.createCanvas(graded, src.width, src.height)!;
-      tex.context.drawImage(src, 0, 0);
-      const data = tex.context.getImageData(0, 0, src.width, src.height);
-      grade(data.data, this.look.objects);
-      tex.context.putImageData(data, 0, 0);
-      tex.refresh();
-      this.pads.set(graded, bottomPad(data));
-    }
-    return { key: graded, pad: this.pads.get(graded)! };
-  }
-
-  private shadow(x: number, y: number, width: number): Phaser.GameObjects.Ellipse {
-    const w = Math.round(width);
-    const h = Math.max(4, Math.round(w * 0.32));
-    const color = Phaser.Display.Color.HexStringToColor(this.look.shadow).color;
-    return this.add.ellipse(Math.round(x), Math.round(y), w, h, color, 0.22).setDepth(-1.5);
-  }
-
-  private drawObjects() {
-    // Decor lies flat on the ground, so it always stays under characters.
-    for (const [list, flat] of [[map.decor, true], [map.objects, false]] as const) {
-      for (const o of list) {
-        const p = { x: o.x, y: o.y };
-        const { key, pad } = this.gradedTexture(map.tiles.get(o.gid)!.image!);
-        const img = this.add.image(p.x, p.y, key).setOrigin(0.5, 1);
-        img.setDisplaySize(o.width, o.height).setDepth(flat ? -1 : p.y);
-        if (!flat && !NO_SHADOW.some((n) => o.name.startsWith(n))) this.shadow(p.x, p.y - pad - 1, o.width * 0.6);
-      }
-    }
+    super.refresh();
   }
 
   private drawPlots() {
     for (const f of this.farms) {
       for (let y = f.y; y < f.y + f.height; y++) {
         for (let x = f.x; x < f.x + f.width; x++) {
-          const p = toScreen(map, { tx: x + 0.5, ty: y + 1 });
+          const p = toScreen(this.map, { tx: x + 0.5, ty: y + 1 });
           const sprite = this.add.sprite(p.x, p.y - 2, players[0].crop, 0).setOrigin(0.5, 1).setDepth(p.y - 2);
           this.plots.set(plotKey(x, y), sprite);
         }
       }
     }
   }
-
-  private spawnActors() {
-    for (const p of players) {
-      const spawn = map.areas.find((a) => a.type === 'spawn' && a.props.player === p.id)!;
-      this.pos[p.id] = toTile(map, spawn);
-      this.shadows[p.id] = this.shadow(0, 0, 34);
-      this.actors[p.id] = this.add.image(0, 0, p.id).setOrigin(0.5, 1);
-      this.placeActor(p.id);
-    }
-  }
-
-  private placeActor(id: PlayerId) {
-    const p = toScreen(map, this.pos[id]);
-    // +0.5 keeps a character in front of a crop on the tile it stands on.
-    this.actors[id].setPosition(p.x, p.y).setDepth(p.y + 0.5);
-    this.shadows[id].setPosition(Math.round(p.x), Math.round(p.y - 2));
-  }
-}
-
-function bottomPad({ data, width, height }: ImageData): number {
-  for (let y = height - 1; y >= 0; y--) {
-    for (let x = 0; x < width; x++) if (data[(y * width + x) * 4 + 3]) return height - 1 - y;
-  }
-  return 0;
 }
 
 const nameOf = (id: PlayerId) => players.find((p) => p.id === id)!.name;

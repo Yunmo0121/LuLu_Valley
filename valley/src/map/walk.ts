@@ -2,7 +2,9 @@ import type { Tile } from './grid';
 import type { Area, ValleyMap } from './tmx';
 
 // Things you can walk over or that are just scenery on the ground.
-const WALK_THROUGH = ['bridge', 'dock', 'picnic', 'lily', 'flowers', 'stone_step'];
+const WALK_THROUGH = ['bridge', 'dock', 'picnic', 'lily', 'flowers', 'rug', 'door_mat'];
+// These have hand-drawn Logic "block" areas instead, so the doorway in front stays open.
+const OWN_FOOTPRINT = ['house', 'greenhouse', 'bed', 'stairs'];
 
 const inArea = (map: ValleyMap, a: Area, tx: number, ty: number) => {
   const x = tx * map.tileWidth;
@@ -26,7 +28,7 @@ function solids(map: ValleyMap): Set<number> {
     }
   };
   for (const o of map.objects) {
-    if (WALK_THROUGH.some((n) => o.name.startsWith(n))) continue;
+    if ([...WALK_THROUGH, ...OWN_FOOTPRINT].some((n) => o.name.startsWith(n))) continue;
     const half = Math.max(8, o.width * 0.25);
     mark(o.x - half, o.y - 10, o.x + half, o.y);
   }
