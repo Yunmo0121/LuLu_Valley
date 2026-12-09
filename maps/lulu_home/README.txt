@@ -4,8 +4,13 @@
 用 Tiled 打开 lulu_home.tmx。.tmx、两个 .tsx、lulu_ground.png 和 objects 文件夹要放在一起。
 
 文件说明
+- tent.tmx             帐篷里面，9×7 格
 - house_1f.tmx / house_2f.tmx  小屋的一楼客厅、二楼卧室，16×11 格
-- room.tsx/.png        房间地面格子：地板 floor、后墙 wall、侧墙和前墙 edge（后两种不能走）
+- room.tsx/.png        房间地面格子：地板 floor、后墙 wall、侧墙和前墙 edge、帐篷布 canvas、草编地垫 mat
+
+三种家
+帐篷、一层小屋、两层小屋放在地图同一个位置。物件和 Logic 区域可以加属性 home=tent / cottage / house
+（多个用逗号隔开，比如 cottage,house），游戏只显示和现在的家对得上的那些；没有这个属性的一直都在。
 - lulu_home.tmx        地图本体，48×32 格，正交（斜上方俯视），每格 32×32
 - lulu_ground.tsx/.png 地面格子：草地、带花草地、水、耕地、小路、山顶、草坡、远景、石崖
                        （游戏里的地面是代码按这些格子重新画的，这里的颜色只用来看位置）

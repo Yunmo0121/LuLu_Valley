@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="9" height="7" tilewidth="32" tileheight="32" infinite="0" nextlayerid="5" nextobjectid="8">
+ <properties><property name="name" value="帐篷"/></properties>
+ <tileset firstgid="1" source="room.tsx"/>
+ <tileset firstgid="6" source="lulu_objects.tsx"/>
+ <layer id="1" name="Ground" width="9" height="7">
+  <data encoding="csv">
+3,4,4,4,4,4,4,4,3,
+3,4,4,4,4,4,4,4,3,
+3,5,5,5,5,5,5,5,3,
+3,5,5,5,5,5,5,5,3,
+3,5,5,5,5,5,5,5,3,
+3,5,5,5,5,5,5,5,3,
+3,3,3,3,5,3,3,3,3
+</data>
+ </layer>
+ <objectgroup id="2" name="Decor">
+  <object id="3" name="sleeping_bag_pink" gid="67" x="76.8" y="166.4" width="34" height="70"></object>
+  <object id="4" name="sleeping_bag_orange" gid="66" x="124.8" y="166.4" width="34" height="70"></object>
+  <object id="5" name="door_mat" gid="45" x="144.0" y="222.4" width="54" height="19"></object>
+ </objectgroup>
+ <objectgroup id="3" name="Objects">
+  <object id="1" name="lantern" gid="65" x="208.0" y="80.0" width="12" height="26"></object>
+  <object id="2" name="crate" gid="64" x="224.0" y="102.4" width="35" height="38"></object>
+ </objectgroup>
+ <objectgroup id="4" name="Logic" visible="0">
+  <object id="6" name="exit" type="exit" x="128" y="204" width="32" height="19"><properties></properties></object>
+  <object id="7" name="from_outside" type="spawn" x="166" y="172"><properties><property name="from" value="outside"/></properties><point/></object>
+ </objectgroup>
+</map>
