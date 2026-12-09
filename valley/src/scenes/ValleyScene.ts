@@ -12,7 +12,7 @@ import { grade } from '../look/grade';
 import { paintGround } from '../look/paint';
 import type { Look } from '../look/types';
 import { homeMap as map, objectImages } from '../map/home';
-import { objectTile, toScreen, toTile, toTileDelta, type Tile } from '../map/iso';
+import { toScreen, toTile, toTileDelta, type Tile } from '../map/grid';
 import { findPath, move } from '../map/walk';
 import { CROP_FRAME, sprites } from '../sprites';
 import { addAmbient } from './ambient';
@@ -21,10 +21,10 @@ const crops: Record<string, Crop> = cropData;
 const players = playerData as Player[];
 const WALK = 110;
 // Things that sit flush on the ground or the water and would look odd with a blob under them.
-const NO_SHADOW = ['cliff', 'waterfall', 'bridge', 'fence', 'stone_step', 'house'];
+const NO_SHADOW = ['waterfall', 'bridge', 'fence', 'house', 'greenhouse', 'windmill', 'dock'];
 
 export class ValleyScene extends Phaser.Scene {
-  private farms = farmsFrom(map.areas, map.tileHeight);
+  private farms = farmsFrom(map.areas, map);
   private farm!: FarmState;
   private active: PlayerId = 'li';
   private pos = {} as Record<PlayerId, Tile>;
@@ -65,11 +65,8 @@ export class ValleyScene extends Phaser.Scene {
     addAmbient(this, map, this.look);
 
     const cam = this.cameras.main;
-    cam.setBackgroundColor(this.look.lake);
     cam.postFX.addVignette(0.5, 0.5, 0.9, this.look.vignette);
-    const mapW = map.width * map.tileWidth;
-    const mapH = ((map.width + map.height) * map.tileHeight) / 2;
-    cam.setBounds(-160, -160, mapW + 320, mapH + 320).setRoundPixels(true);
+    cam.setBounds(0, 0, map.width * map.tileWidth, map.height * map.tileHeight).setRoundPixels(true);
     cam.startFollow(this.actors[this.active], true);
     cam.setZoom(2);
 
@@ -219,7 +216,7 @@ export class ValleyScene extends Phaser.Scene {
     // Decor lies flat on the ground, so it always stays under characters.
     for (const [list, flat] of [[map.decor, true], [map.objects, false]] as const) {
       for (const o of list) {
-        const p = toScreen(map, objectTile(map, o.x, o.y));
+        const p = { x: o.x, y: o.y };
         const { key, pad } = this.gradedTexture(map.tiles.get(o.gid)!.image!);
         const img = this.add.image(p.x, p.y, key).setOrigin(0.5, 1);
         img.setDisplaySize(o.width, o.height).setDepth(flat ? -1 : p.y);
@@ -232,8 +229,8 @@ export class ValleyScene extends Phaser.Scene {
     for (const f of this.farms) {
       for (let y = f.y; y < f.y + f.height; y++) {
         for (let x = f.x; x < f.x + f.width; x++) {
-          const p = toScreen(map, { tx: x + 0.5, ty: y + 0.5 });
-          const sprite = this.add.sprite(p.x, p.y + 8, players[0].crop, 0).setOrigin(0.5, 1).setDepth(p.y);
+          const p = toScreen(map, { tx: x + 0.5, ty: y + 1 });
+          const sprite = this.add.sprite(p.x, p.y - 2, players[0].crop, 0).setOrigin(0.5, 1).setDepth(p.y - 2);
           this.plots.set(plotKey(x, y), sprite);
         }
       }
@@ -243,7 +240,7 @@ export class ValleyScene extends Phaser.Scene {
   private spawnActors() {
     for (const p of players) {
       const spawn = map.areas.find((a) => a.type === 'spawn' && a.props.player === p.id)!;
-      this.pos[p.id] = objectTile(map, spawn.x, spawn.y);
+      this.pos[p.id] = toTile(map, spawn);
       this.shadows[p.id] = this.shadow(0, 0, 34);
       this.actors[p.id] = this.add.image(0, 0, p.id).setOrigin(0.5, 1);
       this.placeActor(p.id);
