@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<tileset version="1.10" tiledversion="1.11.0" name="lulu_objects" tilewidth="223" tileheight="276" tilecount="48" columns="0" objectalignment="bottom">
+<tileset version="1.10" tiledversion="1.11.0" name="lulu_objects" tilewidth="223" tileheight="276" tilecount="54" columns="0" objectalignment="bottom">
  <grid orientation="orthogonal" width="32" height="32"/>
  <tile id="1" type="bush"><image source="objects/bush.png" width="50" height="38"/></tile>
  <tile id="2" type="cherry_swing"><image source="objects/cherry_swing.png" width="86" height="109"/></tile>
@@ -49,4 +49,10 @@
  <tile id="53" type="wardrobe"><image source="objects/wardrobe.png" width="63" height="107"/></tile>
  <tile id="54" type="window_curtain"><image source="objects/window_curtain.png" width="75" height="63"/></tile>
  <tile id="55" type="window_round"><image source="objects/window_round.png" width="38" height="39"/></tile>
+ <tile id="56" type="house_small"><image source="objects/house_small.png" width="223" height="206"/></tile>
+ <tile id="57" type="tent"><image source="objects/tent.png" width="112" height="91"/></tile>
+ <tile id="58" type="crate"><image source="objects/crate.png" width="35" height="38"/></tile>
+ <tile id="59" type="lantern"><image source="objects/lantern.png" width="12" height="26"/></tile>
+ <tile id="60" type="sleeping_bag_orange"><image source="objects/sleeping_bag_orange.png" width="34" height="70"/></tile>
+ <tile id="61" type="sleeping_bag_pink"><image source="objects/sleeping_bag_pink.png" width="34" height="70"/></tile>
 </tileset>
