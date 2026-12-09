@@ -6,7 +6,7 @@
 
 ## 山谷 Valley
 
-山谷本体在 `valley/`，现在是能玩的雏形：
+山谷本体在 `valley/`，现在是能玩的雏形，只支持电脑浏览器：
 
 - 方向键或点地面走路，会自己绕开水、从桥上过河。
 - 两个噜在自己的田里给对方种 TA 最爱吃的：叶炜噜给李耘噜种西瓜，李耘噜给叶炜噜种芒果。作物按真实时间长，熟了点一下，就送进对方的背包；芒果收完 12 小时后还会再结。
@@ -23,7 +23,12 @@ npm test
 npm run build
 ```
 
-地图直接读 `maps/lulu_home/` 里的 Tiled 文件，在 Tiled 里改完保存，刷新就能看到。角色和作物的小图由 `npm run sprites` 从 `assets/` 的原画生成（需要 Python 和 Pillow）。
+地图直接读 `maps/lulu_home/` 里的 Tiled 文件，在 Tiled 里改完保存，刷新就能看到。地面是游戏启动时按 `valley/src/data/look.json` 的配色一个像素一个像素画出来的。
+
+两个素材脚本（需要 Python、Pillow 和 NumPy）：
+
+- `npm run sprites`：从 `assets/` 的原画生成角色和作物的小图。
+- `npm run objects`：画房子、树、崖壁等地图物件，并同步 Tiled 图块集里的图片尺寸。
 
 推到 `main` 后，GitHub Actions 会跑测试、构建山谷，把入口页、小游戏和山谷一起发布到 GitHub Pages。
 

@@ -14,7 +14,7 @@ minigames/gold-rush/     捞金子（单文件 HTML，已完成）
 minigames/adventure/     橘子炮大冒险（单文件 HTML，已完成）
 minigames/kitchen/       噜闹厨房（单文件 HTML，已完成）
 valley/                  山谷本体（Vite + TypeScript + Phaser 3，待建）
-maps/lulu_home/          噜噜家的 Tiled 地图（.tmx + 两个 .tsx + 图片）
+maps/lulu_home/          噜噜家的 Tiled 地图（.tmx + 两个 .tsx + 图片；物件图由 valley/scripts/draw_objects.py 画）
 assets/                  原画：角色、作物、居民、概念图（见 assets/ASSETS.md）
 docs/                    ROADMAP、小游戏钱包说明、设定集、开发日志（docs/devlog/）
 ```
@@ -25,7 +25,8 @@ docs/                    ROADMAP、小游戏钱包说明、设定集、开发日
 
 - **主角**：两只水豚。李耘噜（玩家 1）：黄色水豚，头顶胡萝卜小帽，荷叶边软帽，粉色泡泡衣。叶炜噜（玩家 2）：黄色水豚，头顶小橘子，橙色背带裤，斜挎河豚小包。原画在 `assets/characters/`。
 - **视角**：2.5D 等距（isometric），地面格子 64×32，大角色。地图用 Tiled 画，导出 JSON 给 Phaser。
-- **画面**：参考 Sprout Lands 的柔和田园配色（只借风格，不用它的素材）。像素必须清晰：只按整数倍放大，`pixelArt: true`，不要平滑缩放。
+- **画面**：色彩明亮的世外桃源：清新的浅绿、奶油黄、天空蓝和珊瑚粉，山谷是浮在湖上的一座岛。氛围参考 *Cast n Chill*（只借感觉，不用它的素材、不照搬画面）。配色在 `valley/src/data/look.json`。像素必须清晰：只按整数倍放大，`pixelArt: true`，不要平滑缩放。
+- **平台**：山谷只做电脑版（固定放大 2 倍，窄屏幕显示提示）。三个小游戏保留手机版。
 - **两个人同住一栋噜噜小屋，各有一块菜地**，开局每人 3×2 = 6 块地。
 - **没有偷菜**。互动是为对方种 TA 最爱吃的东西，还有"想你"按钮、拍照、照片墙、寄信送礼。
 - **为对方种的作物**（每样 4 个阶段：种下、发芽、长大、成熟；图在 `assets/crops/`）：
