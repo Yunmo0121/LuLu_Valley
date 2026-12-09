@@ -2,14 +2,14 @@
 
 一次只做一个阶段。每个阶段结束时，GitHub Pages 上都要有一个能玩的版本。
 
-## 阶段 0：整理仓库，三个小游戏上线 ← 现在
+## 阶段 0：整理仓库，三个小游戏上线（完成）
 
 1. 把 `minigames/kitchen/index.html`（噜闹厨房）加进仓库。
 2. 入口页 `index.html` 加一张 "Lulu Kitchen 噜闹厨房" 卡片，和另外两张同样风格；再加一张 "Lulu Valley 进入山谷" 卡片，先标"建设中"。
 3. README 和 `docs/MINIGAMES_WALLET.md` 补上厨房（source 为 `lulu-kitchen`）。
 4. 确认三个游戏在 GitHub Pages 上都能打开，金币都存进同一个钱包。
 
-## 阶段 1：在山谷里走起来，种下第一颗种子
+## 阶段 1：在山谷里走起来，种下第一颗种子（雏形完成）
 
 1. 在 `valley/` 搭 Vite + TypeScript + Phaser 3 + Vitest 骨架，配好 GitHub Pages 的 base 路径和 Actions 部署。
 2. 读 `maps/lulu_home/lulu_home.tmx`（导出成 JSON 或直接读 tmx），用 Phaser 显示 2.5D 地图：Ground 图层 + Decor/Objects 两个物件图层，物件按底部的 y 排序遮挡。
@@ -19,7 +19,7 @@
 6. 顶部显示钱包金币（读 `luluValley:wallet:<玩家名>`）。存档存在 localStorage。
 7. 纯逻辑写单元测试：生长阶段计算、只能种自己的田、钱包读写。
 
-## 阶段 2：为对方种菜 + 全部作物
+## 阶段 2：为对方种菜 + 全部作物 ← 下一步
 
 - 十样作物全部切图入库；魔法种子的星星特效。
 - 去对方田里种 TA 最爱吃的东西，收获时弹"最爱！"。
@@ -31,6 +31,11 @@
 - 天色跟现实时间变化，夜里小屋窗户亮灯。
 - 走进小屋（`door_home`）切换到室内场景，摆家具。
 - 从山谷里打开小游戏（iframe），回来时钱包实时刷新。
+
+阶段 1 实际做法和原计划不同的地方（详见 `docs/devlog/stage-1.md`）：
+- 角色先用正面原图做静态精灵，走路动画还没做。
+- 收获的作物进背包，还不能换金币；种子免费。
+- 点地面会自动找路（绕水、过桥），但还会穿过房子和树。
 
 ## 以后
 

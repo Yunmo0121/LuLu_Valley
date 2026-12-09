@@ -6,6 +6,7 @@
 | 阶段 | 一句话 | 日志 |
 |---|---|---|
 | 0 | 三个单文件小游戏 + 入口页上线，共用一个浏览器本地钱包 | [stage-0.md](stage-0.md) |
+| 1 | Phaser 山谷雏形：读 Tiled 地图、走路找路、按真实时间种西瓜和芒果 | [stage-1.md](stage-1.md) |
 
 ## 现在的整体结构
 
@@ -16,13 +17,15 @@ flowchart LR
     gr["minigames/gold-rush/<br/>捞金子"]
     adv["minigames/adventure/<br/>橘子炮大冒险"]
     kit["minigames/kitchen/<br/>噜闹厨房"]
-    valley["valley/<br/>山谷本体（建设中）"]
+    valley["valley/<br/>山谷本体（Phaser）"]
   end
   ls[("浏览器 localStorage<br/>luluValley:wallet:李耘噜<br/>luluValley:wallet:叶炜噜")]
   arcade --> gr & adv & kit
-  arcade -.-> valley
+  arcade --> valley
   gr & adv & kit -- "每局结束 +金币" --> ls
-  valley -. "读余额 / 花钱" .-> ls
+  valley -- "读余额" --> ls
+  valley -- "田和背包" --> save[("localStorage<br/>luluValley:save")]
+  tiled["maps/lulu_home/<br/>Tiled 地图"] --> valley
 ```
 
 ## 每篇的格式

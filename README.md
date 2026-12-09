@@ -2,7 +2,30 @@
 
 李耘噜和叶炜噜的小山谷：种田、盖房子，还有一些可以两个人一起玩的小游戏。
 
-> 山谷本体还在做地图（Tiled，2.5D 等距视角）。下面的小游戏已经可以玩了。
+在线玩：`https://yunmo0121.github.io/LuLu_Valley/`
+
+## 山谷 Valley
+
+山谷本体在 `valley/`，现在是能玩的雏形：
+
+- 方向键或点地面走路，会自己绕开水、从桥上过河。
+- 李耘噜在自己的田里种西瓜，叶炜噜种芒果。作物按真实时间长，熟了点一下收进背包；芒果收完 12 小时后还会再结。
+- 按 `1` / `2` 或点顶上的名字换人。顶上显示两个噜的钱包，就是小游戏存钱的那个钱包。
+- 网址加 `?speed=60` 时间快 60 倍，用单独的测试存档，不影响正式的田。
+
+本地运行：
+
+```bash
+cd valley
+npm install
+npm run dev      # 打开终端里给出的地址，路径是 /LuLu_Valley/valley/
+npm test
+npm run build
+```
+
+地图直接读 `maps/lulu_home/` 里的 Tiled 文件，在 Tiled 里改完保存，刷新就能看到。角色和作物的小图由 `npm run sprites` 从 `assets/` 的原画生成（需要 Python 和 Pillow）。
+
+推到 `main` 后，GitHub Actions 会跑测试、构建山谷，把入口页、小游戏和山谷一起发布到 GitHub Pages。
 
 ## 小游戏 Mini-games
 
@@ -15,7 +38,7 @@
 每个游戏都是**一个独立的 HTML 文件**，代码、像素画、关卡和音效都在里面，不需要安装任何东西：
 
 - **直接玩**：下载文件，双击用浏览器打开。
-- **在线玩**：开启 GitHub Pages 后访问 `https://yunmo0121.github.io/LuLu_Valley/`。
+- **在线玩**：访问 `https://yunmo0121.github.io/LuLu_Valley/`。
 - **看代码**：游戏逻辑在每个文件底部的 `<script>` 里；角色图片以 base64 PNG 嵌在代码中。
 
 ### 捞金子 Gold Rush
