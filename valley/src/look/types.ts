@@ -11,7 +11,7 @@ export interface Look {
   treeline: string[];
   shadow: string;
   objects: Grade;
-  room: { floor: string[]; wall: string[]; wainscot: string[]; beam: string[]; edge: string[] };
+  room: { floor: string[]; wall: string[]; wainscot: string[]; beam: string[]; edge: string[]; canvas: string[]; mat: string[] };
   indoorVignette: number;
   vignette: number;
 }

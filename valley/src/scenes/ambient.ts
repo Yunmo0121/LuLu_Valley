@@ -25,7 +25,10 @@ export function addIndoor(scene: Phaser.Scene, map: ValleyMap): void {
 // Offsets from an object's bottom-centre anchor to a spot on its drawing,
 // matching the art made by draw_objects.py.
 const HUB = { x: -1, y: -104 };
-const CHIMNEY = { x: 57, y: -276 };
+const CHIMNEYS: Record<string, { x: number; y: number }> = {
+  house_home: { x: 57, y: -276 },
+  house_small: { x: 57, y: -206 },
+};
 const HEARTH = { y: -16 };
 
 // Per-frame effects must stop with their scene, or a restarted scene would keep
@@ -45,9 +48,10 @@ function windmills(scene: Phaser.Scene, map: ValleyMap) {
 }
 
 function smoke(scene: Phaser.Scene, map: ValleyMap) {
-  for (const o of named(map, 'house_home')) {
+  for (const o of map.objects.filter((o) => CHIMNEYS[o.name])) {
+    const chimney = CHIMNEYS[o.name];
     scene.add
-      .particles(o.x + CHIMNEY.x, o.y + CHIMNEY.y, 'puff', {
+      .particles(o.x + chimney.x, o.y + chimney.y, 'puff', {
         lifespan: 3200,
         speedX: { min: 2, max: 8 },
         speedY: { min: -14, max: -9 },

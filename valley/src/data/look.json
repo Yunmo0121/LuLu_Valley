@@ -80,6 +80,17 @@
     "edge": [
       "#6e4226",
       "#4e2e1a"
+    ],
+    "canvas": [
+      "#fff4e4",
+      "#f3dfc6",
+      "#ffd0de",
+      "#f2b3c6"
+    ],
+    "mat": [
+      "#ecc98f",
+      "#dcb377",
+      "#c29a5f"
     ]
   },
   "indoorVignette": 0.35

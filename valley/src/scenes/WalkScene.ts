@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import playerData from '../data/players.json';
 import { drawHud } from '../hud';
 import { loadFarm, readWallet, saveKey, type Store } from '../logic/storage';
+import type { Home } from '../logic/home';
 import type { Player, PlayerId } from '../logic/types';
 import { grade } from '../look/grade';
 import type { Painting } from '../look/paint';
@@ -42,6 +43,10 @@ export abstract class WalkScene extends Phaser.Scene {
 
   protected get active(): PlayerId {
     return this.registry.get('active') ?? 'li';
+  }
+
+  protected get home(): Home {
+    return this.registry.get('home');
   }
 
   preload() {

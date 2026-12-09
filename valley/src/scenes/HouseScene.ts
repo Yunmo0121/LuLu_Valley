@@ -1,12 +1,13 @@
 import type { Store } from '../logic/storage';
 import { paintRoom } from '../look/room';
 import type { Look } from '../look/types';
+import { forHome } from '../map/home';
 import { rooms, type Floor } from '../map/maps';
 import type { Area } from '../map/tmx';
 import { addIndoor } from './ambient';
 import { WalkScene } from './WalkScene';
 
-const NO_SHADOW = ['stairs', 'fireplace', 'bookcase', 'hamper', 'wardrobe', 'bed', 'nightstand', 'plant'];
+const NO_SHADOW = ['stairs', 'fireplace', 'bookcase', 'hamper', 'wardrobe', 'bed', 'nightstand', 'plant', 'crate', 'lantern'];
 
 export class HouseScene extends WalkScene {
   private floor: Floor = '1f';
@@ -19,10 +20,10 @@ export class HouseScene extends WalkScene {
   init(data: { floor: Floor; from: string }) {
     this.floor = data.floor;
     this.from = data.from;
-    this.map = rooms[data.floor];
   }
 
   create() {
+    this.map = forHome(rooms[this.floor], this.home);
     this.paint(`room-${this.floor}`, () => paintRoom(this.map, this.look));
     const spawn = this.map.areas.find((a) => a.type === 'spawn' && a.props.from === this.from)!;
     this.startWorld(this.spot(spawn.name), NO_SHADOW);

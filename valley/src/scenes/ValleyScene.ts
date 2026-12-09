@@ -8,6 +8,7 @@ import { loadFarm, saveFarm, saveKey } from '../logic/storage';
 import type { Crop, FarmState, PlayerId } from '../logic/types';
 import { paintGround } from '../look/paint';
 import { toScreen, type Tile } from '../map/grid';
+import { forHome } from '../map/home';
 import { homeMap } from '../map/maps';
 import type { Area } from '../map/tmx';
 import type { Store } from '../logic/storage';
@@ -27,7 +28,6 @@ export class ValleyScene extends WalkScene {
 
   constructor(...args: [number, Store, Look]) {
     super('valley', ...args);
-    this.map = homeMap;
   }
 
   init(data: { entry?: string }) {
@@ -39,6 +39,7 @@ export class ValleyScene extends WalkScene {
   }
 
   create() {
+    this.map = forHome(homeMap, this.home);
     this.farm = loadFarm(this.store, saveKey(this.speed));
     this.plots.clear();
     this.paint('ground', () => paintGround(this.map, this.look));
@@ -54,7 +55,7 @@ export class ValleyScene extends WalkScene {
   }
 
   protected onArea(area: Area) {
-    if (area.type === 'door') this.leave('house', { floor: '1f', from: 'outside' });
+    if (area.type === 'door') this.leave('house', { floor: this.home === 'tent' ? 'tent' : '1f', from: 'outside' });
   }
 
   protected onTap(tile: Tile) {
