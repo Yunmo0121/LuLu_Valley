@@ -16,7 +16,7 @@ minigames/kitchen/       噜闹厨房（单文件 HTML，已完成）
 valley/                  山谷本体（Vite + TypeScript + Phaser 3，待建）
 maps/lulu_home/          噜噜家的 Tiled 地图（.tmx + 两个 .tsx + 图片）
 assets/                  原画：角色、作物、居民、概念图（见 assets/ASSETS.md）
-docs/                    ROADMAP、小游戏钱包说明、设定集
+docs/                    ROADMAP、小游戏钱包说明、设定集、开发日志（docs/devlog/）
 ```
 
 三个小游戏都是独立的单文件 HTML，**不要改写成 Phaser，也不要拆文件**。只在它们需要接入山谷时做最小改动。
@@ -76,4 +76,5 @@ docs/                    ROADMAP、小游戏钱包说明、设定集
 - 一次只做 `docs/ROADMAP.md` 里的当前阶段，不提前做后面的。
 - 改动多个文件之前，先用几句话说计划，等我们确认。
 - 每一步都要能跑起来；说"做完了"之前先跑 `npm run build` 和 `npm test`。
+- 每个阶段结束、说"做完了"之前，先写好 `docs/devlog/stage-N.md`（格式见 `docs/devlog/README.md`）：加了哪些文件、数据怎么流动、为什么这样设计。
 - 一个功能一个 commit。新增或替换素材时，在 `assets/ASSETS.md` 记下来源。
