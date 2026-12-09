@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.11.0" orientation="isometric" renderorder="right-down" width="30" height="30" tilewidth="64" tileheight="32" infinite="0" nextlayerid="5" nextobjectid="128">
+<map version="1.10" tiledversion="1.11.0" orientation="isometric" renderorder="right-down" width="30" height="30" tilewidth="64" tileheight="32" infinite="0" nextlayerid="5" nextobjectid="129">
  <properties><property name="name" value="噜噜家 Lulu Home"/></properties>
  <tileset firstgid="1" source="lulu_ground.tsx"/>
  <tileset firstgid="9" source="lulu_objects.tsx"/>
@@ -169,5 +169,6 @@
   <object id="125" name="spawn_li" type="spawn" x="198.4" y="422.4"><properties><property name="player" value="li"/></properties><point/></object>
   <object id="126" name="spawn_ye" type="spawn" x="230.4" y="435.2"><properties><property name="player" value="ye"/></properties><point/></object>
   <object id="127" name="mailbox_home" type="mailbox" x="243.2" y="416.0"><properties></properties><point/></object>
+  <object id="128" name="bridge" type="walkable" x="448" y="384" width="96" height="32"/>
  </objectgroup>
 </map>

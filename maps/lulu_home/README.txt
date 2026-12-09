@@ -22,6 +22,7 @@
            pasture            牧场区域，unlock=chapter2
            spawn_li / spawn_ye 两只噜的出生点
            mailbox_home       信箱位置
+           bridge             type=walkable：木桥下面的水格子可以走过去
 
 注意
 - 地面素材还没有设置 Terrain（Wang）过渡，水和草地之间是直接拼接的。
