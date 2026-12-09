@@ -257,246 +257,6 @@ def rock(name, seed=21):
     return art.trim_save(name)
 
 
-# ---------- buildings ----------
-
-U = np.array([32.0, -16.0])
-V = np.array([-32.0, -16.0])
-WALL = [hexc(c) for c in ("#fff4dc", "#f7e2bb", "#e6c79c", "#cfa97f")]
-TIMBER = [hexc("#b4744a"), hexc("#8e5534")]
-STONE = [hexc(c) for c in ("#e4dcd2", "#c5bbb1", "#9f948b")]
-GLASS = [hexc("#d7f1ff"), hexc("#9fd6f5"), hexc("#74b6e3")]
-FRAME = hexc("#fffaf0")
-DOOR = [hexc("#c98652"), hexc("#a5663a"), hexc("#7d4a29")]
-ROOFS = {
-    "coral": [hexc(c) for c in ("#ffb8a5", "#ff9480", "#ec7468", "#c85857", "#a94650")],
-    "blue": [hexc(c) for c in ("#c2e6ff", "#9ccff7", "#76b2ea", "#5590d2", "#4374b3")],
-    "peach": [hexc(c) for c in ("#ffd3a0", "#ffb878", "#f39a5c", "#d07a45", "#ae5f37")],
-}
-FLOWERS = [hexc("#ff8fb8"), hexc("#ff6b6b"), hexc("#ffd84d"), hexc("#ffffff")]
-STEM = hexc("#6fbf4f")
-
-
-def window(t, h, t0, t1, h0, h1, x, y):
-    """Window in wall coordinates; returns a colour or None outside it."""
-    if not (t0 <= t < t1 and h0 <= h < h1):
-        return None
-    ft, fh = (t - t0) / (t1 - t0), (h - h0) / (h1 - h0)
-    edge_t = min(ft, 1 - ft) * (t1 - t0)
-    edge_h = min(fh, 1 - fh) * (h1 - h0)
-    if edge_t < 0.035 or edge_h < 0.06 or abs(ft - 0.5) < 0.04 or abs(fh - 0.55) < 0.05:
-        return FRAME
-    if fh > 0.6 and ft < 0.45 and (x + y) % 5 < 2:
-        return GLASS[0]
-    return GLASS[1] if fh > 0.3 else GLASS[2]
-
-
-def house(name, a, b, wall_h, roof_h, roof, door_side="left", windows_l=(), windows_r=(), chimney=True, boxes=True):
-    pad = 14
-    w = int((a + b) * 32 + pad * 2)
-    h = int((a + b) * 16 + wall_h + roof_h + 44)
-    art = Art(w, h)
-    F = np.array([b * 32 + pad, h - 4.0])
-    R, L, B = F + a * U, F + b * V, F + a * U + b * V
-    up = np.array([0.0, -wall_h])
-    TF, TR, TL, TB = F + up, R + up, L + up, B + up
-    ridge = np.array([0.0, -roof_h])
-    r0, r1 = (TF + TL) / 2 + ridge, (TR + TB) / 2 + ridge
-    pal = ROOFS[roof]
-
-    def walls(lit, windows, door):
-        def shade(t, hh, x, y):
-            if door and door[0] - 0.03 <= t < door[1] + 0.03 and hh < 0.14:
-                return STONE[0] if hh > 0.07 else STONE[1]
-            if hh < 0.14:
-                row = int(hh * wall_h / 4)
-                brick = (int(t * 20 + (row % 2) * 0.5)) % 2
-                if h2(int(t * 20 + (row % 2) * 0.5), row, 3) < 0.5 and abs((t * 20 + (row % 2) * 0.5) % 1) < 0.08:
-                    return STONE[2]
-                return STONE[0 if lit and brick else 1] if (hh * wall_h) % 4 > 0.9 else STONE[2]
-            if t < 0.03 or t > 0.97 or abs(hh - 0.96) < 0.04:
-                return TIMBER[0 if lit else 1]
-            if door and door[0] <= t < door[1] and hh < door[2]:
-                ft = (t - door[0]) / (door[1] - door[0])
-                if min(ft, 1 - ft) < 0.1 or hh > door[2] - 0.05:
-                    return DOOR[2]
-                if abs(ft - 0.75) < 0.06 and abs(hh - 0.4) < 0.05:
-                    return hexc("#ffd84d")
-                return DOOR[0 if int(ft * 4) % 2 == 0 else 1]
-            for (t0, t1, h0, h1) in windows:
-                c = window(t, hh, t0, t1, h0, h1, x, y)
-                if c:
-                    return c
-                if boxes and t0 - 0.02 <= t < t1 + 0.02 and h0 - 0.1 <= hh < h0:
-                    if hh > h0 - 0.05:
-                        k = h2(x, y, 9)
-                        return FLOWERS[int(k * 4)] if k < 0.55 else STEM
-                    return TIMBER[0]
-            tone = 0 if lit else 2
-            if (x * 3 + y * 7) % 23 == 0:
-                tone += 1
-            return WALL[tone]
-        return shade
-
-    # back roof plane, then walls, then the gable end and the front roof plane on top
-    eave = np.array([0.0, 3.0])
-    art.quad(TL + eave, TB - TL, r0 - TL, lambda s, t, x, y: pal[2])
-    art.quad(F, TR - TF, up, lambda s, t, x, y: walls(False, windows_r, None)(s, t, x, y))
-    art.quad(F, TL - TF, up, lambda s, t, x, y: walls(True, windows_l, door_side == "left" and (0.4, 0.62, 0.66))(s, t, x, y))
-    gable_w = TL - TF
-
-    def gable(s, t, x, y):
-        if t > 1 - abs(s - 0.5) * 2:
-            return None
-        if abs(s - 0.5) < 0.1 and 0.25 < t < 0.5:
-            return GLASS[1] if abs(s - 0.5) < 0.06 and 0.29 < t < 0.46 else FRAME
-        return WALL[1] if (x + y) % 11 else WALL[2]
-
-    art.quad(TF, gable_w, r0 - (TF + TL) / 2, gable)
-    over = U * 0.12
-    side = (TL - TF) * 0.12
-
-    def shingles(s, t, x, y):
-        rows = 9
-        r = t * rows
-        row = int(r)
-        seam = (s * a * 6 + (row % 2) * 0.5) % 1
-        if r - row < 0.18:
-            return pal[3]
-        if seam < 0.08:
-            return pal[2]
-        tone = 1 if (r - row) < 0.55 else 2
-        if t > 0.92:
-            tone = 0
-        if 0.18 <= r - row < 0.28:
-            tone = 0
-        return pal[tone]
-
-    art.quad(TF - over - side * 0.5 + eave, TR - TF + over * 2, r0 - TF + side * 0.5, shingles)
-
-    if chimney:
-        c = r0 + (r1 - r0) * 0.68 + np.array([0, 6.0])
-        art.quad(c + np.array([0, 2]), np.array([7.0, -3.5]), np.array([0, -18.0]), lambda s, t, x, y: STONE[1])
-        art.quad(c + np.array([0, 2]), np.array([-7.0, -3.5]), np.array([0, -18.0]), lambda s, t, x, y: STONE[0])
-        art.poly([c + np.array([0, -16]), c + np.array([7, -19.5]), c + np.array([0, -23]), c + np.array([-7, -19.5])], STONE[2])
-
-    art.outline()
-    return art.trim_save(name)
-
-
-def fence(name, direction):
-    """One tile-long segment. Tiled places these a tile apart, so the far post
-    of one segment lands on the near post of the next and the fence reads as
-    one continuous line."""
-    pad = 3
-    w, h = 32 + pad * 2, 16 + 30
-    art = Art(w, h)
-    # fence_u runs along the map's x axis (down-right on screen), fence_v along y (down-left).
-    step = V if direction == "u" else U
-    start = np.array([w - pad if direction == "u" else pad, h - 2.0])
-    end = start + step
-    wood = [hexc("#d79a63"), hexc("#b97a46"), hexc("#94592f")]
-    for y_off in (9, 17):
-        art.quad(start - np.array([0, y_off]), end - start, np.array([0, -3.0]),
-                 lambda s, t, x, y: wood[0] if t > 0.5 else wood[1])
-    for p in (start, end):
-        art.rect(p[0] - 1, p[1] - 23, p[0] + 1, p[1], wood[1])
-        art.rect(p[0] - 1, p[1] - 23, p[0] - 1, p[1], wood[0])
-        art.rect(p[0] - 1, p[1] - 24, p[0] + 1, p[1] - 24, wood[2])
-    art.outline()
-    art.img.save(OUT / f"{name}.png")
-    return art.img.size
-
-
-ROCK = [hexc(c) for c in ("#e9e0dc", "#cdbfba", "#a99a98", "#857677", "#6a5d62")]
-GRASS_TOP = [hexc(c) for c in ("#d8f59a", "#aee27a", "#86cc66", "#5fae58")]
-FALL = [hexc(c) for c in ("#ffffff", "#d9fbff", "#9ff0f2", "#62d4d6")]
-
-
-def cliff(name, water=False):
-    """One tile of cliff: grassy top, rock faces with strata, and grass
-    hanging over the lip. The waterfall variant pours down the front face."""
-    wall_h = 56
-    w, h = 64 + 4, 32 + wall_h + 8
-    art = Art(w, h)
-    F = np.array([34.0, h - 2.0])
-    R, L = F + U, F + V
-    up = np.array([0.0, -wall_h])
-
-    def face(lit):
-        def shade(s, t, x, y):
-            band = int(t * wall_h / 7 + s * 1.5)
-            tone = (1 if lit else 2) + (1 if band % 3 == 2 else 0)
-            if h2(x // 2, y // 3, 5) < 0.1:
-                tone = min(4, tone + 1)
-            if lit and h2(x, y // 2, 6) < 0.05:
-                tone = 0
-            if t > 0.9 - 0.08 * h2(x, 0, 7):
-                return GRASS_TOP[3 if lit else 3]
-            return ROCK[tone]
-        return shade
-
-    art.quad(F, R - F, up, face(False))
-    art.quad(F, L - F, up, face(True))
-    top = F + up
-
-    def grass(s, t, x, y):
-        tone = 1 + (1 if (s + t) > 1.1 else 0)
-        if h2(x, y, 8) < 0.08:
-            tone = 0
-        if h2(x, y, 9) < 0.05:
-            tone = 3
-        return GRASS_TOP[tone]
-
-    art.quad(top, U, V, grass)
-    if water:
-        def fall(s, t, x, y):
-            if not 0.18 < s < 0.85:
-                return None
-            streak = (x * 7 + int(y * 0.5)) % 5
-            if t < 0.08:
-                return FALL[0]
-            return FALL[1] if streak == 0 else FALL[2] if streak < 3 else FALL[3]
-        art.quad(F, L - F, up, fall)
-        for k in range(10):
-            fx = F[0] + V[0] * (0.3 + h2(k, 1, 3) * 0.42) + (h2(k, 2, 3) - 0.5) * 6
-            fy = F[1] + V[1] * 0.5 + h2(k, 4, 3) * 4
-            art.px(fx, fy, FALL[0])
-    art.outline()
-    art.img.save(OUT / f"{name}.png")
-    return art.img.size
-
-
-def bridge(name):
-    w, h = 200, 94
-    art = Art(w, h)
-    wood = [hexc(c) for c in ("#e7b47a", "#d39a5e", "#b67b45", "#8f5a31")]
-    # deck runs along the map's x axis (down-right), three tiles long, one wide
-    F = np.array([150.0, h - 12.0])
-    along, across = -V * 1.0, U * 0.7
-    start = F - along * 3.2
-    def deck(s, t, x, y):
-        plank = int(s * 22)
-        if (s * 22) % 1 < 0.12:
-            return wood[3]
-        tone = 1 if plank % 2 else 0
-        if h2(plank, int(t * 6), 2) < 0.2:
-            tone = 2
-        return wood[tone]
-    art.quad(start, along * 3.2, across, deck)
-    art.quad(start, along * 3.2, np.array([0, 4.0]), lambda s, t, x, y: wood[3])
-    for side in (0.0, 1.0):
-        base = start + across * side
-        for k in range(5):
-            p = base + along * 3.2 * k / 4
-            art.rect(p[0] - 1, p[1] - 16, p[0] + 1, p[1], wood[2])
-            art.rect(p[0] - 1, p[1] - 16, p[0] - 1, p[1], wood[1])
-        art.quad(base - np.array([0, 15]), along * 3.2, np.array([0, -3.0]),
-                 lambda s, t, x, y: wood[0] if t > 0.5 else wood[2])
-    art.outline()
-    art.img.save(OUT / f"{name}.png")
-    return art.img.size
-
-
 def flowers(name, colors, seed):
     w, h = 26, 20
     art = Art(w, h)
@@ -517,6 +277,442 @@ def flowers(name, colors, seed):
     return art.trim_save(name)
 
 
+# ---------- buildings and props (front-facing, light from the top left) ----------
+
+WALL = [hexc(c) for c in ("#fff6e2", "#f7e4c0", "#e6c99e", "#cfab82")]
+TIMBER = [hexc("#c08255"), hexc("#94603a")]
+STONE = [hexc(c) for c in ("#ece5dc", "#cfc5ba", "#a99d92")]
+GLASS = [hexc("#e2f6ff"), hexc("#a9ddf7"), hexc("#7cbde6")]
+FRAME = hexc("#fffaf0")
+WOOD = [hexc(c) for c in ("#e3ac72", "#c98d55", "#a56c3c", "#7f4f2b")]
+ROOF = [hexc(c) for c in ("#ffb3a1", "#f78c79", "#e06c62", "#bd5153", "#9c4148")]
+FLOWERS = [hexc("#ff8fb8"), hexc("#ff6b6b"), hexc("#ffd84d"), hexc("#ffffff")]
+STEM = hexc("#6fbf4f")
+VINE = [hexc("#9bdb5a"), hexc("#6fbf4f"), hexc("#4a9a45")]
+
+
+def window(art, x0, y0, x1, y1, box=True):
+    art.rect(x0, y0, x1, y1, FRAME)
+    for gx0, gx1 in ((x0 + 2, (x0 + x1) // 2 - 1), ((x0 + x1) // 2 + 1, x1 - 2)):
+        for gy0, gy1 in ((y0 + 2, (y0 + y1) // 2 - 1), ((y0 + y1) // 2 + 1, y1 - 2)):
+            art.rect(gx0, gy0, gx1, gy1, GLASS[1])
+            art.rect(gx0, gy1 - 1, gx1, gy1, GLASS[2])
+            art.px(gx0 + 1, gy0 + 1, GLASS[0])
+            art.px(gx0 + 2, gy0 + 1, GLASS[0])
+    if box:
+        art.rect(x0 - 2, y1 + 1, x1 + 2, y1 + 5, WOOD[2])
+        art.rect(x0 - 2, y1 + 1, x1 + 2, y1 + 1, WOOD[1])
+        for x in range(x0 - 1, x1 + 2):
+            k = h2(x, y1, 3)
+            art.px(x, y1, STEM if k < 0.4 else FLOWERS[int(k * 7) % 4])
+            if k > 0.6:
+                art.px(x, y1 - 1, FLOWERS[int(k * 11) % 4])
+
+
+def shingles(art, x0, y0, x1, y1, slant, pal=ROOF):
+    """Roof face as a trapezoid narrowing by `slant` px per side towards the top,
+    filled with staggered rounded shingles."""
+    for y in range(y0, y1 + 1):
+        f = (y1 - y) / max(1, y1 - y0)
+        lx, rx = x0 + slant * f, x1 - slant * f
+        row = (y - y0) // 6
+        for x in range(int(lx), int(rx) + 1):
+            col = (x + (row % 2) * 4) % 8
+            inrow = (y - y0) % 6
+            tone = 1 if inrow < 3 else 2
+            if inrow == 5 or col == 0:
+                tone = 3
+            if inrow == 0 and col not in (0, 7):
+                tone = 0
+            if x < lx + 2 or x > rx - 2:
+                tone = 3
+            art.px(x, y, pal[tone])
+
+
+def cottage(name):
+    w, h = 240, 214
+    art = Art(w, h)
+    L, R, top, base = 28, 212, 122, 194
+    art.rect(L, top, R, base, WALL[0])
+    for y in range(top, base + 1):
+        for x in range(L, R + 1):
+            if h2(x, y, 1) < 0.05:
+                art.px(x, y, WALL[1])
+            if x > 160 and (x - 160) / (R - 160) > 0.5 + h2(x, y, 2) * 0.45:
+                art.px(x, y, WALL[1])
+    art.rect(L, top, R, top + 4, TIMBER[0])
+    art.rect(L, top, L + 4, base, TIMBER[0])
+    art.rect(R - 4, top, R, base, TIMBER[1])
+    art.rect(L, top + 5, R, top + 8, WALL[2])
+    # stone foundation
+    art.rect(L - 5, base - 2, R + 5, base + 11, STONE[1])
+    for y in range(base - 2, base + 12):
+        for x in range(L - 5, R + 6):
+            if (y - base + 2) % 6 == 0 or (x + ((y - base + 2) // 6) * 7) % 14 == 0:
+                art.px(x, y, STONE[2])
+            elif h2(x, y, 4) < 0.2:
+                art.px(x, y, STONE[0])
+    # arched door and step
+    dx0, dx1, dtop = 105, 135, 144
+    cx, r = (dx0 + dx1) / 2, (dx1 - dx0) / 2
+    for y in range(dtop, base):
+        for x in range(dx0, dx1 + 1):
+            if y < dtop + r and (x - cx) ** 2 + (y - dtop - r) ** 2 > (r + 0.5) ** 2:
+                continue
+            edge = x in (dx0, dx1) or (y < dtop + r and (x - cx) ** 2 + (y - dtop - r) ** 2 > (r - 2) ** 2)
+            art.px(x, y, WOOD[3] if edge else WOOD[1] if (x - dx0) % 7 else WOOD[2])
+    art.rect(dx1 - 7, 170, dx1 - 6, 172, hexc("#ffd84d"))
+    art.rect(dx0 - 6, base, dx1 + 6, base + 7, STONE[0])
+    art.rect(dx0 - 6, base + 6, dx1 + 6, base + 7, STONE[2])
+    window(art, 46, 140, 82, 170)
+    window(art, 158, 140, 194, 170)
+    # roof with a dormer and chimney
+    shingles(art, 10, 44, 230, 124, 34)
+    art.rect(10, 123, 230, 126, ROOF[4])
+    art.rect(68, 70, 104, 106, WALL[0])
+    art.rect(68, 70, 71, 106, TIMBER[0])
+    art.rect(101, 70, 104, 106, TIMBER[1])
+    window(art, 75, 78, 97, 100, box=False)
+    for y in range(54, 72):
+        half = (y - 54) * 1.3
+        for x in range(int(86 - half), int(86 + half) + 1):
+            art.px(x, y, ROOF[1] if x < 86 else ROOF[2])
+            if y == 71 or abs(abs(x - 86) - half) < 1:
+                art.px(x, y, ROOF[3])
+    art.rect(166, 14, 190, 60, hexc("#c97a5a"))
+    for y in range(14, 61):
+        for x in range(166, 191):
+            if (y - 14) % 6 == 0 or (x + ((y - 14) // 6) * 5) % 10 == 0:
+                art.px(x, y, hexc("#a45c45"))
+    art.rect(163, 9, 193, 15, STONE[1])
+    art.rect(163, 9, 193, 10, STONE[0])
+    # climbing vine on the left wall
+    for k in range(6):
+        x, y = L + 4 + k * 3, base
+        while y > top + 4 + h2(k, 0, 5) * 26:
+            art.px(x, y, VINE[int(h2(x, y, 6) * 3)])
+            if h2(x, y, 7) < 0.3:
+                art.px(x + 1, y, VINE[0])
+                art.px(x - 1, y - 1, FLOWERS[0] if h2(x, y, 8) < 0.3 else VINE[1])
+            x += int((h2(x, y, 9) - 0.5) * 3)
+            y -= 1
+    art.outline()
+    # flower beds along the front, drawn after the outline so they read as separate plants
+    for x in range(L - 8, R + 9):
+        if dx0 - 10 <= x <= dx1 + 10:
+            continue
+        k = h2(x, 160, 10)
+        art.px(x, base + 13, VINE[1])
+        art.px(x, base + 14, VINE[2])
+        if k < 0.75:
+            art.px(x, base + 12, VINE[0] if k < 0.4 else FLOWERS[int(k * 13) % 4])
+        if k < 0.3:
+            art.px(x, base + 11, FLOWERS[int(k * 17) % 4])
+    return art.trim_save(name)
+
+
+def windmill(name):
+    w, h = 96, 150
+    art = Art(w, h)
+    for y in range(52, 146):
+        f = (y - 52) / 94
+        lx, rx = 33 - f * 11, 63 + f * 11
+        for x in range(int(lx), int(rx) + 1):
+            rel = (x - lx) / (rx - lx)
+            tone = 0 if rel < 0.35 else 1 if rel < 0.75 else 2
+            if h2(x, y, 3) < 0.06:
+                tone = min(3, tone + 1)
+            art.px(x, y, WALL[tone])
+    art.rect(20, 140, 76, 147, STONE[1])
+    art.rect(20, 140, 76, 141, STONE[0])
+    for y in range(122, 141):
+        for x in range(41, 56):
+            if y < 128 and (x - 48) ** 2 + (y - 128) ** 2 > 7.5 ** 2:
+                continue
+            art.px(x, y, WOOD[1] if (x - 41) % 5 else WOOD[2])
+    window(art, 42, 86, 54, 98, box=False)
+    for y in range(26, 56):
+        f = (y - 26) / 30
+        half = 6 + f * 22
+        for x in range(int(48 - half), int(48 + half) + 1):
+            rel = (x - 48 + half) / (2 * half)
+            row = (y - 26) // 5
+            tone = 1 if rel < 0.4 else 2 if rel < 0.8 else 3
+            if (y - 26) % 5 == 4:
+                tone = 3
+            art.px(x, y, [hexc("#b9b1ba"), hexc("#a097a4"), hexc("#857b8b"), hexc("#6a6172")][tone])
+    art.rect(45, 44, 51, 50, WOOD[3])
+    art.outline()
+    art.trim_save(name)
+
+    # Blades are a separate image so the scene can spin them around the hub.
+    b = Art(104, 104)
+    c = 52
+    for arm in range(4):
+        sail = Art(104, 104)
+        sail.rect(c - 1, c - 50, c + 1, c, WOOD[2])
+        for y in range(c - 48, c - 10):
+            for x in range(c + 2, c + 15):
+                lattice = (y - (c - 48)) % 6 == 0 or x in (c + 2, c + 14) or x == c + 8
+                sail.px(x, y, WOOD[1] if lattice else hexc("#fff1d6") if (x + y) % 7 else hexc("#f1dcb6"))
+        rotated = sail.img.rotate(-90 * arm, resample=Image.NEAREST, center=(c, c))
+        b.img.alpha_composite(rotated)
+    b.d = ImageDraw.Draw(b.img)
+    b.rect(c - 4, c - 4, c + 4, c + 4, WOOD[3])
+    b.rect(c - 2, c - 2, c + 2, c + 2, hexc("#ffd84d"))
+    b.outline()
+    b.img.save(OUT / "windmill_blades.png")
+
+
+def scarecrow(name):
+    w, h = 46, 66
+    art = Art(w, h)
+    art.rect(22, 22, 24, 64, WOOD[2])
+    art.rect(6, 31, 40, 33, WOOD[2])
+    shirt = [hexc("#ffb0c8"), hexc("#f58fae"), hexc("#d86f92")]
+    art.rect(15, 29, 31, 47, shirt[0])
+    art.rect(26, 29, 31, 47, shirt[1])
+    art.rect(8, 29, 38, 35, shirt[0])
+    art.rect(8, 34, 38, 35, shirt[2])
+    for y in range(36, 47, 3):
+        art.rect(17, y, 29, y, shirt[2])
+    straw = [hexc("#fff1a0"), hexc("#f2cf5b")]
+    for x in (5, 6, 39, 40):
+        for y in range(30, 37):
+            art.px(x, y, straw[(x + y) % 2])
+    for x in range(16, 31):
+        art.px(x, 48, straw[x % 2])
+        art.px(x, 49, straw[(x + 1) % 2])
+    for y in range(13, 28):
+        for x in range(16, 31):
+            if (x - 23) ** 2 + (y - 20) ** 2 <= 7.5 ** 2:
+                art.px(x, y, hexc("#f1d6a6") if x < 26 else hexc("#ddbd8a"))
+    art.rect(20, 19, 20, 20, OUTLINE)
+    art.rect(26, 19, 26, 20, OUTLINE)
+    for x in range(20, 27):
+        art.px(x, 24 if x in (20, 26) else 25, OUTLINE)
+    art.rect(10, 12, 36, 14, straw[1])
+    art.rect(15, 4, 31, 12, straw[0])
+    art.rect(15, 10, 31, 11, hexc("#ff6b6b"))
+    art.outline()
+    return art.trim_save(name)
+
+
+def greenhouse(name):
+    w, h = 108, 100
+    art = Art(w, h)
+    x0, x1, base, eave, apex = 10, 98, 96, 46, 12
+    for y in range(apex, base + 1):
+        for x in range(x0, x1 + 1):
+            if y < eave and abs(x - 54) > (y - apex) * (44 / (eave - apex)):
+                continue
+            frame = (x - x0) % 15 == 0 or x in (x0, x1) or y in (eave, base, 72) or (y < eave and abs(abs(x - 54) - (y - apex) * (44 / (eave - apex))) < 1.2)
+            if frame:
+                art.px(x, y, hexc("#f4f8f6") if x < 60 else hexc("#cdd9d6"))
+                continue
+            glint = (x - y) % 23 < 3 and y < 70
+            art.px(x, y, GLASS[0] if glint else hexc("#c9eef0") if y < 72 else hexc("#b2e3e2"))
+    for x in range(x0 + 3, x1 - 2):
+        if 46 <= x <= 62:
+            continue
+        k = h2(x, 1, 21)
+        top = 80 - int(k * 10)
+        for y in range(top, 92):
+            art.px(x, y, VINE[int(h2(x, y, 22) * 3)] if y < 88 else hexc("#d68b5e"))
+        if k < 0.2:
+            art.px(x, top, FLOWERS[int(k * 20) % 4])
+    art.rect(47, 62, 61, 96, hexc("#f4f8f6"))
+    art.rect(49, 64, 59, 95, hexc("#bfe9ea"))
+    art.outline()
+    return art.trim_save(name)
+
+
+def lamp(name):
+    art = Art(22, 72)
+    post = [hexc("#5d5a6e"), hexc("#3f3c50")]
+    art.rect(10, 20, 12, 66, post[0])
+    art.rect(12, 20, 12, 66, post[1])
+    art.rect(7, 64, 15, 69, post[1])
+    art.rect(5, 6, 17, 20, post[1])
+    art.rect(7, 8, 15, 18, hexc("#ffe9a8"))
+    art.rect(8, 9, 10, 12, hexc("#fffbe8"))
+    for y in range(1, 7):
+        art.rect(11 - y, y, 11 + y, y, post[0])
+    art.outline()
+    return art.trim_save(name)
+
+
+def signpost(name):
+    art = Art(44, 56)
+    art.rect(19, 8, 22, 54, WOOD[2])
+    art.rect(19, 8, 19, 54, WOOD[1])
+    for y0, left in ((10, False), (24, True)):
+        for y in range(y0, y0 + 9):
+            mid = y0 + 4
+            tip = 4 - abs(y - mid)
+            xs = range(4 - tip, 34) if left else range(8, 38 + tip)
+            for x in xs:
+                art.px(x, y, WOOD[0] if y < mid else WOOD[1])
+        art.rect(10, y0 + 4, 30, y0 + 4, WOOD[2])
+    art.outline()
+    return art.trim_save(name)
+
+
+def picnic(name):
+    art = Art(76, 40)
+    pink, white, shade = hexc("#ffb8cf"), hexc("#fff6f8"), hexc("#f293b3")
+    for y in range(4, 36):
+        skew = (36 - y) * 0.25
+        for x in range(int(4 + skew), int(68 + skew)):
+            check = ((x - int(skew)) // 6 + (y // 6)) % 2
+            c = pink if check else white
+            if ((x - int(skew)) // 6) % 2 and (y // 6) % 2:
+                c = shade
+            art.px(x, y, c)
+    art.outline(hexc("#d77a9a"))
+    art.trim_save(name)
+    b = Art(26, 22)
+    for y in range(8, 21):
+        for x in range(2, 24):
+            b.px(x, y, WOOD[1] if (x + y) % 3 else WOOD[2])
+    b.rect(2, 8, 23, 10, WOOD[0])
+    b.rect(4, 6, 21, 8, hexc("#ff6b6b"))
+    b.rect(6, 6, 8, 8, white)
+    b.rect(12, 6, 14, 8, white)
+    for x in range(6, 20):
+        b.px(x, 6 - int(4 * (1 - ((x - 13) / 7) ** 2)), WOOD[2])
+    b.outline()
+    b.trim_save("basket")
+
+
+def dock(name):
+    art = Art(76, 46)
+    for y in range(6, 28):
+        for x in range(4, 72):
+            plank = (x - 4) // 7
+            c = WOOD[0] if plank % 2 else WOOD[1]
+            if (x - 4) % 7 == 0:
+                c = WOOD[2]
+            if h2(plank, y // 4, 3) < 0.1:
+                c = WOOD[2]
+            art.px(x, y, c)
+    art.rect(4, 28, 71, 31, WOOD[3])
+    for x in (8, 38, 66):
+        art.rect(x - 2, 30, x + 2, 44, WOOD[3])
+        art.rect(x - 2, 30, x - 1, 44, WOOD[2])
+    art.outline()
+    return art.trim_save(name)
+
+
+def bridge_arch(name):
+    w, h = 120, 60
+    art = Art(w, h)
+    import math
+    top = lambda x: 30 - 14 * math.sin(math.pi * x / (w - 1))
+    for x in range(w):
+        t = top(x)
+        for y in range(int(t), int(t) + 9):
+            art.px(x, y, WOOD[1] if x % 7 else WOOD[2])
+        for y in range(int(t) + 9, int(t) + 13):
+            art.px(x, y, WOOD[3])
+        art.px(x, int(t) - 12, WOOD[0])
+        art.px(x, int(t) - 11, WOOD[2])
+    for x in range(4, w - 3, 14):
+        t = top(x)
+        art.rect(x - 1, t - 12, x + 1, t, WOOD[2])
+        art.rect(x - 1, t - 12, x - 1, t, WOOD[0])
+    art.outline()
+    return art.trim_save(name)
+
+
+def waterfall(name):
+    w, h = 104, 92
+    art = Art(w, h)
+    fall = [hexc("#ffffff"), hexc("#dcfaff"), hexc("#a3efe2"), hexc("#62d4d6"), hexc("#3aafc4")]
+    for y in range(0, 74):
+        for x in range(18, 86):
+            streak = (x * 5 + (x // 3)) % 7
+            tone = 1 if streak == 0 else 2 if streak < 3 else 3
+            if x < 22 or x > 82:
+                tone = 4
+            if y < 4:
+                tone = 2
+            art.px(x, y, fall[tone])
+    for k in range(40):
+        cx = 14 + h2(k, 1, 5) * 76
+        cy = 72 + h2(k, 2, 5) * 12
+        r = 3 + h2(k, 3, 5) * 5
+        for y in range(int(cy - r), int(cy + r) + 1):
+            for x in range(int(cx - r), int(cx + r) + 1):
+                if (x - cx) ** 2 + (y - cy) ** 2 <= r * r:
+                    art.px(x, y, fall[0] if y < cy else fall[1])
+    art.outline(hexc("#3aafc4"))
+    return art.trim_save(name)
+
+
+def lily(name):
+    art = Art(18, 12)
+    for y in range(2, 11):
+        for x in range(1, 17):
+            if ((x - 8.5) / 8) ** 2 + ((y - 6) / 4.5) ** 2 <= 1 and not (x > 8 and abs(y - 6) < 1 and x < 15):
+                art.px(x, y, hexc("#86cc66") if y < 6 else hexc("#5fae58"))
+    art.rect(5, 3, 6, 4, hexc("#ffb3cf"))
+    art.px(5, 3, hexc("#ffffff"))
+    art.outline(hexc("#3d8344"))
+    return art.trim_save(name)
+
+
+def ducks():
+    for name, body, w, h in (("duck", (hexc("#ffffff"), hexc("#dfe6ee")), 18, 14), ("duckling", (hexc("#fff08a"), hexc("#f2cf5b")), 12, 10)):
+        art = Art(w, h)
+        s = w / 18
+        for y in range(h):
+            for x in range(w):
+                if ((x - 8 * s) / (7 * s)) ** 2 + ((y - 9 * s) / (4 * s)) ** 2 <= 1:
+                    art.px(x, y, body[0] if y < 9 * s else body[1])
+                if (x - 13 * s) ** 2 + (y - 4.5 * s) ** 2 <= (3.2 * s) ** 2:
+                    art.px(x, y, body[0])
+        art.px(14 * s, 4 * s, OUTLINE)
+        art.rect(16 * s, 4.5 * s, 17.5 * s, 5.5 * s, hexc("#ff9a3d"))
+        art.outline()
+        art.img.crop(art.img.getbbox()).save(OUT / f"{name}.png")
+
+
+def fence(name, direction):
+    """One tile-long segment; Tiled places them a tile apart, so the far post
+    of one segment lands on the near post of the next."""
+    if direction == "h":
+        art = Art(38, 28)
+        for y in (9, 16):
+            art.rect(3, y, 34, y + 2, WOOD[0])
+            art.rect(3, y + 2, 34, y + 2, WOOD[2])
+        for x in (3, 34):
+            art.rect(x - 1, 4, x + 1, 26, WOOD[1])
+            art.rect(x - 1, 4, x - 1, 26, WOOD[0])
+    else:
+        art = Art(10, 60)
+        for x in (3, 6):
+            art.rect(x, 10, x, 52, WOOD[0] if x == 3 else WOOD[2])
+        for y in (6, 38):
+            art.rect(3, y, 6, y + 20, WOOD[1])
+            art.rect(3, y, 3, y + 20, WOOD[0])
+    art.outline()
+    art.img.save(OUT / f"{name}.png")
+    return art.img.size
+
+
+def mailbox(name):
+    art = Art(22, 40)
+    art.rect(10, 16, 12, 38, WOOD[2])
+    art.rect(3, 4, 19, 16, hexc("#ff9cc2"))
+    art.rect(3, 4, 19, 6, hexc("#ffc4da"))
+    art.rect(14, 14, 19, 16, hexc("#e0729c"))
+    art.rect(8, 8, 14, 12, hexc("#ffffff"))
+    art.rect(19, 2, 20, 9, hexc("#ff6b6b"))
+    art.outline()
+    return art.trim_save(name)
+
+
 def sync_tiled():
     """Keep the Tiled tileset and map in step with the drawn images: real
     sizes for every image, and a tileset entry for any new one."""
@@ -525,10 +721,13 @@ def sync_tiled():
     tsx_path = OUT.parent / "lulu_objects.tsx"
     tsx = tsx_path.read_text(encoding="utf-8")
     sizes = {p.stem: Image.open(p).size for p in OUT.glob("*.png")}
+    for m in list(re.finditer(r' <tile id="\d+" type="([^"]+)">.*?</tile>\n', tsx)):
+        if m.group(1) not in sizes:
+            tsx = tsx.replace(m.group(0), "")
     ids = {m.group(2): int(m.group(1)) for m in re.finditer(r'<tile id="(\d+)" type="([^"]+)"', tsx)}
     for name in sorted(sizes):
         if name not in ids:
-            ids[name] = max(ids.values()) + 1
+            ids[name] = max(ids.values(), default=-1) + 1
             tsx = tsx.replace("</tileset>", f' <tile id="{ids[name]}" type="{name}"><image source="objects/{name}.png" width="0" height="0"/></tile>\n</tileset>')
     for name, (w, h) in sizes.items():
         tsx = re.sub(rf'(source="objects/{name}\.png") width="\d+" height="\d+"', rf'\1 width="{w}" height="{h}"', tsx)
@@ -542,6 +741,8 @@ def sync_tiled():
     by_gid = {first + i: sizes[n] for n, i in ids.items()}
 
     def fix(m):
+        if int(m.group(2)) not in by_gid:
+            return m.group(0)
         w, h = by_gid[int(m.group(2))]
         return f'{m.group(1)}gid="{m.group(2)}"{m.group(3)}width="{w}" height="{h}"'
 
@@ -554,13 +755,21 @@ if __name__ == "__main__":
 
     only = set(sys.argv[1:])
     jobs = {
-        "house_home": lambda: house("house_home", 3, 2, 52, 50, "coral",
-                                    windows_l=((0.1, 0.28, 0.4, 0.8), (0.72, 0.9, 0.4, 0.8)),
-                                    windows_r=((0.12, 0.3, 0.38, 0.8), (0.42, 0.6, 0.38, 0.8), (0.72, 0.9, 0.38, 0.8))),
-        "house_blue": lambda: house("house_blue", 2, 2, 44, 42, "blue",
-                                    windows_l=((0.12, 0.3, 0.4, 0.8),), windows_r=((0.3, 0.7, 0.4, 0.8),)),
-        "house_hill": lambda: house("house_hill", 2, 2, 44, 42, "peach",
-                                    windows_l=((0.12, 0.3, 0.4, 0.8),), windows_r=((0.3, 0.7, 0.4, 0.8),)),
+        "house_home": lambda: cottage("house_home"),
+        "windmill": lambda: windmill("windmill"),
+        "scarecrow": lambda: scarecrow("scarecrow"),
+        "greenhouse": lambda: greenhouse("greenhouse"),
+        "lamp": lambda: lamp("lamp"),
+        "signpost": lambda: signpost("signpost"),
+        "picnic": lambda: picnic("picnic"),
+        "dock": lambda: dock("dock"),
+        "bridge": lambda: bridge_arch("bridge"),
+        "waterfall": lambda: waterfall("waterfall"),
+        "lily": lambda: lily("lily"),
+        "ducks": ducks,
+        "fence_h": lambda: fence("fence_h", "h"),
+        "fence_v": lambda: fence("fence_v", "v"),
+        "mailbox": lambda: mailbox("mailbox"),
         "tree_round": lambda: round_tree("tree_round", seed=1),
         "tree_fruit": lambda: round_tree("tree_fruit", seed=2, fruit=(hexc("#ff5a4f"), hexc("#ffd0c4"))),
         "tree_cherry": lambda: round_tree("tree_cherry", CHERRY, seed=6),
@@ -568,11 +777,6 @@ if __name__ == "__main__":
         "cherry_swing": lambda: cherry_swing("cherry_swing"),
         "bush": lambda: bush("bush"),
         "rock": lambda: rock("rock"),
-        "fence_u": lambda: fence("fence_u", "u"),
-        "fence_v": lambda: fence("fence_v", "v"),
-        "cliff": lambda: cliff("cliff"),
-        "waterfall": lambda: cliff("waterfall", water=True),
-        "bridge_u": lambda: bridge("bridge_u"),
         "flowers_pink": lambda: flowers("flowers_pink", [hexc("#ff8fb8"), hexc("#ff6b9a")], 31),
         "flowers_white": lambda: flowers("flowers_white", [hexc("#ffffff"), hexc("#fff3a6")], 32),
     }
