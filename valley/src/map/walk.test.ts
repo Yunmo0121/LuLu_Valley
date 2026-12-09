@@ -36,8 +36,8 @@ describe('blocked by objects', () => {
     ...map,
     ground: [1, 1, 1, 1, 1, 1, 1, 1, 1],
     objects: [
-      { name: 'rock', gid: 3, x: 16, y: 96, width: 30, height: 20 },
-      { name: 'flowers_pink', gid: 4, x: 80, y: 96, width: 20, height: 14 },
+      { name: 'rock', gid: 3, x: 16, y: 96, width: 30, height: 20, props: {} },
+      { name: 'flowers_pink', gid: 4, x: 80, y: 96, width: 20, height: 14, props: {} },
     ],
     areas: [{ name: 'house', type: 'block', x: 64, y: 0, width: 32, height: 64, props: {} }],
   };

@@ -1,3 +1,5 @@
+import type { Home } from './home';
+
 export type PlayerId = 'li' | 'ye';
 
 export interface Player {
@@ -20,6 +22,7 @@ export interface Plot {
 }
 
 export interface FarmState {
+  home: Home;
   plots: Record<string, Plot>;
   bag: Record<PlayerId, Record<string, number>>;
 }

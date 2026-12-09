@@ -11,6 +11,7 @@ export interface MapObject {
   y: number;
   width: number;
   height: number;
+  props: Record<string, string>;
 }
 
 export interface Area {
@@ -65,6 +66,7 @@ function readObjects(group: Element | null): MapObject[] {
     y: num(o, 'y'),
     width: num(o, 'width'),
     height: num(o, 'height'),
+    props: props(o),
   }));
 }
 

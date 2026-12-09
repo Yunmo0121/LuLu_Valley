@@ -4,7 +4,7 @@ import type { Area, ValleyMap } from './tmx';
 // Things you can walk over or that are just scenery on the ground.
 const WALK_THROUGH = ['bridge', 'dock', 'picnic', 'lily', 'flowers', 'rug', 'door_mat'];
 // These have hand-drawn Logic "block" areas instead, so the doorway in front stays open.
-const OWN_FOOTPRINT = ['house', 'greenhouse', 'bed', 'stairs'];
+const OWN_FOOTPRINT = ['tent', 'house', 'greenhouse', 'bed', 'stairs'];
 
 const inArea = (map: ValleyMap, a: Area, tx: number, ty: number) => {
   const x = tx * map.tileWidth;

@@ -18,7 +18,7 @@ export type TapResult =
   | { kind: 'notYours'; owner: PlayerId }
   | { kind: 'none' };
 
-export const emptyFarm = (): FarmState => ({ plots: {}, bag: { li: {}, ye: {} } });
+export const emptyFarm = (): FarmState => ({ home: 'tent', plots: {}, bag: { li: {}, ye: {} } });
 
 export const plotKey = (x: number, y: number) => `${x},${y}`;
 
@@ -69,5 +69,5 @@ export function tapPlot(
   const to = player.partner;
   const count = (state.bag[to][plot.crop] ?? 0) + 1;
   const bag = { ...state.bag, [to]: { ...state.bag[to], [plot.crop]: count } };
-  return { state: { plots, bag }, result: { kind: 'harvested', crop: plot.crop, to, count } };
+  return { state: { ...state, plots, bag }, result: { kind: 'harvested', crop: plot.crop, to, count } };
 }
