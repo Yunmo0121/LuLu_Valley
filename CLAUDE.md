@@ -71,6 +71,18 @@ docs/                    ROADMAP、小游戏钱包说明、设定集、开发日
 - 给玩家看的文字放在 `valley/src/i18n/text.json`，不写死在代码里。
 - 代码、变量名、注释用英文。
 
+## 代码风格
+
+- 注释只写「为什么」，不写「做了什么」。代码能看懂的地方不加注释；不要每个函数都配 JSDoc。
+- 不要在代码、注释、日志、提交信息里用 emoji。
+- 不要写防御性过度的代码：内部函数之间不重复校验参数，不为不可能发生的情况写 try/catch（读写 localStorage 除外）。
+- 函数短、文件小，一个文件只做一件事；不建只被用一次的抽象层或空的工具函数。
+- 命名简短自然，跟着 Phaser 和 TypeScript 社区的习惯，比如 `cropStage`、`plotAt`，不要写成 `calculateCurrentGrowthStageOfCrop`。
+- 不要留 TODO 清单、占位函数、被注释掉的旧代码。
+- 提交信息用英文祈使句，一行说清楚，比如 "Add crop growth stages"，不要写长篇总结，也不要加 Co-Authored-By 之类的署名行。
+- 代码、注释、README 和文档里不提 Claude 或 AI。
+- README 和文档写得像人写的：简短，直接说怎么玩、怎么跑，不要堆「Features」这类营销式标题。
+
 ## 合作方式
 
 - 一次只做 `docs/ROADMAP.md` 里的当前阶段，不提前做后面的。
