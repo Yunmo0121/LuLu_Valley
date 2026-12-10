@@ -16,6 +16,7 @@
 | 字体 | Pixelify Sans、站酷快乐体、霞鹜文楷 Screen | npm：`@fontsource/pixelify-sans`、`@fontsource/zcool-kuaile`（OFL）、`lxgw-wenkai-screen-webfont`（OFL） | 跟着山谷打包成 `valley/fonts.css` |
 | 音乐和音效 | 背景音乐、脚步、种田、收获、开门 | `valley/src/sound.ts` 用 Web Audio 实时合成，没有音频文件 | |
 | `godot/art/`、`godot/data/` | Godot 版用的地图、小图、字体和数据 | 全部是从 `maps/`、`valley/src/assets/sprites/`、`valley/src/data/`、`valley/src/i18n/text.json` 和字体 npm 包复制来的（`godot/tools/sync.py`），不是新素材 | 改原件，再同步 |
+| `godot/assets/` | Godot 版用的第三方素材：食物图标、农具、动物、花丛、篝火 | OpenGameArt 上的 CC0 包，详见 `godot/assets/CREDITS.md` | 用 `godot/tools/import_assets.py` 筛选并调色（`restyle.py`），不是原样 |
 | `minigames/*` | 三个小游戏，角色精灵内嵌在文件里 | 项目内生成，角色画像来自 Kristie | |
 
 所有原画只用于本项目，请勿另作他用。
