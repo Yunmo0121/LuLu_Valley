@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="48" height="32" tilewidth="16" tileheight="16" infinite="0" nextlayerid="15" nextobjectid="104">
+<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="48" height="32" tilewidth="16" tileheight="16" infinite="0" nextlayerid="15" nextobjectid="106">
   <properties>
     <property name="logicalPixelScale" type="int" value="1" />
     <property name="playerHeightSuggested" type="int" value="24" />
@@ -928,5 +928,11 @@
     <object id="103" name="ducks" type="ducks" x="456" y="346">
       <point />
     </object>
+    <object id="104" name="to_lake" type="lake" x="444" y="400" width="72" height="6">
+      <properties>
+        <property name="note" value="Godot: walk to the pond's south bank to sit at the lake" />
+      </properties>
+    </object>
+    <object id="105" name="from_lake" type="spawn" x="480" y="414" />
   </objectgroup>
 </map>
