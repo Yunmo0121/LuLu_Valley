@@ -1,4 +1,4 @@
-# CLAUDE.md — 噜噜山谷 Lulu Valley
+# 噜噜山谷 Lulu Valley · 项目约定
 
 李耘噜和叶炜噜两个人的像素小山谷：种田、盖房子、养小动物，再加几个两个人一起玩的小游戏。
 只给我们自己和朋友玩，不商用。网页游戏，放在 GitHub Pages：`https://yunmo0121.github.io/LuLu_Valley/`。
@@ -88,7 +88,8 @@ docs/                    ROADMAP、小游戏钱包说明、设定集、开发日
 - 命名简短自然，跟着 Phaser 和 TypeScript 社区的习惯，比如 `cropStage`、`plotAt`，不要写成 `calculateCurrentGrowthStageOfCrop`。
 - 不要留 TODO 清单、占位函数、被注释掉的旧代码。
 - 提交信息用英文祈使句，一行说清楚，比如 "Add crop growth stages"，不要写长篇总结，也不要加 Co-Authored-By 之类的署名行。
-- 代码、注释、README 和文档里不提 Claude 或 AI。
+- 代码和文档里不写是用什么工具写出来的。GitHub 上的 PR 说明也一样，自动加的工具署名要删掉。
+- 注释像人随手写的：短，能不写就不写，不要每个文件开头都来一段说明，也不要每句都是「…，so …」「rather than …」这种句式。
 - README 和文档写得像人写的：简短，直接说怎么玩、怎么跑，不要堆「Features」这类营销式标题。
 
 ## 合作方式
@@ -97,5 +98,5 @@ docs/                    ROADMAP、小游戏钱包说明、设定集、开发日
 - 改动多个文件之前，先用几句话说计划，等我们确认。
 - 每一步都要能跑起来；说"做完了"之前先跑 `npm run build` 和 `npm test`，动了 Godot 版也要跑它的测试。
 - 不用每个阶段都开新分支和 PR：在同一个分支上做完一大批，再一次推上去、开一个 PR，免得更新太多次。
-- 每个阶段结束、说"做完了"之前，先写好 `docs/devlog/stage-N.md`（格式见 `docs/devlog/README.md`）：加了哪些文件、数据怎么流动、为什么这样设计。
+- 每个阶段结束、说"做完了"之前，先写好 `docs/devlog/stage-N.md`：几段话就好，做了什么、为什么这样做、还欠什么，配一两张截图。
 - 一个功能一个 commit。新增或替换素材时，在 `assets/ASSETS.md` 记下来源。
