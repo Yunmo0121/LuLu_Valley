@@ -116,16 +116,39 @@ export function findPath(map: ValleyMap, from: Tile, to: Tile): Tile[] {
   }
   if (!prev.has(id(gc, gr))) return [];
 
-  const cells: number[] = [];
-  for (let n = id(gc, gr); n !== id(fc, fr); n = prev.get(n)!) cells.unshift(n);
-  // Keep only the turns, so the walk is a few straight legs instead of many tiny steps.
+  const cells: Tile[] = [];
+  for (let n = id(gc, gr); n !== id(fc, fr); n = prev.get(n)!) cells.unshift(centre(n % cols, Math.floor(n / cols)));
+  cells[cells.length - 1] = to;
+  return straighten(map, from, cells);
+}
+
+// Can the feet walk in a straight line from a to b? Checked every 2 game pixels.
+export function clearLine(map: ValleyMap, a: Tile, b: Tile): boolean {
+  const steps = Math.ceil(Math.hypot((b.tx - a.tx) * map.tileWidth, (b.ty - a.ty) * map.tileHeight) / 2);
+  for (let i = 1; i <= steps; i++) {
+    const k = i / steps;
+    if (blocked(map, { tx: a.tx + (b.tx - a.tx) * k, ty: a.ty + (b.ty - a.ty) * k })) return false;
+  }
+  return true;
+}
+
+// Grid paths zigzag; keep only the corners needed to get round things, so the
+// walk is a few straight legs.
+function straighten(map: ValleyMap, from: Tile, cells: Tile[]): Tile[] {
   const path: Tile[] = [];
-  cells.forEach((n, k) => {
-    const next = cells[k + 1];
-    const last = k ? cells[k - 1] : id(fc, fr);
-    if (next !== undefined && next - n === n - last) return;
-    path.push(centre(n % cols, Math.floor(n / cols)));
-  });
-  path[path.length - 1] = to;
+  let at = from;
+  let i = 0;
+  while (i < cells.length) {
+    let far = i;
+    for (let j = cells.length - 1; j > i; j--) {
+      if (clearLine(map, at, cells[j])) {
+        far = j;
+        break;
+      }
+    }
+    path.push(cells[far]);
+    at = cells[far];
+    i = far + 1;
+  }
   return path;
 }

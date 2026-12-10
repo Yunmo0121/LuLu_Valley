@@ -5,6 +5,7 @@ import { forHome } from '../map/home';
 import { rooms, type Floor } from '../map/maps';
 import type { Area } from '../map/tmx';
 import { addIndoor } from './ambient';
+import { addRoomLight } from './light';
 import { WalkScene } from './WalkScene';
 
 const NO_SHADOW = ['stairs', 'fireplace', 'bookcase', 'hamper', 'wardrobe', 'bed', 'nightstand', 'plant', 'crate', 'lantern'];
@@ -29,6 +30,7 @@ export class HouseScene extends WalkScene {
     const spawn = this.map.areas.find((a) => a.type === 'spawn' && a.props.from === this.from)!;
     this.startWorld(this.spot(spawn.name), NO_SHADOW);
     addIndoor(this, this.map);
+    addRoomLight(this, this.map);
 
     const cam = this.cameras.main;
     cam.setBackgroundColor(this.map.background ?? '#3a2418');
