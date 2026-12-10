@@ -26,5 +26,6 @@
   "phase.night": "夜晚",
   "plantedFloat": "种下啦",
   "harvestFloat": "+1 {crop}",
-  "leading": "领路中"
+  "leading": "领路中",
+  "start": "点一下，进山谷"
 }
