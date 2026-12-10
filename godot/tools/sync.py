@@ -1,8 +1,4 @@
-"""Copy the shared maps, sprites and data into the Godot project.
-
-The Tiled maps in maps/, the sprites made by valley/scripts/make_sprites.py and
-the JSON data in valley/src/data stay the single source; the Godot project keeps
-a copy so it opens on its own. Run again after changing any of them:
+"""Copy maps, sprites, data and fonts into godot/. The originals stay where they are.
 
     python3 godot/tools/sync.py
 """
@@ -20,19 +16,18 @@ COPIES = {
     ROOT / "valley" / "src" / "data": ROOT / "godot" / "data",
 }
 TEXT = ROOT / "valley" / "src" / "i18n" / "text.json"
-# Fonts come from the web valley's npm packages, so run `npm install` in valley/ first.
+# fonts come from valley/node_modules, run npm install there first
 FONTS = ROOT / "valley" / "node_modules" / "@fontsource"
 FONT_FILES = [
     FONTS / "pixelify-sans" / "files" / "pixelify-sans-latin-700-normal.woff2",
     FONTS / "zcool-kuaile" / "files" / "zcool-kuaile-chinese-simplified-400-normal.woff2",
 ]
-# Godot's own import files and the editor-only preview images are not needed.
 SKIP = shutil.ignore_patterns("*.import", "README.md", "Preview.png", "Original_Concept.png")
 
 
 def main():
     for src, dst in COPIES.items():
-        # Clear stale copies, but keep Godot's .import files so the editor need not reimport.
+        # keep .import files or the editor reimports everything
         if dst.exists():
             for f in dst.rglob("*"):
                 if f.is_file() and f.suffix != ".import":

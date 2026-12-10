@@ -1,5 +1,5 @@
 shader_type canvas_item;
-// Treetops lean a pixel in the breeze; the trunk stays put. Whole pixels only, so the art stays crisp.
+// whole pixels only
 uniform float phase = 0.0;
 
 void vertex() {

@@ -38,7 +38,6 @@ func test_weather() -> void:
 		if Daylight.weather(date, 12.0) == "rain":
 			rainy += 1
 	check.call(rainy > 3 and rainy < 20, "it rains on some days, not most")
-	# Must match the Phaser valley so both versions show the same sky on the same day.
 	var web := ["clear", "clear", "clear", "rain", "clear", "clear", "clear", "clear", "clear", "clear", "clear", "rain"]
 	var ours := range(12).map(func(i): return Daylight.weather({"year": 2026, "month": 1, "day": 1 + i}, 12.0))
 	check.call(ours == web, "the same weather as the web valley in January 2026")

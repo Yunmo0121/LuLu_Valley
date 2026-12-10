@@ -1,8 +1,5 @@
 extends WorldScene
-## Inside 噜家: Kristie's room picture shown at its full 4x detail as a
-## cut-away, the furniture cut-outs sorting in front of or behind the capybaras.
 
-# The lantern on the shelf, in game pixels.
 const LANTERN := Vector2(95, 20)
 
 
@@ -24,11 +21,9 @@ func _ready() -> void:
 
 
 func _process(_dt: float) -> void:
-	# The room is small; keep it centred rather than following.
 	camera.global_position = map.pixel_size() / 2.0
 
 
-# A warm room with the lantern glowing and flickering, a little darker at night.
 func _light() -> void:
 	var tint := CanvasModulate.new()
 	tint.color = Color(1, 0.95, 0.9).lerp(Color(0.78, 0.7, 0.72), Daylight.darkness(Game.hour()))

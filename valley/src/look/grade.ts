@@ -1,7 +1,6 @@
 import Phaser from 'phaser';
 
-// The valley's colour signature, shared with the lake picture: shadows lean
-// lavender and highlights lean peach, so the greens stop reading as stock tiles.
+// lavender shadows, peach highlights
 const FRAG = `
 precision mediump float;
 uniform sampler2D uMainSampler;

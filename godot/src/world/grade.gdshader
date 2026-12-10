@@ -1,6 +1,5 @@
 shader_type canvas_item;
-// The valley's colour signature, shared with the lakeside: shadows lean lavender
-// and highlights lean peach. The same grade as valley/src/look/grade.ts.
+// lavender shadows, peach highlights
 uniform sampler2D screen : hint_screen_texture, filter_nearest;
 uniform float amount = 1.0;
 

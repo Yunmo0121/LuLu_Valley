@@ -1,14 +1,11 @@
 extends Node
-## Shared state and scene changes. Every world scene goes through go_to(),
-## so the circle wipe and the player's place carry across.
 
 const PLAYERS := ["li", "ye"]
-# One game pixel is this many screen pixels, as in the Phaser valley.
+# screen px per game px
 const PIXEL := 4.0
 
 var active := "li"
 var home := "tent"
-# Where the next scene should put the capybaras, by spawn name.
 var entry := ""
 var hour_override := -1.0
 var weather_override := ""
@@ -40,7 +37,7 @@ func hour() -> float:
 	return t.hour + t.minute / 60.0
 
 
-# Screen pixels per game pixel, doubled on high-density screens so pixels stay the same size to the eye.
+# x2 on hidpi
 func zoom() -> float:
 	return PIXEL * maxf(1.0, roundf(DisplayServer.screen_get_scale()))
 
@@ -58,7 +55,6 @@ func go_to(scene: String, spawn := "") -> void:
 	_busy = false
 
 
-# A circle closing on the middle of the screen and opening again, softer than a cut.
 func _close() -> Signal:
 	var tw := create_tween()
 	tw.tween_method(_set_wipe, 1.5, 0.0, 0.45).set_trans(Tween.TRANS_SINE)
@@ -91,7 +87,7 @@ func _add_keys() -> void:
 			InputMap.action_add_event(action, e)
 
 
-# ?hour=21 and ?weather=rain in the web build, or --hour=21 on the command line, preview a time or weather.
+# ?hour=21 / ?weather=rain on web, --hour=21 from the command line
 func _read_args() -> void:
 	var args := {}
 	for a in OS.get_cmdline_user_args():

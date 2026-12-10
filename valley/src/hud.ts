@@ -19,7 +19,6 @@ export interface HudActions {
 }
 
 const SLOTS = 6;
-// Crop icons show the ripe stage, drawn at twice the art size.
 const ICON = 2;
 
 const $ = (id: string) => document.getElementById(id)!;

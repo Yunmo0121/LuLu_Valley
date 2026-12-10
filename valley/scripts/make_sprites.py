@@ -22,7 +22,7 @@ def shrink(img: Image.Image, scale: float) -> Image.Image:
     w, h = max(1, round(img.width * scale)), max(1, round(img.height * scale))
     small = np.array(img.resize((w, h), Image.BOX))
     small[..., 3] = np.where(small[..., 3] >= 128, 255, 0)
-    # A pixel with at most one solid neighbour is a stray speck from the source, not art.
+    # lone pixels are specks from the source
     solid = np.pad(small[..., 3] > 0, 1)
     neighbours = solid[:-2, 1:-1].astype(int) + solid[2:, 1:-1] + solid[1:-1, :-2] + solid[1:-1, 2:]
     small[..., 3] = np.where(neighbours <= 1, 0, small[..., 3])
@@ -69,7 +69,7 @@ def poses(src: str, row: int, names: list) -> None:
     y0, y1 = bands[row]
     strip = sheet.crop((0, y0, sheet.width, y1))
     runs = [r for r in column_runs(np.array(strip)[..., 3] > 200) if r[1] - r[0] > sheet.width * 0.08]
-    # Clean each pose on its own, so "the bottom of the figure" means this pose's feet.
+    # per pose, otherwise the shadow cut uses the wrong feet
     frames = [trim(solid(strip.crop((x0, 0, x1, strip.height)))) for x0, x1 in runs]
     assert len(frames) == len(names), (src, row, len(frames))
     scale = CHAR_HEIGHT / max(f.height for f in frames)
@@ -93,9 +93,8 @@ def column_runs(alpha: np.ndarray) -> list[tuple[int, int]]:
 
 
 def clear_card(a: np.ndarray) -> np.ndarray:
-    # Some crop sheets sit on cream cards with a brown border. Cut the border
-    # off, then flood the cream from the edges so the plant keeps its own
-    # light pixels (flowers, highlights).
+    # some sheets sit on a cream card with a brown border: cut the border,
+    # then flood-fill the cream from the edges (keeps light pixels inside the plant)
     h, w = a.shape[:2]
     inset = round(w * 0.05)
     a = a[inset : h - inset, inset : w - inset].copy()

@@ -11,8 +11,6 @@ const CLOUDS = [
   [28, 40, 120], [34, 90, 60], [58, 260, 150], [64, 300, 80], [90, 20, 90], [46, 380, 70],
 ];
 
-// The two capybaras sitting on the dock at the lake, the picture the game opens on.
-// The colours follow the real time of day; a click or key goes on into the valley.
 export class TitleScene extends Phaser.Scene {
   private palette!: LakePalette;
   private painted = -1;
@@ -68,12 +66,12 @@ export class TitleScene extends Phaser.Scene {
     });
   }
 
-  // Fill the window at a whole-number zoom, cropping the edges rather than blurring pixels.
+  // integer zoom, crop instead of blur
   private fit() {
     const cam = this.cameras.main;
     const zoom = Math.max(1, Math.ceil(Math.max(this.scale.width / LAKE.width, this.scale.height / LAKE.height)));
     cam.setZoom(zoom).setRoundPixels(true);
-    // Crop from the right and from the sky, so the dock, the capybaras and the reeds stay in view.
+    // crop right/top so the dock stays in shot
     const viewW = this.scale.width / zoom;
     const viewH = this.scale.height / zoom;
     cam.centerOn(Math.min(LAKE.width / 2 + 40, LAKE.width - viewW / 2), LAKE.height - viewH / 2);
@@ -90,7 +88,6 @@ export class TitleScene extends Phaser.Scene {
     for (const c of this.clouds) c.setFillStyle(hex(this.palette.cloud), 0.9);
     for (const c of this.capys) c.setTint(hex(this.palette.capy));
     for (const n of this.night) (n as Phaser.GameObjects.Image).setVisible(this.palette.night > 0.4);
-    // The dock lamp is lit from dusk on.
     this.lamp?.setVisible(this.palette.night > 0.4 || phaseAt(this.hour) === 'dusk');
   }
 
@@ -99,7 +96,6 @@ export class TitleScene extends Phaser.Scene {
       c.x += delta * 0.002;
       if (c.x > LAKE.width) c.x = -c.width;
     }
-    // A little up-and-down every second or so, out of step between the two.
     this.capys.forEach((c, i) => (c.y = LAKE.dockY + 3 - (Math.sin(time / 700 + i * 1.7) > 0.6 ? 1 : 0)));
     const sun = skyLight(this.hour);
     for (const g of this.glitter) if (Math.random() < 0.06) g.setPosition(sun.x + Phaser.Math.Between(-10, 10), g.y).setAlpha(Math.random());
@@ -150,7 +146,6 @@ export class TitleScene extends Phaser.Scene {
     }
   }
 
-  // Seen from behind. Now and then one turns to look at the other, and a small heart floats up.
   private addCapys() {
     const ids = ['li', 'ye'] as const;
     this.capys = ids.map((id, i) =>
@@ -163,7 +158,7 @@ export class TitleScene extends Phaser.Scene {
         const i = Phaser.Math.Between(0, 1);
         const id = ids[i];
         const c = this.capys[i];
-        // The side art looks left, so the one on the left is mirrored to face the other.
+        // side art faces left
         c.setTexture(POSES[id].side).setFlipX(i === 0);
         this.heart((this.capys[0].x + this.capys[1].x) / 2, LAKE.dockY - 34);
         this.time.delayedCall(1600, () => c.setTexture(POSES[id].back).setFlipX(false));

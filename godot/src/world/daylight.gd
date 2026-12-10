@@ -1,18 +1,14 @@
 class_name Daylight
-## Time of day and weather, the same rules as the web valley
-## (valley/src/logic/daylight.ts and weather.ts), so both show the same sky.
 
-# The colour the whole valley is multiplied by through the day.
+# multiply colour by hour
 const KEYS := [
 	[0.0, Color("6a78b8")], [5.0, Color("6a78b8")], [6.5, Color("e8c4cc")], [8.0, Color("fff0e0")],
 	[9.5, Color.WHITE], [16.0, Color.WHITE], [17.5, Color("ffe0d8")], [19.0, Color("f0b4c4")],
 	[20.5, Color("8290c8")], [24.0, Color("6a78b8")],
 ]
-# A grey-blue wash on rainy days, on top of the time of day.
 const RAIN_LIGHT := Color("9ea8c8")
 
 
-# Dawn 6-9, day 9-17, dusk 17-20, night 20-6.
 static func phase(hour: float) -> String:
 	if hour >= 6 and hour < 9:
 		return "dawn"
@@ -33,13 +29,12 @@ static func light(hour: float) -> Color:
 	return KEYS[0][1]
 
 
-# 0 at noon to 1 at midnight; lamps and fireflies fade in with it.
 static func darkness(hour: float) -> float:
 	return clampf((1.0 - light(hour).get_luminance()) / 0.3, 0.0, 1.0)
 
 
-# Picked per calendar day: about one day in six is rainy, and some mornings start misty.
-# date is {year, month (1-12), day}.
+# ~1 day in 6 rains, some mornings are misty
+# date = {year, month 1-12, day}
 static func weather(date: Dictionary, hour: float) -> String:
 	var h := _day_hash(date)
 	if h % 6 == 0:
@@ -49,7 +44,7 @@ static func weather(date: Dictionary, hour: float) -> String:
 	return "clear"
 
 
-# The same 32-bit hash as the web valley, whose months count from 0.
+# has to match the web version (JS months start at 0)
 static func _day_hash(d: Dictionary) -> int:
 	var h: int = d.year * 372 + (d.month - 1) * 31 + d.day
 	h = _imul(h ^ (h >> 16), 0x45d9f3b)

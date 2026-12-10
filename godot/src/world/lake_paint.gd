@@ -1,8 +1,5 @@
 class_name LakePaint
-## The lakeside seen from the side, the same picture as the web valley's
-## opening (valley/src/look/lake.ts): sky, sun or moon, stars, three ranges of
-## hills, the treeline, the lake with its reflection, the dock and the reeds.
-## Moving things are added by the scene.
+## Port of valley/src/look/lake.ts. Only the still parts; the scene adds the moving ones.
 
 const W := 480
 const H := 270
@@ -13,7 +10,6 @@ const LAMP := Vector2i(235, 182)
 const SEATS := [306, 346]
 
 const BAYER := [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
-# Which palette holds at each hour; between two points the colours blend.
 const KEYS := [[0.0, "night"], [5.0, "night"], [6.5, "dawn"], [8.5, "day"], [16.0, "day"],
 	[17.8, "dusk"], [19.3, "dusk"], [20.5, "night"], [24.0, "night"]]
 
@@ -22,7 +18,6 @@ static func bayer(x: int, y: int) -> float:
 	return BAYER[(y & 3) * 4 + (x & 3)] / 16.0
 
 
-# The colours for this hour, blended from data/lake.json, plus how much of it is night.
 static func palette(hour: float) -> Dictionary:
 	var all: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/lake.json"))
 	var h := fposmod(hour, 24.0)
@@ -42,11 +37,10 @@ static func palette(hour: float) -> Dictionary:
 	return out
 
 
-# Where the sun (by day) or the moon (by night) hangs, rising on the left and setting on the right.
 static func sky_light(hour: float) -> Dictionary:
 	var moon := hour >= 20 or hour < 6
 	var t := fposmod(hour - 20.0, 24.0) / 10.0 if moon else (hour - 6.0) / 14.0
-	# The square root keeps it up longer, so at dusk it sits above the hills rather than behind them.
+	# sqrt keeps the sun above the hills at dusk
 	return {"x": 40.0 + t * (W - 80), "y": HORIZON - 8 - sqrt(maxf(0.0, sin(PI * t))) * 120.0, "moon": moon}
 
 
@@ -85,7 +79,6 @@ static func paint(p: Dictionary, hour: float) -> Image:
 	_range(img, 156, 10, 3, p.pine, null, true)
 	_range(img, 164, 4, 4, p.near, null, true)
 
-	# The lake mirrors what is above the horizon, stretched a little and broken by ripples.
 	for y in range(HORIZON, H):
 		var d := y - HORIZON
 		var shift := roundi(sin(y * 0.9) * minf(3.0, d * 0.08))
@@ -118,7 +111,6 @@ static func paint(p: Dictionary, hour: float) -> Image:
 	return img
 
 
-# A gentle ridge line: a few sine waves of growing frequency and shrinking height.
 static func _ridge(x: float, seed_: int, octaves := 4) -> float:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_
@@ -161,7 +153,6 @@ static func _range(img: Image, base: int, amp: int, seed_: int, col: Color, snow
 		x += rng.randi_range(3, 8)
 
 
-# A bank of grass in the bottom-left corner, blades leaning a little, and a few flowers.
 static func _reeds(img: Image, p: Dictionary, rng: RandomNumberGenerator) -> void:
 	rng.seed = 11
 	for x in 190:

@@ -1,22 +1,21 @@
 extends Node
-## Music, footsteps and rain, synthesised as the game runs, the same tune as the
-## web valley (valley/src/sound.ts): nothing to license and nothing to download.
+## Synthesised at runtime, no audio files.
 
 const RATE := 22050.0
 const BPM := 84.0
-# Four bars of eighth notes in C major pentatonic, MIDI numbers, 0 for a rest.
+# C major pentatonic, MIDI, 0 = rest
 const MELODY := [
 	76, 0, 79, 0, 81, 79, 76, 0, 74, 0, 76, 0, 72, 0, 0, 0,
 	69, 0, 72, 0, 74, 72, 69, 0, 67, 0, 69, 0, 72, 0, 0, 0,
 	77, 0, 76, 0, 74, 0, 72, 0, 74, 0, 76, 0, 79, 0, 0, 0,
 	79, 0, 76, 0, 74, 0, 76, 74, 72, 0, 0, 0, 0, 0, 0, 0,
 ]
-# C, A minor, F, G: one chord a bar.
+# C Am F G
 const CHORDS := [48, 45, 41, 43]
 
 var muted := false
 var _playback: AudioStreamGeneratorPlayback
-# Each voice: [phase, step, samples left, length, shape, volume]; shape 0 is a triangle, 1 a sine, 2 noise.
+# [phase, step, left, length, shape, vol]; shape 0 tri, 1 sine, 2 noise
 var _voices: Array = []
 var _step := 0
 var _until_step := 0.0
@@ -42,7 +41,7 @@ func rain(on: bool) -> void:
 
 
 func footstep() -> void:
-	# Footsteps come from every movement frame; a short gap keeps them a gentle patter.
+	# throttle
 	if Time.get_ticks_msec() - _last_foot < 240:
 		return
 	_last_foot = Time.get_ticks_msec()
@@ -88,7 +87,6 @@ func _sample(v: Array) -> float:
 	if v[2] <= 0.0:
 		return 0.0
 	v[2] -= 1.0
-	# A quick rise, then a fall to silence over the note's length.
 	var t: float = 1.0 - v[2] / v[3]
 	var env: float = minf(1.0, t * 40.0) * pow(1.0 - t, 2.0)
 	v[0] = fmod(v[0] + v[1], 1.0)

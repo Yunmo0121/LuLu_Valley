@@ -22,11 +22,9 @@ export interface Area {
   width: number;
   height: number;
   props: Record<string, string>;
-  // Outline for polygon objects, in map coordinates.
   points?: { x: number; y: number }[];
 }
 
-// A painted picture laid over the map, such as a whole room drawn as one image.
 export interface Picture {
   name: string;
   image: string;
@@ -34,7 +32,6 @@ export interface Picture {
   y: number;
 }
 
-// A tileset cut from one image in a grid, used by painted tile layers.
 export interface Sheet {
   firstgid: number;
   count: number;
@@ -56,8 +53,7 @@ export interface Animation {
 }
 
 export interface ValleyMap {
-  // Art pixels per game pixel: art drawn at 4x detail sets 4 and is shown
-  // at full resolution, while positions, walls and the camera use game pixels.
+  // art px per game px (4 for the luhome room, shown at full res)
   scale: number;
   pictures: Picture[];
   background?: string;
@@ -85,7 +81,7 @@ function props(el: Element): Record<string, string> {
   return out;
 }
 
-// tilesets maps each .tsx path, as the .tmx refers to it, to that file's text.
+// tilesets: .tsx path as the .tmx writes it -> file text
 export function parseMap(tmx: string, tilesets: Record<string, string>): ValleyMap {
   const parser = new DOMParser();
   const doc = parser.parseFromString(tmx, 'application/xml');
@@ -93,8 +89,8 @@ export function parseMap(tmx: string, tilesets: Record<string, string>): ValleyM
   const tiles = new Map<number, TileInfo>();
   const anims = new Map<number, Animation>();
   const sheets: Sheet[] = [];
-  // Tiled anchors tile objects at the bottom left unless the tileset says
-  // otherwise; the game always works from the bottom centre.
+  // tiled puts tile objects at bottom-left unless the tileset says otherwise;
+  // we always use bottom centre
   const centred = new Set<number>();
 
   for (const ts of doc.querySelectorAll('map > tileset')) {
@@ -140,7 +136,6 @@ export function parseMap(tmx: string, tilesets: Record<string, string>): ValleyM
     data: l.querySelector('data')!.textContent!.split(',').map((s) => Number(s.trim())),
   }));
 
-  // Objects with a tile image are things to draw; plain shapes and points are game logic.
   const decor: MapObject[] = [];
   const objects: MapObject[] = [];
   const areas: Area[] = [];

@@ -21,7 +21,7 @@ import { weatherAt } from '../logic/weather';
 import { players, WalkScene } from './WalkScene';
 
 const crops: Record<string, Crop> = cropData;
-// Things that sit flush on the ground or the water and would look odd with a blob under them.
+// no blob shadow under these
 const NO_SHADOW = ['lu_home', 'house', 'cottage', 'windmill', 'smoke', 'fence', 'sign'];
 
 export class ValleyScene extends WalkScene {
@@ -118,8 +118,7 @@ export class ValleyScene extends WalkScene {
     super.refresh();
   }
 
-  // The Tiled tile layers (grass, banks, paths, water, bridge, soil) are drawn
-  // once into a single texture; only the collision layer stays hidden.
+  // bake the tile layers into one texture
   private drawTiles() {
     const key = 'valley-tiles';
     if (!this.textures.exists(key)) {

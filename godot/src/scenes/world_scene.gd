@@ -1,7 +1,5 @@
 class_name WorldScene
 extends Node2D
-## What the valley and the rooms share: a Tiled map, the two capybaras,
-## a camera that drifts after the leader, clicks to walk and doorways.
 
 const TRIGGERS := ["door", "exit", "lake"]
 
@@ -19,7 +17,7 @@ func start(m: TmxMap, spot: Vector2, no_shadow: Array = MapView.NO_SHADOW) -> vo
 	view.build(m, no_shadow)
 	party = Party.new()
 	add_child(party)
-	# Characters are drawn for 32-pixel tiles; maps with smaller tiles show them smaller.
+	# sprites are drawn for 32px tiles
 	party.setup(Walk.new(m), view.world, spot, m.tile_width / 32.0)
 	party.stepped.connect(_on_step)
 	camera = Camera2D.new()
@@ -34,7 +32,7 @@ func start(m: TmxMap, spot: Vector2, no_shadow: Array = MapView.NO_SHADOW) -> vo
 	camera.limit_bottom = int(size.y)
 	camera.global_position = spot
 	camera.reset_smoothing()
-	# Start outside any doorway, so arriving on a door spot doesn't send you straight back.
+	# don't fire the door we spawned on
 	_inside = _area_at(spot)
 
 
@@ -55,7 +53,6 @@ func _unhandled_input(e: InputEvent) -> void:
 			_ring(target)
 
 
-# A small ring where the player clicked, fading out, so they see the click landed.
 func _ring(at: Vector2) -> void:
 	var ring := Line2D.new()
 	ring.width = 1.0

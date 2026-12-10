@@ -1,7 +1,5 @@
 class_name Capy
 extends Node2D
-## One capybara. The node sits at the feet, so the world's y-sort puts
-## the capybara in front of or behind things by where it stands.
 
 var id := "li"
 var facing := "down"
@@ -37,7 +35,6 @@ func _ready() -> void:
 	show_pose(0.0)
 
 
-# A flipped copy under the water, if the map has any.
 func add_reflection(mask: Texture2D, map_size: Vector2, parent: Node2D) -> void:
 	_mirror = Sprite2D.new()
 	_mirror.centered = false

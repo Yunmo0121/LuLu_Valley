@@ -1,5 +1,4 @@
 shader_type canvas_item;
-// Slow ripples and a few glints that come and go, on top of the painted water tiles.
 uniform vec4 glint : source_color = vec4(1.0, 1.0, 1.0, 1.0);
 
 float hash(vec2 p) {

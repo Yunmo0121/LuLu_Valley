@@ -1,18 +1,17 @@
-// Music and sound effects are synthesised with Web Audio rather than loaded from
-// files: nothing to license, nothing extra to download, and the tune can be tweaked in code.
+// Synthesised with Web Audio, no audio files.
 
 const MUTE_KEY = 'luluValley:muted';
 const BPM = 84;
 const STEP = 60 / BPM / 2;
 
-// Four bars of eighth notes in C major pentatonic, MIDI numbers, 0 for a rest.
+// C major pentatonic, MIDI, 0 = rest
 const MELODY = [
   76, 0, 79, 0, 81, 79, 76, 0, 74, 0, 76, 0, 72, 0, 0, 0,
   69, 0, 72, 0, 74, 72, 69, 0, 67, 0, 69, 0, 72, 0, 0, 0,
   77, 0, 76, 0, 74, 0, 72, 0, 74, 0, 76, 0, 79, 0, 0, 0,
   79, 0, 76, 0, 74, 0, 76, 74, 72, 0, 0, 0, 0, 0, 0, 0,
 ];
-// C, A minor, F, G: one chord a bar, as root then fifth and octave.
+// C Am F G
 const CHORDS = [48, 45, 41, 43];
 
 let ctx: AudioContext | undefined;
@@ -36,7 +35,7 @@ function readMuted(): boolean {
 
 const hz = (midi: number) => 440 * 2 ** ((midi - 69) / 12);
 
-// Browsers only allow audio after the player has clicked or pressed a key.
+// browsers block audio until the first click/key
 export function startSoundOnFirstInput(): void {
   const start = () => {
     window.removeEventListener('pointerdown', start);
@@ -67,7 +66,6 @@ export function setRain(on: boolean): void {
   if (ctx && rain) rain.gain.setTargetAtTime(on ? 0.16 : 0, ctx.currentTime, 0.8);
 }
 
-// Two seconds of soft noise, looped and low-passed, sounds like steady rain on grass.
 function rainLoop(): GainNode {
   const c = ctx!;
   const buf = c.createBuffer(1, c.sampleRate * 2, c.sampleRate);
@@ -91,7 +89,7 @@ export function toggleMute(): boolean {
   try {
     localStorage.setItem(MUTE_KEY, muted ? '1' : '0');
   } catch {
-    // Not remembering the choice is fine; the toggle still works for this visit.
+    // not saved, fine
   }
   if (ctx) master.gain.setTargetAtTime(muted ? 0 : 1, ctx.currentTime, 0.05);
   return muted;
@@ -147,7 +145,7 @@ export function play(sfx: Sfx): void {
   if (!ctx) return;
   const at = ctx.currentTime;
   if (sfx === 'step' || sfx === 'stepWood') {
-    // Footsteps come from every movement frame; a short gap keeps them a gentle patter.
+    // throttle
     if (at - lastStep < 0.24) return;
     lastStep = at;
     if (sfx === 'step') hiss(at, 0.05, 1800, 0.35);

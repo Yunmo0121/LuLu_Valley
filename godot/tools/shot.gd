@@ -12,7 +12,7 @@ func _ready() -> void:
 		args[kv[0]] = kv[1] if kv.size() > 1 else ""
 	Game.entry = args.get("entry", "")
 	await get_tree().process_frame
-	# Added beside this node rather than swapped in, so this node lives on to take the shot.
+	# not change_scene: that would free this node
 	var scene: Node = load("res://src/scenes/%s.tscn" % args.get("scene", "valley")).instantiate()
 	get_tree().root.add_child(scene)
 	get_tree().current_scene = scene

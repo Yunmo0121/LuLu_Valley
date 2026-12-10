@@ -1,6 +1,4 @@
 extends Node2D
-## The lakeside from the side, a cinematic view: the opening picture, and the
-## place the capybaras sit when they walk to the pond's bank in the valley.
 
 const CLOUDS := [[28, 40, 120], [34, 90, 60], [58, 260, 150], [64, 300, 80], [90, 20, 90], [46, 380, 70]]
 
@@ -48,8 +46,7 @@ func _ready() -> void:
 	add_child(turn)
 
 
-# Fill the window at a whole-number zoom, cropping from the right and from the sky so
-# the dock, the capybaras and the reeds stay in view.
+# integer zoom; crop right/top so the dock stays in shot
 func _fit() -> void:
 	var screen := get_viewport_rect().size
 	var zoom := ceilf(maxf(screen.x / LakePaint.W, screen.y / LakePaint.H))
@@ -80,7 +77,6 @@ func _process(dt: float) -> void:
 		r.position.x += dt * 2.0
 		if r.position.x > LakePaint.W:
 			r.position.x = -r.size.x
-	# A little up-and-down every second or so, out of step between the two.
 	for i in _capys.size():
 		_capys[i].position.y = LakePaint.DOCK_Y + 3 - (1 if sin(_clock * 1.4 + i * 1.7) > 0.6 else 0)
 	var sun := LakePaint.sky_light(Game.hour())
@@ -141,7 +137,6 @@ func _add_night() -> void:
 		drift.tween_property(f, "position", home, randf_range(2.0, 4.0)).set_trans(Tween.TRANS_SINE)
 
 
-# Seen from behind, sitting on the dock.
 func _add_capys() -> void:
 	for i in Game.PLAYERS.size():
 		var s := Sprite2D.new()
@@ -155,13 +150,12 @@ func _add_capys() -> void:
 		_capys.append(s)
 
 
-# Now and then one turns to look at the other, and a small heart floats up between them.
 func _glance() -> void:
 	var i := randi_range(0, 1)
 	var id: String = Game.PLAYERS[i]
 	var c := _capys[i]
 	c.texture = load("res://art/sprites/%s_side.png" % id)
-	# The side art looks left, so the one on the left is mirrored to face the other.
+	# side art faces left
 	c.flip_h = i == 0
 	var heart := Sprite2D.new()
 	heart.texture = _heart()
@@ -183,7 +177,6 @@ func _heart() -> Texture2D:
 	return ImageTexture.create_from_image(img)
 
 
-# The title over the sky on first opening; a quiet hint when the capybaras came from the valley.
 func _add_words() -> void:
 	var text: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/text.json"))
 	var layer := CanvasLayer.new()

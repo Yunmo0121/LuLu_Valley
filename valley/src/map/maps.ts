@@ -12,8 +12,7 @@ const assetTsx = import.meta.glob<string>(['../../../maps/valley/assets/*.tsx', 
   import: 'default',
 });
 
-// Read straight from the Tiled files so edits in Tiled show up without an export step.
-// Keys are the tileset paths exactly as each .tmx writes them.
+// read the Tiled files directly, no export step
 const tilesets: Record<string, string> = {
   'lulu_objects.tsx': objectsTsx,
   '../lulu_home/lulu_objects.tsx': objectsTsx,
@@ -34,8 +33,7 @@ export type Floor = keyof typeof rooms;
 const url = (files: Record<string, string>, cut: (path: string) => string) =>
   Object.fromEntries(Object.entries(files).map(([path, u]) => [cut(path), u]));
 
-// Image URLs keyed the way the tilesets name them: "objects/bed_double.png" for
-// our props, plain file names for Kristie's valley and the 噜家 room art.
+// keyed the way the tilesets name them
 export const images = {
   ...url(import.meta.glob<string>('../../../maps/lulu_home/objects/*.png', { eager: true, query: '?url', import: 'default' }), (p) =>
     p.slice(p.indexOf('objects/')),

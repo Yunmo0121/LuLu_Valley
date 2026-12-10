@@ -1,5 +1,4 @@
 extends SceneTree
-## Headless checks for the parts that are plain logic:
 ##   godot --headless --path godot -s tests/run.gd
 
 var failed := 0
@@ -17,7 +16,7 @@ func _init() -> void:
 		for m in t.get_method_list():
 			if m.name.begins_with("test_"):
 				t.call(m.name)
-	# A script error stops a test before its checks run, so an empty run counts as a failure too.
+	# a script error skips the checks, so zero passes is a failure too
 	print("%d passed, %d failed" % [passed, failed])
 	quit(1 if failed or passed == 0 else 0)
 

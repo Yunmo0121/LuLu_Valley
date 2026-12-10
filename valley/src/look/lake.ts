@@ -8,11 +8,10 @@ export const LAKE = {
   dockY: 220,
   dockX: 222,
   lamp: { x: 235, y: 182 },
-  // Where the two capybaras sit, bottom-centre.
   seats: [306, 346],
 };
 
-// A small seeded generator, so the hills and stars land in the same place every repaint.
+// mulberry32, seeded so repaints match
 function random(seed: number) {
   let s = seed >>> 0;
   return () => {
@@ -24,7 +23,6 @@ function random(seed: number) {
   };
 }
 
-// A gentle ridge line: a few sine waves of growing frequency and shrinking height.
 function ridge(x: number, seed: number, octaves = 4): number {
   const r = random(seed);
   let v = 0;
@@ -40,19 +38,16 @@ function ridge(x: number, seed: number, octaves = 4): number {
   return v / total;
 }
 
-// Where the sun (by day) or the moon (by night) hangs, rising on the left and setting on the right.
 export function skyLight(hour: number): { x: number; y: number; moon: boolean } {
   const moon = hour >= 20 || hour < 6;
   const t = moon ? ((hour - 20 + 24) % 24) / 10 : (hour - 6) / 14;
   const x = 40 + t * (LAKE.width - 80);
-  // The square root keeps it up longer, so at dusk it sits just above the hills rather than behind them.
+  // sqrt keeps the sun above the hills at dusk
   const y = LAKE.horizon - 8 - Math.sqrt(Math.sin(Math.PI * t)) * 120;
   return { x, y, moon };
 }
 
-// Paints the still parts of the lakeside: sky, sun or moon, stars, three ranges
-// of hills, the treeline, the lake with its reflection, the dock and the reeds.
-// Moving things (clouds, glints, fireflies, the capybaras) are added by the scene.
+// Still parts only; TitleScene adds clouds, glints, fireflies and the two capybaras.
 export function paintLake(p: LakePalette, hour: number): Uint8ClampedArray<ArrayBuffer> {
   const { width: W, height: H, horizon: HOR } = LAKE;
   const px: Rgb[] = new Array(W * H);
@@ -112,7 +107,6 @@ export function paintLake(p: LakePalette, hour: number): Uint8ClampedArray<Array
   range(156, 10, 3, p.pine, undefined, true);
   range(164, 4, 4, p.near, undefined, true);
 
-  // The lake mirrors what is above the horizon, stretched a little and broken by ripples.
   for (let y = HOR; y < H; y++) {
     const d = y - HOR;
     const shift = Math.round(Math.sin(y * 0.9) * Math.min(3, d * 0.08));
@@ -160,8 +154,6 @@ export function paintLake(p: LakePalette, hour: number): Uint8ClampedArray<Array
   return out;
 }
 
-// A bank of grass in the bottom-left corner: a dark mound with blades leaning a little,
-// and a few flowers so it reads as a meadow rather than a shape.
 function reeds(p: LakePalette, set: (x: number, y: number, c: Rgb) => void, at: (x: number, y: number) => Rgb) {
   const { height: H } = LAKE;
   const r = random(11);

@@ -13,7 +13,7 @@ export const sprites = Object.fromEntries(
 
 export const CROP_FRAME = 32;
 
-// 李耘噜 has a four-frame side walk; 叶炜噜 only has single poses so far and hops instead.
+// no walk frames for ye yet, so hop
 export const POSES: Record<PlayerId, Poses> = {
   li: {
     front: 'li_front',

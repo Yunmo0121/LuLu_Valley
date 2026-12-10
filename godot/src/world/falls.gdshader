@@ -1,5 +1,4 @@
 shader_type canvas_item;
-// Light bands running down the waterfall.
 void fragment() {
 	vec4 c = texture(TEXTURE, UV);
 	vec2 px = floor(UV / TEXTURE_PIXEL_SIZE);

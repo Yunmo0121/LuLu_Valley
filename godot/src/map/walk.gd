@@ -1,13 +1,10 @@
 class_name Walk
 extends RefCounted
-## Where feet may go, the same rules as the Phaser valley (valley/src/map/walk.ts),
-## worked out once per map. Positions are feet, in game pixels.
 
-# Things you can walk over or that are just scenery on the ground.
 const WALK_THROUGH := ["bridge", "dock", "picnic", "lily", "flowers", "rug", "door_mat", "smoke"]
-# These have hand-drawn "block" areas instead, so the doorway in front stays open.
+# hand-drawn block areas instead (keeps the doorway open)
 const OWN_FOOTPRINT := ["tent", "house", "greenhouse", "bed", "stairs", "lu_home"]
-# Paths are searched on a grid this many game pixels wide.
+# A* cell size, game px
 const CELL := 4
 
 var map: TmxMap
@@ -16,7 +13,6 @@ var _walls := PackedByteArray()
 var _bounds: Array[PackedVector2Array] = []
 var _open: Array[Rect2] = []
 var _grid: AStarGrid2D
-# Painted rooms mark solid tiles in their Ground layer.
 var _ground := PackedInt32Array()
 
 
@@ -30,7 +26,7 @@ func _init(m: TmxMap) -> void:
 				_open.append(Rect2(a.x, a.y, a.width, a.height))
 			"WalkableBoundary":
 				_bounds.append(a.points)
-	# Each standing object blocks a strip of ground under its base.
+	# thin strip under each object's base
 	for o in m.objects:
 		if o.props.has("overlayOnly") or _starts(o.name, WALK_THROUGH + OWN_FOOTPRINT):
 			continue
@@ -58,7 +54,7 @@ func blocked(p: Vector2) -> bool:
 		return true
 	if _open.any(func(r): return r.has_point(p)):
 		return false
-	# Rooms drawn as one picture mark where feet may go with an outline instead of tiles.
+	# painted rooms use a walkable polygon
 	if _bounds and not _bounds.any(func(b): return Geometry2D.is_point_in_polygon(p, b)):
 		return true
 	if _solids.any(func(r): return r.has_point(p)):
@@ -67,7 +63,7 @@ func blocked(p: Vector2) -> bool:
 	return _walls[i] == 1 or (_ground.size() > i and map.tiles.get(_ground[i], {}).get("collides", false))
 
 
-# Slide along an edge instead of stopping dead, so walking diagonally into a bank still moves you along it.
+# slide along walls
 func move(from: Vector2, d: Vector2) -> Vector2:
 	if not blocked(from + d):
 		return from + d
@@ -99,7 +95,6 @@ func _cell(p: Vector2) -> Vector2i:
 	return Vector2i(p / CELL).clamp(_grid.region.position, _grid.region.end - Vector2i.ONE)
 
 
-# A few straight legs from here to there, or nothing if there is no way.
 func path(from: Vector2, to: Vector2) -> PackedVector2Array:
 	if blocked(to):
 		return PackedVector2Array()
@@ -113,7 +108,6 @@ func path(from: Vector2, to: Vector2) -> PackedVector2Array:
 	return _straighten(from, points)
 
 
-# Keep only the corners needed to get round things.
 func _straighten(from: Vector2, points: PackedVector2Array) -> PackedVector2Array:
 	var out := PackedVector2Array()
 	var at := from

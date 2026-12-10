@@ -6,7 +6,6 @@ export type LakePalette = { [K in keyof Hex]: Hex[K] extends string[] ? Rgb[] : 
 
 type Name = keyof typeof lake;
 
-// Which palette holds at each hour; between two points the colours blend.
 const KEYS: [number, Name][] = [
   [0, 'night'],
   [5, 'night'],
@@ -35,7 +34,7 @@ export function lakePalette(hour: number): LakePalette {
     const y = lake[b][key];
     out[key] = Array.isArray(x) ? x.map((c, n) => mix(rgb(c), rgb((y as string[])[n]), t)) : mix(rgb(x), rgb(y as string), t);
   }
-  // How much of the night palette is in the blend: stars, lamp glow and fireflies follow it.
+  // 0..1, drives stars, lamp and fireflies
   out.night = (a === 'night' ? 1 - t : 0) + (b === 'night' ? t : 0);
   return out as LakePalette;
 }

@@ -1,8 +1,6 @@
 class_name Atmosphere
-## Light, weather and the colour grade laid over a world scene. None of it
-## changes how the game plays, so it lives apart from the scenes' logic.
 
-# Where light spills out of a home at night, from its bottom-centre anchor.
+# window glow offset from the object's anchor
 const WINDOWS := {"lu_home": Vector2(0, -14), "cottage": Vector2(0, -14), "house_home": Vector2(0, -16)}
 
 
@@ -21,7 +19,6 @@ static func glow_texture(size := 64) -> GradientTexture2D:
 	return t
 
 
-# Things that should shine in the dark rather than be darkened by it.
 static func glowing() -> CanvasItemMaterial:
 	var m := CanvasItemMaterial.new()
 	m.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
@@ -29,7 +26,6 @@ static func glowing() -> CanvasItemMaterial:
 	return m
 
 
-# The whole valley takes the colour of the hour; at night the home's windows glow and fireflies come out.
 static func daylight(scene: Node2D, view: MapView, weather: String) -> void:
 	var tint := CanvasModulate.new()
 	scene.add_child(tint)
@@ -87,7 +83,6 @@ static func _fireflies(scene: Node2D, size: Vector2) -> CPUParticles2D:
 	return p
 
 
-# Rain falls across the camera's view and splashes on the ground.
 static func rain(camera: Camera2D) -> void:
 	var drop := Image.create(1, 6, false, Image.FORMAT_RGBA8)
 	drop.fill(Color("eef3ff"))
@@ -108,7 +103,6 @@ static func rain(camera: Camera2D) -> void:
 	p.z_index = 50
 	camera.add_child(p)
 	var splash := CPUParticles2D.new()
-	# A tiny broken ring: two dots and a dash, gone in a blink.
 	var ring := Image.create(5, 2, false, Image.FORMAT_RGBA8)
 	ring.set_pixel(0, 0, Color(0.9, 0.94, 1, 0.5))
 	ring.set_pixel(4, 0, Color(0.9, 0.94, 1, 0.5))
@@ -128,7 +122,6 @@ static func rain(camera: Camera2D) -> void:
 	camera.tree_exiting.connect(func(): Sound.rain(false))
 
 
-# Soft drifting fog for misty mornings, thinning out by half past nine.
 static func mist(scene: Node) -> void:
 	var layer := CanvasLayer.new()
 	layer.layer = 1
@@ -143,7 +136,6 @@ static func mist(scene: Node) -> void:
 	layer.add_child(fog)
 
 
-# The colour signature over everything in the world, under the HUD.
 static func grade(scene: Node) -> void:
 	var layer := CanvasLayer.new()
 	layer.layer = 2

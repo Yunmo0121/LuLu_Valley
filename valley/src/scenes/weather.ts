@@ -23,7 +23,6 @@ function rain(scene: Phaser.Scene, map: ValleyMap) {
     g.destroy();
   }
   const view = () => scene.cameras.main.worldView;
-  // Drops start anywhere along a line above the visible view; the line follows the camera.
   const line = new Phaser.Geom.Rectangle(0, 0, 1, 1);
   const drops = scene.add
     .particles(0, 0, 'drop', {
@@ -38,7 +37,6 @@ function rain(scene: Phaser.Scene, map: ValleyMap) {
       scaleY: s * 1.5,
     })
     .setDepth(DEPTH);
-  // Splashes land where the player can see them.
   scene.time.addEvent({
     delay: 70,
     loop: true,
@@ -58,7 +56,6 @@ function rain(scene: Phaser.Scene, map: ValleyMap) {
   scene.events.once('shutdown', () => scene.events.off('update', follow));
 }
 
-// Banks of white fog drifting across the valley, thinning as the morning goes on.
 function mist(scene: Phaser.Scene, map: ValleyMap, hour: () => number) {
   if (!scene.textures.exists('fog')) {
     const w = 160;
@@ -81,7 +78,7 @@ function mist(scene: Phaser.Scene, map: ValleyMap, hour: () => number) {
     banks.push(b);
   }
   const drift = (_t: number, delta: number) => {
-    // Thick at dawn, gone by half past nine.
+    // gone by 9:30
     const thick = Math.max(0, Math.min(1, (9.5 - hour()) / 2.5));
     for (const b of banks) {
       b.x += delta * 0.004;

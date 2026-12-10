@@ -1,9 +1,8 @@
 class_name TmxMap
 extends RefCounted
-## A Tiled map read straight from its .tmx file, the same way the Phaser
-## valley reads it (valley/src/map/tmx.ts). All positions are in game pixels.
+## Reads a .tmx straight from disk. Positions are game px.
 
-# Art pixels per game pixel: the 噜家 room is drawn at 4x detail and shown at full resolution.
+# art px per game px (4 for the luhome room)
 var scale := 1.0
 var width := 0
 var height := 0
@@ -19,13 +18,12 @@ var sheets: Array[Dictionary] = []
 var tiles := {}
 # gid -> {frames: [gid], ms}
 var anims := {}
-# Things drawn standing on the map: {name, gid, x, y, width, height, props}, x/y at the bottom centre.
+# {name, gid, x, y, width, height, props}, x/y = bottom centre
 var objects: Array[Dictionary] = []
-# Flat things that stay under the characters.
 var decor: Array[Dictionary] = []
-# Shapes and points for game logic: {name, type, x, y, width, height, props, points}.
+# objects without a tile: {name, type, x, y, width, height, props, points}
 var areas: Array[Dictionary] = []
-# Whole pictures laid over the map: {name, image, x, y}.
+# image layers: {name, image, x, y}
 var pictures: Array[Dictionary] = []
 
 
@@ -46,7 +44,7 @@ func _read(path: String) -> void:
 	if root.attrs.has("backgroundcolor"):
 		background = Color(root.attrs.backgroundcolor)
 
-	# Tiled anchors tile objects at the bottom left unless the tileset says otherwise.
+	# tiled puts tile objects at bottom-left unless the tileset says otherwise
 	var centred := {}
 	for ts in Xml.kids(root, "tileset"):
 		_read_tileset(ts, centred)
@@ -133,7 +131,7 @@ func _path(rel: String) -> String:
 	return dir.path_join(rel).simplify_path()
 
 
-# The tent, the cottage and the two-storey house share one file; keep the pieces for this home.
+# tent / cottage / house all live in the same file
 func for_home(home: String) -> TmxMap:
 	var fits := func(t: Dictionary) -> bool:
 		return not t.props.has("home") or home in t.props.home.split(",")

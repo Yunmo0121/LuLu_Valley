@@ -18,6 +18,4 @@ export function valueNoise(x: number, y: number): number {
 
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 
-// Ordered dithering gives the stepped, hand-placed look of pixel art where two
-// colours meet, instead of a smooth blend.
 export const bayer = (x: number, y: number) => BAYER[(y & 3) * 4 + (x & 3)] / 16;

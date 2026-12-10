@@ -1,13 +1,10 @@
 class_name Party
 extends Node
-## The two capybaras on one map: the one leading walks by keys or clicks,
-## easing in and out of steps; the other walks the leader's trail a step behind.
-## The same feel as the web valley (valley/src/scenes/WalkScene.ts).
 
 signal stepped(feet: Vector2)
 signal arrived
 
-# Tiles per second, so it feels the same on maps with different tile sizes.
+# tiles/sec
 const WALK := 3.4
 const EASE := 14.0
 
@@ -49,7 +46,6 @@ func pick(id: String) -> void:
 	_trail = PackedVector2Array([lead().position])
 
 
-# Walk to a spot by the shortest way round; false if there is no way there.
 func go_to(target: Vector2) -> bool:
 	_route = walk.path(lead().position, target)
 	return not _route.is_empty()
@@ -80,7 +76,7 @@ func _steer(dt: float) -> void:
 		want = keys.normalized() * speed
 	elif not _route.is_empty():
 		var to := _route[0] - c.position
-		# Slow down over the last few pixels so the stop lands on the spot instead of overshooting.
+		# ease into the last waypoint
 		var pace := minf(speed, to.length() * 8.0) if _route.size() == 1 else speed
 		if to.length() < 0.5 or to.length() < pace * dt:
 			c.position = walk.move(c.position, to)
@@ -103,7 +99,7 @@ func _steer(dt: float) -> void:
 	c.facing = Motion.facing_from(look, c.facing)
 
 
-# The partner only sets off once the leader is clearly away, so a leader passing close by doesn't drag it around.
+# wait till the leader is properly away, otherwise the partner jitters
 func _follow(dt: float) -> void:
 	var c := lead()
 	var gap := walk.map.tile_width

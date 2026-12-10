@@ -26,7 +26,7 @@ const game = new Phaser.Game({
   scene: [new TitleScene(), new ValleyScene(...args), new HouseScene(...args)],
 });
 
-// ?home=cottage or ?home=house previews a later home without touching the save.
+// ?home=cottage|house previews a later home without touching the save
 game.registry.set('home', homeFrom(location.search) ?? loadFarm(localStorage, saveKey(args[0])).home);
 game.registry.set('hour', hourFrom(location.search));
 game.registry.set('weather', weatherFrom(location.search));

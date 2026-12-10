@@ -1,13 +1,9 @@
 class_name MapView
 extends Node2D
-## Draws a TmxMap: tile layers baked into a few textures, standing objects
-## sorted by their feet, flat decor underneath, and whole pictures for painted
-## rooms. Characters are added to `world` so they sort with the objects.
 
-# Layers drawn before the water, the water itself, and everything laid on top of it.
 const WATER := "Water"
 const FALLS := "Waterfall"
-# Things that sit flush on the ground or the water and would look odd with a blob under them.
+# no blob shadow under these
 const NO_SHADOW := ["lu_home", "house", "cottage", "windmill", "smoke", "fence", "sign"]
 const SWAY := ["tree", "pink_tree"]
 
@@ -113,7 +109,7 @@ func _shader(path: String) -> ShaderMaterial:
 	return m
 
 
-# One standing thing. Its node sits at the line it sorts by; the picture hangs from its bottom centre.
+# node sits on the sort line, sprite hangs from its bottom centre
 func _thing(o: Dictionary, shaded: bool) -> Node2D:
 	var tile: Dictionary = map.tiles[o.gid]
 	var tex: Texture2D = load(tile.image)

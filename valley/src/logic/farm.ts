@@ -4,7 +4,6 @@ import type { Grid } from '../map/grid';
 import type { Area } from '../map/tmx';
 
 export interface Farm {
-  // A shared farm belongs to both capybaras; either can plant there.
   owner: PlayerId | 'both';
   x: number;
   y: number;

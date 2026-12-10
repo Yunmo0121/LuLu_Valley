@@ -1,6 +1,5 @@
 class_name Xml
-## A tiny element tree on top of XMLParser, enough to walk Tiled's files.
-## Each element is {name, attrs, children, text}.
+## Minimal DOM over XMLParser: {name, attrs, children, text}
 
 
 static func read(path: String) -> Dictionary:

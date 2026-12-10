@@ -1,5 +1,4 @@
 shader_type canvas_item;
-// Banks of fog drifting sideways, stepped into a few levels so they stay pixel art.
 uniform float thick = 1.0;
 
 float hash(vec2 p) {

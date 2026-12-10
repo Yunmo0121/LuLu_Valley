@@ -3,20 +3,17 @@ import { darkness, hourOf, lightAt, mix } from '../logic/daylight';
 import type { Weather } from '../logic/weather';
 import type { ValleyMap } from '../map/tmx';
 
-// Where light spills out of a home at night, from its bottom-centre anchor, in game pixels.
+// window glow offsets from the object's anchor, game px
 const WINDOWS: Record<string, { x: number; y: number; size: number }[]> = {
   lu_home: [{ x: 0, y: -14, size: 30 }],
   cottage: [{ x: 0, y: -14, size: 26 }],
   house_home: [{ x: 0, y: -16, size: 30 }],
 };
 
-// The 噜家 room picture's lantern, in game pixels.
 const LANTERN = { x: 95, y: 20 };
 
 const ABOVE_ALL = 1e6;
 
-// Tints the whole valley by the real time of day. ?hour= in the address pins a time.
-// A grey-blue wash on rainy days, on top of the time of day.
 const RAIN_LIGHT = 0x9ea8c8;
 
 export function addDaylight(scene: Phaser.Scene, map: ValleyMap, weather: Weather, pinned?: number): void {
@@ -55,7 +52,6 @@ function homeLamps(scene: Phaser.Scene, map: ValleyMap) {
   return lamps;
 }
 
-// Little lights drifting over the grass after dark.
 function fireflies(scene: Phaser.Scene, map: ValleyMap) {
   const w = map.width * map.tileWidth;
   const h = map.height * map.tileHeight;
@@ -83,8 +79,6 @@ function fireflies(scene: Phaser.Scene, map: ValleyMap) {
   return flies;
 }
 
-// Inside 噜家: the lantern glows and flickers, a warm halo sits behind the room,
-// and specks of dust drift through the light.
 export function addRoomLight(scene: Phaser.Scene, map: ValleyMap): void {
   if (!map.pictures.length) return;
   makeGlow(scene);

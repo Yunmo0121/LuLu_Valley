@@ -34,10 +34,9 @@ export class HouseScene extends WalkScene {
 
     const cam = this.cameras.main;
     cam.setBackgroundColor(this.map.background ?? '#3a2418');
-    // Rooms painted from tiles get a soft vignette; a room drawn as one picture already has its own light.
+    // picture rooms bring their own lighting
     if (painted) cam.postFX.addVignette(0.5, 0.5, 0.85, this.look.indoorVignette);
-    // Snapping to whole game pixels would shift art that sits on quarter pixels, such as the
-    // occluders cut from a room picture, away from the picture underneath.
+    // rounding would knock the quarter-pixel occluders off the picture
     cam.setZoom(this.zoom).setRoundPixels(this.map.scale === 1);
     cam.centerOn((this.map.width * this.map.tileWidth) / 2, (this.map.height * this.map.tileHeight) / 2);
   }

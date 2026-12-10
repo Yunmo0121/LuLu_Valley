@@ -1,6 +1,4 @@
 extends WorldScene
-## The valley in its 2.5D oblique view: Kristie's map, the two capybaras,
-## the light of the hour and today's weather.
 
 
 func _ready() -> void:
@@ -19,7 +17,6 @@ func _ready() -> void:
 	party.stepped.connect(func(feet): Sound.footstep(); _dust(feet))
 
 
-# Things standing near the river or the pond show upside down in the water.
 func _add_reflections() -> void:
 	if view.water_mask == null:
 		return
@@ -60,7 +57,6 @@ func _mirror_material() -> ShaderMaterial:
 	return m
 
 
-# A little puff kicked up behind the walking capybara, every few pixels.
 var _last_puff := Vector2.INF
 
 
