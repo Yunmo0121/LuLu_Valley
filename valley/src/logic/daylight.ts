@@ -17,8 +17,8 @@ const KEYS: [number, number][] = [
   [8, 0xfff0e0],
   [9.5, 0xffffff],
   [16, 0xffffff],
-  [17.5, 0xffe2c0],
-  [19, 0xf4b898],
+  [17.5, 0xffe0d8],
+  [19, 0xf0b4c4],
   [20.5, 0x8290c8],
   [24, 0x6a78b8],
 ];
@@ -38,7 +38,7 @@ export function darkness(hour: number): number {
   return Math.min(1, Math.max(0, (1 - lum) / 0.3));
 }
 
-function mix(a: number, b: number, t: number): number {
+export function mix(a: number, b: number, t: number): number {
   let out = 0;
   for (const shift of [16, 8, 0]) {
     const x = (a >> shift) & 255;
