@@ -4,6 +4,8 @@ import { blocked, findPath, move } from './walk';
 
 // 3x3 map: water down the middle column, except a bridge on the top row.
 const map: ValleyMap = {
+  scale: 1,
+  pictures: [],
   width: 3,
   height: 3,
   tileWidth: 32,
@@ -46,9 +48,9 @@ describe('blocked by objects', () => {
   };
 
   it('blocks the ground under a standing object but not under flowers', () => {
-    expect(blocked(world, { tx: 0.5, ty: 2.5 })).toBe(true);
-    expect(blocked(world, { tx: 0.5, ty: 1.5 })).toBe(false);
-    expect(blocked(world, { tx: 2.5, ty: 2.5 })).toBe(false);
+    expect(blocked(world, { tx: 0.5, ty: 2.9 })).toBe(true);
+    expect(blocked(world, { tx: 0.5, ty: 2.5 })).toBe(false);
+    expect(blocked(world, { tx: 2.5, ty: 2.9 })).toBe(false);
   });
 
   it('blocks Logic block areas', () => {
@@ -73,25 +75,54 @@ describe('move', () => {
 });
 
 describe('findPath', () => {
+  const clear = (path: { tx: number; ty: number }[]) => path.every((t) => !blocked(map, t));
+
   it('walks straight when nothing is in the way', () => {
-    expect(findPath(map, { tx: 0.5, ty: 2.5 }, { tx: 0.5, ty: 0.5 })).toEqual([
-      { tx: 0.5, ty: 1.5 },
-      { tx: 0.5, ty: 0.5 },
-    ]);
+    const path = findPath(map, { tx: 0.5, ty: 2.5 }, { tx: 0.5, ty: 0.5 });
+    expect(path).toHaveLength(1);
+    expect(path[0]).toEqual({ tx: 0.5, ty: 0.5 });
   });
 
   it('goes round the water over the bridge', () => {
     const path = findPath(map, { tx: 0.5, ty: 2.5 }, { tx: 2.5, ty: 2.5 });
-    expect(path).toContainEqual({ tx: 1.5, ty: 0.5 });
     expect(path.at(-1)).toEqual({ tx: 2.5, ty: 2.5 });
-    expect(path.every((t) => !blocked(map, t))).toBe(true);
+    // The only crossing is the bridge on the top row.
+    expect(path.some((t) => t.ty < 1)).toBe(true);
+    expect(clear(path)).toBe(true);
   });
 
-  it('walks within the current tile', () => {
-    expect(findPath(map, { tx: 0.2, ty: 2.2 }, { tx: 0.5, ty: 2.5 })).toEqual([{ tx: 0.5, ty: 2.5 }]);
+  it('walks within the current spot', () => {
+    expect(findPath(map, { tx: 0.51, ty: 2.51 }, { tx: 0.5, ty: 2.5 })).toEqual([{ tx: 0.5, ty: 2.5 }]);
   });
 
   it('gives up on water or unreachable goals', () => {
     expect(findPath(map, { tx: 0.5, ty: 2.5 }, { tx: 1.5, ty: 2.5 })).toEqual([]);
+  });
+});
+
+describe('rooms outlined by a polygon', () => {
+  const room: ValleyMap = {
+    ...map,
+    ground: [1, 1, 1, 1, 1, 1, 1, 1, 1],
+    areas: [
+      { name: 'floor', type: 'WalkableBoundary', x: 0, y: 0, width: 0, height: 0, props: {}, points: [{ x: 16, y: 16 }, { x: 80, y: 16 }, { x: 80, y: 80 }, { x: 16, y: 80 }] },
+      { name: 'table', type: 'block', x: 40, y: 40, width: 16, height: 16, props: {} },
+    ],
+  };
+
+  it('only lets feet stand inside the outline', () => {
+    expect(blocked(room, { tx: 1, ty: 1 })).toBe(false);
+    expect(blocked(room, { tx: 0.3, ty: 1 })).toBe(true);
+  });
+
+  it('blocks furniture footprints to the pixel', () => {
+    expect(blocked(room, { tx: 1.5, ty: 1.5 })).toBe(true);
+    expect(blocked(room, { tx: 1.15, ty: 1.5 })).toBe(false);
+  });
+
+  it('finds a way around furniture', () => {
+    const path = findPath(room, { tx: 1, ty: 1 }, { tx: 2, ty: 2 });
+    expect(path.length).toBeGreaterThan(1);
+    expect(path.every((t) => !blocked(room, t))).toBe(true);
   });
 });

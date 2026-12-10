@@ -13,6 +13,17 @@ describe('house rooms', () => {
     expect(spawnFrom('1f', 'outside')).toBeDefined();
   });
 
+  it('reads the 噜家 room at 4 art pixels per game pixel', () => {
+    const tent = rooms.tent;
+    expect(tent.scale).toBe(4);
+    expect([tent.width * tent.tileWidth, tent.height * tent.tileHeight]).toEqual([160, 144]);
+    expect(tent.pictures.map((p) => p.image)).toEqual(['assets/room_original.png']);
+    expect(tent.areas.find((a) => a.type === 'WalkableBoundary')?.points?.[0]).toEqual({ x: 70 / 4, y: 194 / 4 });
+    const table = tent.objects.find((o) => o.name === 'table')!;
+    expect(table.props.sortY).toBe('367');
+    expect([table.x - table.width / 2, table.y]).toEqual([260 / 4, 368 / 4]);
+  });
+
   it('has a way in and out of the tent', () => {
     expect(rooms.tent.areas.some((a) => a.type === 'exit')).toBe(true);
     expect(spawnFrom('tent', 'outside')).toBeDefined();
