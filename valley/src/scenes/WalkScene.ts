@@ -1,6 +1,8 @@
 import Phaser from 'phaser';
 import playerData from '../data/players.json';
 import { drawHud } from '../hud';
+import { hourOf } from '../logic/daylight';
+import { play } from '../sound';
 import { loadFarm, readWallet, saveKey, type Store } from '../logic/storage';
 import type { Home } from '../logic/home';
 import type { Player, PlayerId } from '../logic/types';
@@ -110,7 +112,7 @@ export abstract class WalkScene extends Phaser.Scene {
       this.game.events.off('refresh', refresh);
     });
     this.time.addEvent({ delay: 1000, loop: true, callback: refresh });
-    this.cameras.main.fadeIn(250);
+    this.cameras.main.fadeIn(360, 46, 28, 20);
     this.refresh();
   }
 
@@ -208,6 +210,7 @@ export abstract class WalkScene extends Phaser.Scene {
   // A small ring where the player clicked, fading out, so they see the click landed.
   private mark(tile: Tile) {
     const p = toScreen(this.map, tile);
+    play('tap');
     const ring = this.add.image(p.x, p.y, 'tap-ring').setDepth(-0.9).setScale(this.actorScale);
     this.tweens.add({ targets: ring, alpha: 0, scale: this.actorScale * 1.4, duration: 450, onComplete: () => ring.destroy() });
   }
@@ -217,7 +220,8 @@ export abstract class WalkScene extends Phaser.Scene {
   // Fade out, then hand over to another scene.
   protected leave(key: string, data: object) {
     this.leaving = true;
-    this.cameras.main.fadeOut(200);
+    play('door');
+    this.cameras.main.fadeOut(260, 46, 28, 20);
     this.cameras.main.once('camerafadeoutcomplete', () => this.scene.start(key, data));
   }
 
@@ -229,6 +233,7 @@ export abstract class WalkScene extends Phaser.Scene {
       wallets: { li: readWallet(this.store, players[0].name), ye: readWallet(this.store, players[1].name) },
       bag,
       speed: this.speed,
+      hour: this.registry.get('hour') ?? hourOf(new Date()),
     });
   }
 
@@ -239,6 +244,7 @@ export abstract class WalkScene extends Phaser.Scene {
   }
 
   private switchTo(id: PlayerId) {
+    if (id !== this.active) play('pick');
     this.registry.set('active', id);
     this.stop();
     this.velocity = { x: 0, y: 0 };
@@ -260,6 +266,7 @@ export abstract class WalkScene extends Phaser.Scene {
     if (moved) {
       this.checkAreas();
       this.events.emit('step', toScreen(this.map, next), this.actorScale);
+      play(this.scene.key === 'house' ? 'stepWood' : 'step');
     }
     return moved;
   }

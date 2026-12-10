@@ -12,7 +12,9 @@ import { valleyMap } from '../map/maps';
 import type { Area } from '../map/tmx';
 import type { Store } from '../logic/storage';
 import type { Look } from '../look/types';
-import { addOutdoor } from './ambient';
+import { addOutdoor, celebrate } from './ambient';
+import { play } from '../sound';
+import { addDaylight } from './light';
 import { players, WalkScene } from './WalkScene';
 
 const crops: Record<string, Crop> = cropData;
@@ -45,6 +47,7 @@ export class ValleyScene extends WalkScene {
     this.drawPlots();
     this.startWorld(this.spot(this.entry === 'door' ? 'door_out' : `spawn_${this.active}`), NO_SHADOW);
     addOutdoor(this, this.map, this.look);
+    addDaylight(this, this.map, this.registry.get('hour'));
 
     const cam = this.cameras.main;
     cam.postFX.addVignette(0.5, 0.5, 0.9, this.look.vignette);
@@ -71,19 +74,29 @@ export class ValleyScene extends WalkScene {
     const { state, result } = tapPlot(this.farm, this.farms, crops, player, x, y, this.now());
     this.farm = state;
     saveFarm(this.store, saveKey(this.speed), state);
-    this.say(result);
+    this.say(result, x, y);
     this.refresh();
   }
 
-  private say(r: TapResult) {
+  private say(r: TapResult, x: number, y: number) {
     if (r.kind === 'none') return;
     if (r.kind === 'notYours') {
+      play('no');
       showToast(t('notYours', { owner: nameOf(r.owner) }));
       return;
     }
     const crop = cropName(r.crop);
-    if (r.kind === 'planted') showToast(t('planted', { crop }));
-    if (r.kind === 'harvested') showToast(t('harvested', { crop, to: nameOf(r.to), count: r.count }));
+    const spot = toScreen(this.map, { tx: x + 0.5, ty: y + 0.5 });
+    if (r.kind === 'planted') {
+      play('plant');
+      celebrate(this, spot, t('plantedFloat'), this.zoom);
+      showToast(t('planted', { crop }));
+    }
+    if (r.kind === 'harvested') {
+      play('harvest');
+      celebrate(this, spot, t('harvestFloat', { crop }), this.zoom);
+      showToast(t('harvested', { crop, to: nameOf(r.to), count: r.count }));
+    }
     if (r.kind === 'growing') showToast(t('growing', { crop, left: duration(r.msLeft / this.speed) }));
   }
 

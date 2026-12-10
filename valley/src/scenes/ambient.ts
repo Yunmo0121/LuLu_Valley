@@ -102,6 +102,36 @@ function dust(scene: Phaser.Scene) {
   scene.events.once('shutdown', () => scene.events.off('step', kick));
 }
 
+// A little burst of sparkles and a word floating up from a plot, for planting and harvesting.
+export function celebrate(scene: Phaser.Scene, at: { x: number; y: number }, text: string, zoom: number): void {
+  for (let i = 0; i < 8; i++) {
+    const angle = (i / 8) * Math.PI * 2;
+    const s = scene.add.image(at.x, at.y, 'spark').setTint(i % 2 ? 0xffe27a : 0xffffff).setDepth(at.y + 50);
+    scene.tweens.add({
+      targets: s,
+      x: at.x + Math.cos(angle) * 9,
+      y: at.y + Math.sin(angle) * 6 - 4,
+      alpha: 0,
+      duration: 520,
+      ease: 'Quad.easeOut',
+      onComplete: () => s.destroy(),
+    });
+  }
+  // Drawn large and scaled down by the zoom, so the text lands on screen at its natural size.
+  const label = scene.add
+    .text(at.x, at.y - 6, text, {
+      fontFamily: '"LXGW WenKai Screen", serif',
+      fontSize: '22px',
+      color: '#fff7e6',
+      stroke: '#5a3a1e',
+      strokeThickness: 6,
+    })
+    .setOrigin(0.5, 1)
+    .setScale(1 / zoom)
+    .setDepth(1e6 + 2);
+  scene.tweens.add({ targets: label, y: label.y - 10, alpha: { from: 1, to: 0 }, delay: 350, duration: 900, onComplete: () => label.destroy() });
+}
+
 function makeTextures(scene: Phaser.Scene, look: Look) {
   if (scene.textures.exists('spark')) return;
   const g = scene.add.graphics();

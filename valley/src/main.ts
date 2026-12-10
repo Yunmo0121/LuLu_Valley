@@ -1,7 +1,10 @@
 import Phaser from 'phaser';
+import './fonts';
 import look from './data/look.json';
 import { setupHud } from './hud';
+import { isMuted, startSoundOnFirstInput, toggleMute } from './sound';
 import { speedFrom } from './logic/clock';
+import { hourFrom } from './logic/daylight';
 import { homeFrom } from './logic/home';
 import { loadFarm, saveKey } from './logic/storage';
 import { HouseScene } from './scenes/HouseScene';
@@ -21,7 +24,9 @@ const game = new Phaser.Game({
 
 // ?home=cottage or ?home=house previews a later home without touching the save.
 game.registry.set('home', homeFrom(location.search) ?? loadFarm(localStorage, saveKey(args[0])).home);
-setupHud((id) => game.events.emit('pick', id));
+game.registry.set('hour', hourFrom(location.search));
+setupHud({ pick: (id) => game.events.emit('pick', id), toggleSound: toggleMute, muted: isMuted() });
+startSoundOnFirstInput();
 const refresh = () => game.events.emit('refresh');
 window.addEventListener('focus', refresh);
 window.addEventListener('storage', refresh);
