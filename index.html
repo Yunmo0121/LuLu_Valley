@@ -4,49 +4,90 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lulu Valley Arcade</title>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<!-- The fonts are self-hosted by the valley build, so they load in mainland China too. -->
+<link rel="stylesheet" href="valley/fonts.css">
 <style>
-:root{--sky:#bfe9ff;--grass:#a6e38e;--wood:#d39552;--deep:#5a3a1e;--cream:#fff7e6;--gold:#ffd23f;--orange:#ffa630}
+:root{--wood:#d39552;--wood-dark:#a8693f;--deep:#5a3a1e;--cream:#fff7e6;--cream-dark:#f1dfbd;--gold:#ffd23f;--pink:#f59aa6;--orange:#ffab4a;--coral:#ff7a6b;--green:#9fd77d;
+  --title:"ZCOOL KuaiLe","Pixelify Sans",sans-serif;--text:"LXGW WenKai Screen","Kaiti SC","KaiTi",serif}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:linear-gradient(var(--sky) 0 180px,var(--grass) 180px);color:#2b2118;font:16px/1.5 "Pixelify Sans","PingFang SC","Microsoft YaHei",sans-serif}
-main{max-width:760px;margin:auto;padding:28px max(4vw,14px) 40px}
-h1{font:700 clamp(36px,8vw,56px)/1.05 "Pixelify Sans",sans-serif;margin:0;text-shadow:3px 3px 0 var(--gold)}
-.kai{font-family:"KaiTi","STKaiti","Kaiti SC",serif}
-.sub{font-size:19px;margin:6px 0 22px}
-.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-a.card{display:block;text-decoration:none;color:inherit;background:var(--wood);border:4px solid var(--deep);border-radius:8px;padding:10px;box-shadow:0 6px 0 var(--deep);transition:transform .15s}
-a.card:hover,a.card:focus-visible{transform:translateY(-3px)}
-a.card:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.in{height:100%;background:var(--cream);border:2px solid var(--deep);border-radius:4px;padding:14px}
-.in h2{font:700 26px/1.1 "Pixelify Sans",sans-serif;margin:0}
-.in p{margin:6px 0 0}
-.tag{display:inline-block;margin-top:10px;background:var(--gold);border:2px solid var(--deep);border-radius:4px;padding:2px 10px;font-weight:700}
-.card.b .tag{background:var(--orange)}
-.card.c .tag{background:#ff6b5a;color:#fff7e6}
-.card.v .tag{background:#a6e38e}
-.note{font-size:14px;margin-top:22px;opacity:.85}
-@media(prefers-reduced-motion:reduce){a.card{transition:none}}
+html{background:#bfe6f5}
+body{margin:0;min-height:100vh;color:#3b2a1a;font:16px/1.6 var(--text);
+  background:linear-gradient(rgba(191,230,245,.55),rgba(255,247,230,.15) 40%,rgba(90,58,30,.25)),url(arcade/valley.png) center/cover fixed;image-rendering:pixelated}
+main{max-width:900px;margin:auto;padding:36px max(4vw,14px) 48px;image-rendering:auto}
+header{display:flex;align-items:flex-end;justify-content:center;gap:clamp(8px,3vw,28px);margin-bottom:28px}
+.lu{width:90px;height:144px;image-rendering:pixelated;filter:drop-shadow(0 6px 0 rgba(58,34,16,.25));animation:bob 1.6s ease-in-out infinite}
+.lu.ye{animation-delay:-.8s}
+.sign{text-align:center;background:var(--wood);border:4px solid var(--deep);border-radius:12px;padding:14px clamp(16px,4vw,36px) 16px;
+  box-shadow:inset 0 4px 0 #e6ad6c,inset 0 -4px 0 var(--wood-dark),0 6px 0 rgba(58,34,16,.6)}
+h1{margin:0;font:700 clamp(32px,7vw,56px)/1 "Pixelify Sans",sans-serif;color:var(--cream);text-shadow:3px 3px 0 var(--deep);letter-spacing:1px}
+.sub{margin:8px 0 0;font:clamp(17px,3.4vw,22px)/1.3 var(--title);color:var(--cream);text-shadow:2px 2px 0 var(--deep)}
+.board{display:block;text-decoration:none;color:inherit;background:var(--cream);border:4px solid var(--deep);border-radius:12px;
+  box-shadow:inset 0 4px 0 #fffdf6,inset 0 -4px 0 var(--cream-dark),0 6px 0 rgba(58,34,16,.6);transition:transform .15s}
+.board:hover,.board:focus-visible{transform:translateY(-4px)}
+.board:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+.valley{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);overflow:hidden;margin-bottom:18px}
+.valley .pic{background:url(arcade/valley.png) 18% 18%/220% auto;image-rendering:pixelated;min-height:200px;border-right:4px solid var(--deep)}
+.valley .body{padding:18px 22px}
+h2{margin:0;font:700 26px/1.1 "Pixelify Sans",sans-serif}
+h2 small{display:block;margin-top:4px;font:18px/1.2 var(--title);color:#8a5a32}
+.board p{margin:8px 0 0}
+.go{display:inline-block;margin-top:12px;padding:3px 14px;border:3px solid var(--deep);border-radius:8px;font:17px/1.4 var(--title);
+  box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
+.valley .go{background:var(--green)}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.games .board{padding:0;overflow:hidden}
+.plate{height:10px;border-bottom:4px solid var(--deep)}
+.games .body{padding:14px 18px 18px}
+.gold .plate,.gold .go{background:var(--gold)}
+.adv .plate,.adv .go{background:var(--orange)}
+.kit .plate,.kit .go{background:var(--coral)}
+.kit .go{color:var(--cream)}
+.note{margin:24px auto 0;max-width:640px;text-align:center;font-size:15px;background:rgba(255,247,230,.88);border:3px solid var(--deep);border-radius:10px;padding:8px 16px}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@media(max-width:640px){
+  .valley{grid-template-columns:1fr}
+  .valley .pic{border-right:0;border-bottom:4px solid var(--deep);min-height:150px}
+  .lu{width:60px;height:96px}
+}
+@media(prefers-reduced-motion:reduce){.board{transition:none}.lu{animation:none}}
 </style>
 </head>
 <body>
 <main>
-  <h1>Lulu Valley Arcade</h1>
-  <p class="sub kai">噜噜山谷小游戏机 · 李耘噜和叶炜噜的游乐场</p>
+  <header>
+    <img class="lu li" src="arcade/li.png" alt="李耘噜">
+    <div class="sign">
+      <h1>Lulu Valley Arcade</h1>
+      <p class="sub">噜噜山谷小游戏机 · 李耘噜和叶炜噜的游乐场</p>
+    </div>
+    <img class="lu ye" src="arcade/ye.png" alt="叶炜噜">
+  </header>
+
+  <a class="board valley" href="valley/">
+    <div class="pic" aria-hidden="true"></div>
+    <div class="body">
+      <h2>Lulu Valley<small>噜噜山谷</small></h2>
+      <p>在噜家帐篷旁边走走，在自己的田里给对方种 TA 最爱吃的西瓜和芒果，按真实时间慢慢长大。天色也跟着现实时间变。要在电脑上打开。</p>
+      <span class="go">进入山谷</span>
+    </div>
+  </a>
+
   <div class="games">
-    <a class="card" href="minigames/gold-rush/">
-      <div class="in"><h2>Lulu Gold Rush</h2><p class="kai">捞金子：看准时机放下钩子，把金块、钻石和柚子捞上来。单人闯关，也能两个人同屏比赛。</p><span class="tag">开始捞金子</span></div>
+    <a class="board gold" href="minigames/gold-rush/">
+      <div class="plate"></div>
+      <div class="body"><h2>Lulu Gold Rush<small>捞金子</small></h2><p>看准时机放下钩子，把金块、钻石和柚子捞上来。单人闯关，也能两个人同屏比赛。</p><span class="go">开始捞金子</span></div>
     </a>
-    <a class="card b" href="minigames/adventure/">
-      <div class="in"><h2>Lulu Adventure</h2><p class="kai">橘子炮大冒险：一路打小怪、捡金币，走到噜噜小屋。手机单人，电脑上可以双人合作。</p><span class="tag">出发冒险</span></div>
+    <a class="board adv" href="minigames/adventure/">
+      <div class="plate"></div>
+      <div class="body"><h2>Lulu Adventure<small>橘子炮大冒险</small></h2><p>一路打小怪、捡金币，走到噜噜小屋。手机单人，电脑上可以双人合作。</p><span class="go">出发冒险</span></div>
     </a>
-    <a class="card c" href="minigames/kitchen/">
-      <div class="in"><h2>Lulu Kitchen</h2><p class="kai">噜闹厨房：拿食材、切菜、下锅、装盘，赶在客人等不及之前把菜送出去。手机单人，电脑上可以两个噜一起开店。</p><span class="tag">去厨房开店</span></div>
-    </a>
-    <a class="card v" href="valley/">
-      <div class="in"><h2>Lulu Valley</h2><p class="kai">进入山谷：在噜噜小屋旁边走走，在自己的田里给对方种 TA 最爱吃的西瓜和芒果，按真实时间慢慢长大。山谷还在建设中，先来看看雏形。</p><span class="tag">进入山谷</span></div>
+    <a class="board kit" href="minigames/kitchen/">
+      <div class="plate"></div>
+      <div class="body"><h2>Lulu Kitchen<small>噜闹厨房</small></h2><p>拿食材、切菜、下锅、装盘，赶在客人等不及之前把菜送出去。手机单人，电脑上可以两个噜一起开店。</p><span class="go">去厨房开店</span></div>
     </a>
   </div>
-  <p class="note kai">三个小游戏的金币都存进同一个山谷钱包，每个噜一份。进了山谷，顶上能看到两个噜的金币。</p>
+
+  <p class="note">三个小游戏的金币都存进同一个山谷钱包，每个噜一份。进了山谷，左上角能看到两个噜的金币。</p>
 </main>
 </body>
 </html>
