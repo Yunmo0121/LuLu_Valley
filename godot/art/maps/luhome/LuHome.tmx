@@ -1,0 +1,141 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<map version="1.10" tiledversion="1.11.0" backgroundcolor="#2e1c14" orientation="orthogonal" renderorder="right-down" width="10" height="9" tilewidth="64" tileheight="64" infinite="0" nextlayerid="6" nextobjectid="32">
+  <properties>
+    <property name="artPixelsPerLogicalPixel" type="int" value="4" />
+    <property name="logicalTileSize" type="int" value="16" />
+    <property name="logicalWidth" type="int" value="160" />
+    <property name="logicalHeight" type="int" value="144" />
+  </properties>
+  <tileset firstgid="1" source="assets/room_occlusion.tsx" />
+  <imagelayer id="1" name="Original interior art" x="0" y="0" opacity="1" visible="1" offsetx="0" offsety="0">
+    <image source="assets/room_original.png" width="640" height="576" />
+  </imagelayer>
+  <objectgroup id="2" name="Original art occlusion overlays" x="0" y="0" opacity="1" visible="1" draworder="topdown">
+    <object id="1" name="bed" type="Occluder" x="83" y="336" width="146" height="211" rotation="0" visible="1" gid="1">
+      <properties>
+        <property name="sortY" type="int" value="332" />
+        <property name="overlayOnly" type="bool" value="true" />
+      </properties>
+    </object>
+    <object id="2" name="bookshelf" type="Occluder" x="300" y="195" width="118" height="134" rotation="0" visible="1" gid="2">
+      <properties>
+        <property name="sortY" type="int" value="194" />
+        <property name="overlayOnly" type="bool" value="true" />
+      </properties>
+    </object>
+    <object id="3" name="desk" type="Occluder" x="475" y="316" width="108" height="170" rotation="0" visible="1" gid="3">
+      <properties>
+        <property name="sortY" type="int" value="315" />
+        <property name="overlayOnly" type="bool" value="true" />
+      </properties>
+    </object>
+    <object id="4" name="table" type="Occluder" x="260" y="368" width="138" height="153" rotation="0" visible="1" gid="4">
+      <properties>
+        <property name="sortY" type="int" value="367" />
+        <property name="overlayOnly" type="bool" value="true" />
+      </properties>
+    </object>
+    <object id="5" name="stool" type="Occluder" x="205" y="417" width="81" height="69" rotation="0" visible="1" gid="5">
+      <properties>
+        <property name="sortY" type="int" value="416" />
+        <property name="overlayOnly" type="bool" value="true" />
+      </properties>
+    </object>
+    <object id="6" name="chest" type="Occluder" x="487" y="395" width="90" height="79" rotation="0" visible="1" gid="6">
+      <properties>
+        <property name="sortY" type="int" value="394" />
+        <property name="overlayOnly" type="bool" value="true" />
+      </properties>
+    </object>
+    <object id="7" name="stove" type="Occluder" x="79" y="396" width="65" height="85" rotation="0" visible="1" gid="7">
+      <properties>
+        <property name="sortY" type="int" value="395" />
+        <property name="overlayOnly" type="bool" value="true" />
+      </properties>
+    </object>
+    <object id="8" name="front_wall_left" type="Occluder" x="25" y="533" width="189" height="190" rotation="0" visible="1" gid="8">
+      <properties>
+        <property name="sortY" type="int" value="530" />
+        <property name="overlayOnly" type="bool" value="true" />
+      </properties>
+    </object>
+    <object id="9" name="front_wall_right" type="Occluder" x="449" y="533" width="176" height="192" rotation="0" visible="1" gid="9">
+      <properties>
+        <property name="sortY" type="int" value="530" />
+        <property name="overlayOnly" type="bool" value="true" />
+      </properties>
+    </object>
+    <object id="10" name="front_plant_left" type="Occluder" x="117" y="476" width="74" height="87" rotation="0" visible="1" gid="10">
+      <properties>
+        <property name="sortY" type="int" value="475" />
+        <property name="overlayOnly" type="bool" value="true" />
+      </properties>
+    </object>
+    <object id="11" name="front_plant_right" type="Occluder" x="457" y="476" width="75" height="84" rotation="0" visible="1" gid="11">
+      <properties>
+        <property name="sortY" type="int" value="475" />
+        <property name="overlayOnly" type="bool" value="true" />
+      </properties>
+    </object>
+  </objectgroup>
+  <objectgroup id="3" name="Collision - Footprints" x="0" y="0" opacity="1" visible="1" draworder="topdown">
+    <object id="12" name="Bed" type="block" x="89" y="220" width="135" height="108" rotation="0" visible="1" />
+    <object id="13" name="Bookshelf" type="block" x="304" y="157" width="112" height="34" rotation="0" visible="1" />
+    <object id="14" name="Back plant stand" type="block" x="202" y="104" width="91" height="51" rotation="0" visible="1" />
+    <object id="15" name="Side stand" type="block" x="425" y="135" width="79" height="48" rotation="0" visible="1" />
+    <object id="16" name="Writing desk" type="block" x="486" y="240" width="91" height="64" rotation="0" visible="1" />
+    <object id="17" name="Desk stool" type="block" x="449" y="266" width="42" height="35" rotation="0" visible="1" />
+    <object id="18" name="Round table" type="block" x="262" y="287" width="134" height="77" rotation="0" visible="1" />
+    <object id="19" name="Pink floor cushion" type="block" x="208" y="360" width="69" height="48" rotation="0" visible="1" />
+    <object id="20" name="Chest" type="block" x="491" y="334" width="83" height="58" rotation="0" visible="1" />
+    <object id="21" name="Stove" type="block" x="83" y="350" width="54" height="40" rotation="0" visible="1" />
+    <object id="22" name="Left plant" type="block" x="130" y="435" width="48" height="34" rotation="0" visible="1" />
+    <object id="23" name="Right plant" type="block" x="470" y="435" width="49" height="34" rotation="0" visible="1" />
+  </objectgroup>
+  <objectgroup id="4" name="Walkable boundary" x="0" y="0" opacity="1" visible="1" draworder="topdown">
+    <object id="24" name="Walkable interior boundary" type="WalkableBoundary" x="0" y="0" width="0" height="0" rotation="0" visible="1">
+      <polygon points="70,194 147,100 252,60 420,60 515,105 577,190 584,388 505,470 405,485 405,530 251,530 251,485 151,470 71,389" />
+    </object>
+  </objectgroup>
+  <objectgroup id="5" name="Gameplay - Portals and interactions" x="0" y="0" opacity="1" visible="1" draworder="topdown">
+    <object id="25" name="EntranceSpawn" type="spawn" x="330" y="474" width="0" height="0" rotation="0" visible="1">
+      <point />
+      <properties>
+        <property name="from" value="outside" />
+      </properties>
+    </object>
+    <object id="26" name="Exit" type="exit" x="260" y="505" width="140" height="25" rotation="0" visible="1">
+      <properties>
+        <property name="targetMap" type="string" value="Valley_V1_Compatibility/Valley.tmx" />
+        <property name="targetX" type="int" value="384" />
+        <property name="targetY" type="int" value="452" />
+        <property name="targetCoordinateSpace" type="string" value="valley logical pixels" />
+      </properties>
+    </object>
+    <object id="27" name="Bed" type="Interaction" x="92" y="205" width="140" height="128" rotation="0" visible="1">
+      <properties>
+        <property name="action" type="string" value="sleep" />
+      </properties>
+    </object>
+    <object id="28" name="Round table" type="Interaction" x="262" y="280" width="140" height="87" rotation="0" visible="1">
+      <properties>
+        <property name="action" type="string" value="tea" />
+      </properties>
+    </object>
+    <object id="29" name="Writing desk" type="Interaction" x="478" y="219" width="110" height="93" rotation="0" visible="1">
+      <properties>
+        <property name="action" type="string" value="read" />
+      </properties>
+    </object>
+    <object id="30" name="Chest" type="Interaction" x="486" y="318" width="90" height="78" rotation="0" visible="1">
+      <properties>
+        <property name="action" type="string" value="storage" />
+      </properties>
+    </object>
+    <object id="31" name="Bookshelf" type="Interaction" x="298" y="115" width="125" height="80" rotation="0" visible="1">
+      <properties>
+        <property name="action" type="string" value="read" />
+      </properties>
+    </object>
+  </objectgroup>
+</map>
