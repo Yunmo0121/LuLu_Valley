@@ -9,6 +9,9 @@ const map: ValleyMap = {
   tileWidth: 32,
   tileHeight: 32,
   ground: [1, 2, 1, 1, 2, 1, 1, 2, 1],
+  layers: [],
+  sheets: [],
+  anims: new Map(),
   tiles: new Map([
     [1, { kind: 'grass', collides: false }],
     [2, { kind: 'water', collides: true }],

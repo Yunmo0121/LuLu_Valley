@@ -2,7 +2,7 @@ import type { Tile } from './grid';
 import type { Area, ValleyMap } from './tmx';
 
 // Things you can walk over or that are just scenery on the ground.
-const WALK_THROUGH = ['bridge', 'dock', 'picnic', 'lily', 'flowers', 'rug', 'door_mat'];
+const WALK_THROUGH = ['bridge', 'dock', 'picnic', 'lily', 'flowers', 'rug', 'door_mat', 'smoke'];
 // These have hand-drawn Logic "block" areas instead, so the doorway in front stays open.
 const OWN_FOOTPRINT = ['tent', 'house', 'greenhouse', 'bed', 'stairs'];
 
@@ -43,7 +43,20 @@ export function blocked(map: ValleyMap, { tx, ty }: Tile): boolean {
   if (x < 0 || y < 0 || x >= map.width || y >= map.height) return true;
   if (map.areas.some((a) => a.type === 'walkable' && inArea(map, a, tx, ty))) return false;
   if (solids(map).has(y * map.width + x)) return true;
-  return map.tiles.get(map.ground[y * map.width + x])?.collides ?? false;
+  return map.tiles.get(map.ground[y * map.width + x])?.collides || walls(map)[y * map.width + x];
+}
+
+const wallCache = new WeakMap<ValleyMap, boolean[]>();
+
+// Any non-empty cell in a "Collision" tile layer is a wall.
+function walls(map: ValleyMap): boolean[] {
+  let cells = wallCache.get(map);
+  if (!cells) {
+    const layers = map.layers.filter((l) => l.name.startsWith('Collision'));
+    cells = Array.from({ length: map.width * map.height }, (_, i) => layers.some((l) => l.data[i] > 0));
+    wallCache.set(map, cells);
+  }
+  return cells;
 }
 
 // Slide along an edge instead of stopping dead, so walking diagonally into
