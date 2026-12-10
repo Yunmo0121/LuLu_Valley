@@ -11,6 +11,9 @@
     "objects": "python3 scripts/draw_objects.py"
   },
   "dependencies": {
+    "@fontsource/pixelify-sans": "^5.3.1",
+    "@fontsource/zcool-kuaile": "^5.3.1",
+    "lxgw-wenkai-screen-webfont": "^1.7.0",
     "phaser": "^3.90.0"
   },
   "devDependencies": {
