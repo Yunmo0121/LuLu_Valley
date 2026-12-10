@@ -5,6 +5,8 @@ import { paintRoom } from './room';
 
 // 3x4 room: a back wall row, then floor, framed by edges on the sides.
 const map: ValleyMap = {
+  scale: 1,
+  pictures: [],
   width: 3,
   height: 4,
   tileWidth: 32,
