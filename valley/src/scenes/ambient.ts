@@ -14,6 +14,7 @@ export function addOutdoor(scene: Phaser.Scene, map: ValleyMap, look: Look): voi
   clouds(scene, map);
   smoke(scene, map);
   ducks(scene, map);
+  dust(scene);
 }
 
 export function addIndoor(scene: Phaser.Scene, map: ValleyMap): void {
@@ -76,6 +77,30 @@ function ducks(scene: Phaser.Scene, map: ValleyMap) {
   }
 }
 
+
+// Little puffs kicked up behind the walking capybara, every few pixels rather than every frame.
+function dust(scene: Phaser.Scene) {
+  let last = { x: 0, y: 0 };
+  const kick = (at: { x: number; y: number }, scale: number) => {
+    if (Math.hypot(at.x - last.x, at.y - last.y) < 7 * scale) return;
+    last = at;
+    const puff = scene.add
+      .image(at.x + (Math.random() - 0.5) * 6 * scale, at.y - scale, 'puff')
+      .setScale(scale * 0.8)
+      .setAlpha(0.7)
+      .setDepth(at.y - 1);
+    scene.tweens.add({
+      targets: puff,
+      y: puff.y - 3 * scale,
+      alpha: 0,
+      scale: scale * 1.3,
+      duration: 420,
+      onComplete: () => puff.destroy(),
+    });
+  };
+  scene.events.on('step', kick);
+  scene.events.once('shutdown', () => scene.events.off('step', kick));
+}
 
 function makeTextures(scene: Phaser.Scene, look: Look) {
   if (scene.textures.exists('spark')) return;
