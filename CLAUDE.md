@@ -14,7 +14,8 @@ arcade/                  入口页用的图：湖边（开始画面截图）、�
 minigames/gold-rush/     捞金子（单文件 HTML，已完成）
 minigames/adventure/     橘子炮大冒险（单文件 HTML，已完成）
 minigames/kitchen/       噜闹厨房（单文件 HTML，已完成）
-valley/                  山谷本体（Vite + TypeScript + Phaser 3，待建）
+valley/                  山谷本体（Vite + TypeScript + Phaser 3），网站上现在玩的版本，不删
+godot/                   山谷的 Godot 4 版本，正在慢慢搬过来（见 docs/GODOT_MIGRATION.md）
 maps/valley/             山谷的 Tiled 地图（Kristie 画的，见 maps/valley/README.md）
 maps/luhome/             帐篷里面（噜家）：整张原画 + 遮挡图，见 maps/luhome/README.md
 maps/lulu_home/          一层 / 两层小屋的室内地图、我们画的物件（valley/scripts/draw_objects.py 生成）
@@ -29,6 +30,7 @@ docs/                    ROADMAP、小游戏钱包说明、设定集、开发日
 - **主角**：两只水豚。李耘噜（玩家 1）：黄色水豚，头顶胡萝卜小帽，荷叶边软帽，粉色泡泡衣。叶炜噜（玩家 2）：黄色水豚，头顶小橘子，橙色背带裤，斜挎河豚小包。原画在 `assets/characters/`。
 - **视角**：斜上方俯视。地图用 Tiled 画（正交地图），游戏直接读 `.tmx`。山谷是 Kristie 画的 `maps/valley/valley.tmx`：每格 16×16，放大 4 倍显示，角色和我们画的物件按一半大小放（角色约一格半高）。帐篷里面（噜家）是整张原画，美术 4 像素 = 游戏 1 像素，按原分辨率显示，不能重画或缩小。小屋室内每格 32×32，放大 2 倍。
 - **画面**：色彩明亮的世外桃源：清新的浅绿、奶油黄、天空蓝和珊瑚粉。山谷四周是一圈圈的草坡，上方有瀑布流下来。噜噜家必须有：大田、稻草人、小风车、小池塘。氛围参考 *Cast n Chill*（只借感觉，不用它的素材、不照搬画面）。**标志画面**：粉紫色晚霞下，两只噜坐在湖边木码头上的背影（开始画面和入口页，`valley/src/look/lake.ts` 用代码画，颜色在 `valley/src/data/lake.json`，跟着现实时间变）。山谷整体调色：阴影偏薰衣草紫、亮处偏桃色（`valley/src/look/grade.ts`）。室内配色在 `valley/src/data/look.json`。像素必须清晰：只按整数倍放大，`pixelArt: true`，不要平滑缩放。
+- **引擎**：山谷正从 Phaser 3 慢慢搬到 Godot 4，还是 2D 像素游戏，不做 3D。Phaser 版（`valley/`）保留不删，Godot 版在 `godot/`。四种视角：山谷主地图 2.5D 斜俯视，农场俯视，建筑内部室内剖面，钓鱼、荡秋千横向电影感。
 - **平台**：山谷只做电脑版（固定放大 2 倍，窄屏幕显示提示）。三个小游戏保留手机版。
 - **两个人同住一个家（开局是帐篷），三块大田**：左上是李耘噜的（7×4），左下是叶炜噜的（8×4），右上是两人一起种的（8×5）。
 - **家是慢慢盖起来的**：开局只有一顶能钻进去的帐篷「噜家」（外面挂着写「噜家」的粉色旗子，不加动物头像；里面有床、小炉子、圆桌、书桌、宝箱、书架和绿植，见 `maps/luhome/Preview.png`），之后盖成一层小屋（只有客厅），最后加盖二楼变成两层小屋：一楼客厅（壁炉、圆桌和点心、书柜、挂衣架、楼梯），二楼卧室（一张大双人床，粉色和橙色两个枕头）。每一步要什么材料、多少金币待定（木木那一阶段再定）。两只噜一起进出、一起上下楼。
@@ -68,7 +70,8 @@ docs/                    ROADMAP、小游戏钱包说明、设定集、开发日
 ## 技术约定
 
 - 山谷本体：`valley/`，Vite + TypeScript + Phaser 3，测试用 Vitest。`vite.config` 的 `base` 要配成 GitHub Pages 的子路径，构建产物和小游戏放在同一个站点下（同一个 origin，才能共用钱包）。
-- 部署：GitHub Actions 构建并发布到 GitHub Pages。
+- 部署：GitHub Actions 构建并发布到 GitHub Pages。Godot 版导出成网页（不开多线程，GitHub Pages 不用特殊设置），放在 `/LuLu_Valley/godot/`。
+- Godot 版：Godot 4.7，GDScript，渲染用 Compatibility（网页能跑）。地图、小图、数据从原位置复制进 `godot/`（`python3 godot/tools/sync.py`），原件仍是唯一来源。逻辑写成静态函数或 RefCounted 类，测试是 `godot/tests/`，用 `godot --headless --path godot -s tests/run.gd` 跑。
 - 游戏逻辑写成纯函数（输入状态，返回新状态），配单元测试；Phaser 场景只负责显示和把操作发给逻辑。
 - 作物生长按时间戳算，关掉游戏几天再打开也必须是对的。网址加 `?speed=N` 可以加速时间做测试，这时用单独的存档 key。
 - 作物、物品、价格、居民放在 `valley/src/data/*.json`，和本文件的表格保持一致。
@@ -92,6 +95,7 @@ docs/                    ROADMAP、小游戏钱包说明、设定集、开发日
 
 - 一次只做 `docs/ROADMAP.md` 里的当前阶段，不提前做后面的。
 - 改动多个文件之前，先用几句话说计划，等我们确认。
-- 每一步都要能跑起来；说"做完了"之前先跑 `npm run build` 和 `npm test`。
+- 每一步都要能跑起来；说"做完了"之前先跑 `npm run build` 和 `npm test`，动了 Godot 版也要跑它的测试。
+- 不用每个阶段都开新分支和 PR：在同一个分支上做完一大批，再一次推上去、开一个 PR，免得更新太多次。
 - 每个阶段结束、说"做完了"之前，先写好 `docs/devlog/stage-N.md`（格式见 `docs/devlog/README.md`）：加了哪些文件、数据怎么流动、为什么这样设计。
 - 一个功能一个 commit。新增或替换素材时，在 `assets/ASSETS.md` 记下来源。
