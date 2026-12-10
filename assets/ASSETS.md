@@ -7,10 +7,13 @@
 | `assets/residents/` | 12 位居民（含团子出门装），透明底 | Kristie | 文件名用居民名 |
 | `valley/src/assets/sprites/` | 山谷里用的小精灵：李耘噜、叶炜噜的正面、背面、侧面（72 像素高），李耘噜侧面走路 4 帧，西瓜、芒果各 4 个生长阶段（32×32 一格） | Kristie 原画（`li_turnaround_walk.png`、`ye_front.png`、`ye_side.png`、`ye_back.png` 和作物图），用 `valley/scripts/make_sprites.py` 切开、缩小、去底色和地上的影子 | 原画改了就重新跑 `npm run sprites` |
 | `assets/concept/` | 噜噜家两版、小镇广场概念图 | Kristie | 只做参考，不直接进游戏 |
-| `maps/valley/` | 山谷 Tiled 地图：草地、草坡、小路、河、桥、田、瀑布图块，小屋、树、风车、栅栏、路牌、石头、炊烟 | Kristie | 四周石墙的颜色改成了草坡绿（`cliffs.png`，形状没变）；去掉了右边的小屋 |
-| `maps/luhome/` | 噜家（帐篷里面）：整张室内原画、11 块遮挡图、预览图和原设计图；`maps/valley/assets/lu_home.png` 帐篷外观（「噜家」旗子） | LuHome_Tiled_V2 包 | 原样使用，没有重画或缩放；只把地图里的对象类型改成游戏用的名字 |
+| `maps/valley/` | 山谷 Tiled 地图：草地、草坡、小路、河、桥、田、瀑布图块，小屋、树、风车、栅栏、路牌、石头、炊烟 | Kristie | 四周石墙改画成草坡（`cliffs.png`，形状没变，坡面明暗由 `valley/scripts/grass_banks.py` 画）；去掉了右边的小屋 |
+| `maps/luhome/` | 噜家（帐篷里面）：整张室内原画、11 块遮挡图、预览图和原设计图；`maps/valley/assets/lu_home.png` 帐篷外观（「噜家」旗子） | LuHome_Tiled_V2 包 | 原样使用，没有重画或缩放；只把地图里的对象类型改成游戏用的名字；房间外的背景色改成深暖色 |
 | `maps/lulu_home/` | 一层 / 两层小屋的室内地图、房间地面格子 | 项目内生成 | 房间地面由代码按 `look.json` 画 |
 | `maps/lulu_home/objects/` | 两层小屋、稻草人、鸭子；小屋室内家具 | `valley/scripts/draw_objects.py` 画的 | 跑 `npm run objects` 重新生成 |
+| `arcade/` | 入口页的山谷全景和两只噜 | 全景是游戏画面截图；两只噜是 `valley/src/assets/sprites/` 的正面图 | 地图或角色改了就重新截 |
+| 字体 | Pixelify Sans、站酷快乐体、霞鹜文楷 Screen | npm：`@fontsource/pixelify-sans`、`@fontsource/zcool-kuaile`（OFL）、`lxgw-wenkai-screen-webfont`（OFL） | 跟着山谷打包成 `valley/fonts.css` |
+| 音乐和音效 | 背景音乐、脚步、种田、收获、开门 | `valley/src/sound.ts` 用 Web Audio 实时合成，没有音频文件 | |
 | `minigames/*` | 三个小游戏，角色精灵内嵌在文件里 | 项目内生成，角色画像来自 Kristie | |
 
 所有原画只用于本项目，请勿另作他用。
