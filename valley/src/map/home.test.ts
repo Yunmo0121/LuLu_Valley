@@ -14,6 +14,8 @@ const thing = (name: string, home?: string) => ({
 });
 
 const map: ValleyMap = {
+  scale: 1,
+  pictures: [],
   width: 1,
   height: 1,
   tileWidth: 32,

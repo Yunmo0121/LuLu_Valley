@@ -8,8 +8,9 @@
 | `valley/src/assets/sprites/` | 山谷里用的小精灵：李耘噜、叶炜噜（72 像素高），西瓜、芒果各 4 个生长阶段（32×32 一格） | Kristie 原画，用 `valley/scripts/make_sprites.py` 缩小、去相框、去底色 | 原画改了就重新跑 `npm run sprites` |
 | `assets/concept/` | 噜噜家两版、小镇广场概念图 | Kristie | 只做参考，不直接进游戏 |
 | `maps/valley/` | 山谷 Tiled 地图：草地、草坡、小路、河、桥、田、瀑布图块，小屋、树、风车、栅栏、路牌、石头、炊烟 | Kristie | 四周石墙的颜色改成了草坡绿（`cliffs.png`，形状没变）；去掉了右边的小屋 |
-| `maps/lulu_home/` | 帐篷和小屋的室内地图、房间地面格子 | 项目内生成 | 房间地面由代码按 `look.json` 画 |
-| `maps/lulu_home/objects/` | 帐篷、两层小屋、稻草人、鸭子；帐篷里的睡袋、油灯、小木箱；室内家具 | `valley/scripts/draw_objects.py` 画的 | 跑 `npm run objects` 重新生成 |
+| `maps/luhome/` | 噜家（帐篷里面）：整张室内原画、11 块遮挡图、预览图和原设计图；`maps/valley/assets/lu_home.png` 帐篷外观（「噜家」旗子） | LuHome_Tiled_V2 包 | 原样使用，没有重画或缩放；只把地图里的对象类型改成游戏用的名字 |
+| `maps/lulu_home/` | 一层 / 两层小屋的室内地图、房间地面格子 | 项目内生成 | 房间地面由代码按 `look.json` 画 |
+| `maps/lulu_home/objects/` | 两层小屋、稻草人、鸭子；小屋室内家具 | `valley/scripts/draw_objects.py` 画的 | 跑 `npm run objects` 重新生成 |
 | `minigames/*` | 三个小游戏，角色精灵内嵌在文件里 | 项目内生成，角色画像来自 Kristie | |
 
 所有原画只用于本项目，请勿另作他用。

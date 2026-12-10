@@ -1,48 +1,54 @@
 import type { Tile } from './grid';
-import type { Area, ValleyMap } from './tmx';
+import type { ValleyMap } from './tmx';
 
 // Things you can walk over or that are just scenery on the ground.
 const WALK_THROUGH = ['bridge', 'dock', 'picnic', 'lily', 'flowers', 'rug', 'door_mat', 'smoke'];
 // These have hand-drawn Logic "block" areas instead, so the doorway in front stays open.
 const OWN_FOOTPRINT = ['tent', 'house', 'greenhouse', 'bed', 'stairs'];
 
-const inArea = (map: ValleyMap, a: Area, tx: number, ty: number) => {
-  const x = tx * map.tileWidth;
-  const y = ty * map.tileHeight;
-  return x >= a.x && x < a.x + a.width && y >= a.y && y < a.y + a.height;
-};
+type Rect = { x: number; y: number; width: number; height: number };
 
-const solidCache = new WeakMap<ValleyMap, Set<number>>();
+const inside = (r: Rect, x: number, y: number) => x >= r.x && x < r.x + r.width && y >= r.y && y < r.y + r.height;
 
-// Each standing object blocks the strip of ground under its base, and Logic
-// "block" areas mark bigger footprints such as the house. Worked out once per map.
-function solids(map: ValleyMap): Set<number> {
-  let set = solidCache.get(map);
-  if (set) return set;
-  set = new Set();
-  const mark = (x0: number, y0: number, x1: number, y1: number) => {
-    for (let y = Math.floor(y0 / map.tileHeight); y <= Math.floor((y1 - 1) / map.tileHeight); y++) {
-      for (let x = Math.floor(x0 / map.tileWidth); x <= Math.floor((x1 - 1) / map.tileWidth); x++) {
-        set!.add(y * map.width + x);
-      }
-    }
-  };
-  for (const o of map.objects) {
-    if ([...WALK_THROUGH, ...OWN_FOOTPRINT].some((n) => o.name.startsWith(n))) continue;
-    const half = Math.max(8, o.width * 0.25);
-    mark(o.x - half, o.y - 10, o.x + half, o.y);
+// Even-odd rule: a point is inside if a ray from it crosses the outline an odd number of times.
+function inPolygon(points: { x: number; y: number }[], x: number, y: number): boolean {
+  let hit = false;
+  for (let i = 0, j = points.length - 1; i < points.length; j = i++) {
+    const a = points[i];
+    const b = points[j];
+    if (a.y > y !== b.y > y && x < ((b.x - a.x) * (y - a.y)) / (b.y - a.y) + a.x) hit = !hit;
   }
-  for (const a of map.areas) if (a.type === 'block') mark(a.x, a.y, a.x + a.width, a.y + a.height);
-  solidCache.set(map, set);
-  return set;
+  return hit;
+}
+
+const solidCache = new WeakMap<ValleyMap, Rect[]>();
+
+// Each standing object blocks a strip of ground under its base, and Logic
+// "block" areas mark footprints drawn by hand. Worked out once per map.
+function solids(map: ValleyMap): Rect[] {
+  let rects = solidCache.get(map);
+  if (rects) return rects;
+  rects = map.areas.filter((a) => a.type === 'block');
+  for (const o of map.objects) {
+    if ([...WALK_THROUGH, ...OWN_FOOTPRINT].some((n) => o.name.startsWith(n)) || o.props.overlayOnly) continue;
+    const half = Math.max(map.tileWidth / 4, o.width * 0.25);
+    rects.push({ x: o.x - half, y: o.y - map.tileHeight / 3, width: half * 2, height: map.tileHeight / 3 });
+  }
+  solidCache.set(map, rects);
+  return rects;
 }
 
 export function blocked(map: ValleyMap, { tx, ty }: Tile): boolean {
   const x = Math.floor(tx);
   const y = Math.floor(ty);
   if (x < 0 || y < 0 || x >= map.width || y >= map.height) return true;
-  if (map.areas.some((a) => a.type === 'walkable' && inArea(map, a, tx, ty))) return false;
-  if (solids(map).has(y * map.width + x)) return true;
+  const px = tx * map.tileWidth;
+  const py = ty * map.tileHeight;
+  if (map.areas.some((a) => a.type === 'walkable' && inside(a, px, py))) return false;
+  // Rooms drawn as one picture mark where feet may go with an outline instead of tiles.
+  const bounds = map.areas.filter((a) => a.type === 'WalkableBoundary');
+  if (bounds.length && !bounds.some((a) => inPolygon(a.points!, px, py))) return true;
+  if (solids(map).some((r) => inside(r, px, py))) return true;
   return map.tiles.get(map.ground[y * map.width + x])?.collides || walls(map)[y * map.width + x];
 }
 
@@ -76,37 +82,50 @@ const STEPS = [
   [1, 1], [1, -1], [-1, 1], [-1, -1],
 ] as const;
 
-export function findPath(map: ValleyMap, from: Tile, to: Tile): Tile[] {
-  const fx = Math.floor(from.tx);
-  const fy = Math.floor(from.ty);
-  const gx = Math.floor(to.tx);
-  const gy = Math.floor(to.ty);
-  const free = (x: number, y: number) => !blocked(map, { tx: x + 0.5, ty: y + 0.5 });
-  if (!free(gx, gy)) return [];
+// Paths are searched on a fine grid of 4 game pixels, so they fit through the
+// narrow gaps between furniture rather than only whole tiles.
+const CELL = 4;
 
-  const prev = new Map<number, number>();
-  const id = (x: number, y: number) => y * map.width + x;
-  const queue = [id(fx, fy)];
-  prev.set(queue[0], -1);
-  for (let i = 0; i < queue.length; i++) {
-    const x = queue[i] % map.width;
-    const y = Math.floor(queue[i] / map.width);
-    if (x === gx && y === gy) break;
-    for (const [dx, dy] of STEPS) {
-      const n = id(x + dx, y + dy);
-      // No corner cutting: a diagonal needs both side tiles free too.
-      if (prev.has(n) || !free(x + dx, y + dy) || !free(x + dx, y) || !free(x, y + dy)) continue;
+export function findPath(map: ValleyMap, from: Tile, to: Tile): Tile[] {
+  const cw = CELL / map.tileWidth;
+  const ch = CELL / map.tileHeight;
+  const cols = Math.ceil(map.width / cw);
+  const rows = Math.ceil(map.height / ch);
+  const centre = (c: number, r: number): Tile => ({ tx: (c + 0.5) * cw, ty: (r + 0.5) * ch });
+  const free = (c: number, r: number) => c >= 0 && r >= 0 && c < cols && r < rows && !blocked(map, centre(c, r));
+  const fc = Math.floor(from.tx / cw);
+  const fr = Math.floor(from.ty / ch);
+  const gc = Math.floor(to.tx / cw);
+  const gr = Math.floor(to.ty / ch);
+  if (blocked(map, to)) return [];
+  if (fc === gc && fr === gr) return [to];
+
+  const id = (c: number, r: number) => r * cols + c;
+  const prev = new Map<number, number>([[id(fc, fr), -1]]);
+  const queue = [id(fc, fr)];
+  for (let i = 0; i < queue.length && !prev.has(id(gc, gr)); i++) {
+    const c = queue[i] % cols;
+    const r = Math.floor(queue[i] / cols);
+    for (const [dc, dr] of STEPS) {
+      const n = id(c + dc, r + dr);
+      // No corner cutting: a diagonal needs both side cells free too.
+      if (prev.has(n) || !free(c + dc, r + dr) || !free(c + dc, r) || !free(c, r + dr)) continue;
       prev.set(n, queue[i]);
       queue.push(n);
     }
   }
-  if (!prev.has(id(gx, gy))) return [];
+  if (!prev.has(id(gc, gr))) return [];
 
+  const cells: number[] = [];
+  for (let n = id(gc, gr); n !== id(fc, fr); n = prev.get(n)!) cells.unshift(n);
+  // Keep only the turns, so the walk is a few straight legs instead of many tiny steps.
   const path: Tile[] = [];
-  for (let n = id(gx, gy); n !== id(fx, fy); n = prev.get(n)!) {
-    path.unshift({ tx: (n % map.width) + 0.5, ty: Math.floor(n / map.width) + 0.5 });
-  }
-  if (!path.length) return [to];
+  cells.forEach((n, k) => {
+    const next = cells[k + 1];
+    const last = k ? cells[k - 1] : id(fc, fr);
+    if (next !== undefined && next - n === n - last) return;
+    path.push(centre(n % cols, Math.floor(n / cols)));
+  });
   path[path.length - 1] = to;
   return path;
 }

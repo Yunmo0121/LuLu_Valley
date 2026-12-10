@@ -16,8 +16,8 @@ describe('parseMap on the valley map', () => {
   it('anchors every drawn object at its bottom centre', () => {
     const cottage = map.objects.find((o) => o.name === 'cottage')!;
     expect(cottage.x).toBe(82 + 92 / 2);
-    const tent = map.objects.find((o) => o.name === 'tent')!;
-    expect(tent.x).toBe(128);
+    const tent = map.objects.find((o) => o.name === 'lu_home')!;
+    expect(tent.x).toBe(80 + 96 / 2);
   });
 
   it('reads the windmill and smoke animations', () => {

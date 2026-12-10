@@ -22,6 +22,16 @@ export interface Area {
   width: number;
   height: number;
   props: Record<string, string>;
+  // Outline for polygon objects, in map coordinates.
+  points?: { x: number; y: number }[];
+}
+
+// A painted picture laid over the map, such as a whole room drawn as one image.
+export interface Picture {
+  name: string;
+  image: string;
+  x: number;
+  y: number;
 }
 
 // A tileset cut from one image in a grid, used by painted tile layers.
@@ -46,6 +56,11 @@ export interface Animation {
 }
 
 export interface ValleyMap {
+  // Art pixels per game pixel: art drawn at 4x detail sets 4 and is shown
+  // at full resolution, while positions, walls and the camera use game pixels.
+  scale: number;
+  pictures: Picture[];
+  background?: string;
   width: number;
   height: number;
   tileWidth: number;
@@ -111,6 +126,14 @@ export function parseMap(tmx: string, tilesets: Record<string, string>): ValleyM
     }
   }
 
+  const scale = Number(props(map).artPixelsPerLogicalPixel ?? 1);
+  const pictures = [...doc.querySelectorAll('map > imagelayer')].map((l) => ({
+    name: l.getAttribute('name') ?? '',
+    image: l.querySelector('image')!.getAttribute('source')!,
+    x: num(l, 'offsetx') / scale,
+    y: num(l, 'offsety') / scale,
+  }));
+
   const layers = [...doc.querySelectorAll('map > layer')].map((l) => ({
     name: l.getAttribute('name') ?? '',
     visible: l.getAttribute('visible') !== '0',
@@ -125,15 +148,20 @@ export function parseMap(tmx: string, tilesets: Record<string, string>): ValleyM
     for (const o of group.querySelectorAll('object')) {
       const base = {
         name: o.getAttribute('name') ?? '',
-        x: num(o, 'x'),
-        y: num(o, 'y'),
-        width: num(o, 'width'),
-        height: num(o, 'height'),
+        x: num(o, 'x') / scale,
+        y: num(o, 'y') / scale,
+        width: num(o, 'width') / scale,
+        height: num(o, 'height') / scale,
         props: props(o),
       };
       const gid = num(o, 'gid');
       if (!gid) {
-        areas.push({ ...base, type: o.getAttribute('type') ?? '' });
+        const outline = o.querySelector('polygon')?.getAttribute('points');
+        const points = outline?.split(' ').map((pt) => {
+          const [px, py] = pt.split(',').map(Number);
+          return { x: base.x + px / scale, y: base.y + py / scale };
+        });
+        areas.push({ ...base, type: o.getAttribute('type') ?? '', ...(points && { points }) });
         continue;
       }
       const thing = { ...base, gid, x: centred.has(gid) ? base.x : base.x + base.width / 2 };
@@ -142,10 +170,13 @@ export function parseMap(tmx: string, tilesets: Record<string, string>): ValleyM
   }
 
   return {
+    scale,
+    pictures,
+    background: map.getAttribute('backgroundcolor') ?? undefined,
     width: num(map, 'width'),
     height: num(map, 'height'),
-    tileWidth: num(map, 'tilewidth'),
-    tileHeight: num(map, 'tileheight'),
+    tileWidth: num(map, 'tilewidth') / scale,
+    tileHeight: num(map, 'tileheight') / scale,
     ground: layers.find((l) => l.name === 'Ground')?.data ?? [],
     layers,
     sheets,

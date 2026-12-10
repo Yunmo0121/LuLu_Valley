@@ -31,8 +31,7 @@ export abstract class WalkScene extends Phaser.Scene {
   private arrive?: () => void;
   private keys!: Phaser.Types.Input.Keyboard.CursorKeys;
   private leaving = false;
-  // How big the capybaras are drawn on this map; the valley's art uses smaller tiles than the rooms.
-  protected actorScale = 1;
+  private actorScale = 1;
 
   constructor(
     key: string,
@@ -68,6 +67,9 @@ export abstract class WalkScene extends Phaser.Scene {
     this.leaving = false;
     this.following = false;
     this.route = [];
+    // Characters are drawn for 32px tiles; maps with smaller tiles show them smaller.
+    this.actorScale = this.map.tileWidth / 32;
+    this.drawPictures();
     this.drawObjects(noShadow);
     for (const p of players) {
       const beside = { tx: spot.tx + 0.9, ty: spot.ty + 0.2 };
@@ -228,11 +230,28 @@ export abstract class WalkScene extends Phaser.Scene {
         const key = this.map.tiles.get(o.gid)!.image!;
         const pad = this.padOf(key);
         const img = this.add.image(o.x, o.y, key).setOrigin(0.5, 1);
-        img.setDisplaySize(o.width, o.height).setDepth(flat ? -1 : o.y);
-        if (!flat && !noShadow.some((n) => o.name.startsWith(n))) this.shadow(o.x, o.y - pad * (o.height / img.height) - 1, o.width * 0.6);
+        // Occluders cut from a room picture sort by the line the artist marked, not their image bottom.
+        const sortY = o.props.sortY ? Number(o.props.sortY) / this.map.scale : o.y;
+        img.setDisplaySize(o.width, o.height).setDepth(flat ? -1 : sortY);
+        const shaded = !flat && !o.props.overlayOnly && !noShadow.some((n) => o.name.startsWith(n));
+        if (shaded) this.shadow(o.x, o.y - pad * (o.height / img.height) - 1, o.width * 0.6);
         this.animate(img, o.gid);
       }
     }
+  }
+
+  // Image layers are shown at their full art resolution: scaled down into game
+  // pixels here, then back up by the camera zoom, so no detail is lost.
+  private drawPictures() {
+    for (const p of this.map.pictures) {
+      const key = p.image.slice(p.image.lastIndexOf('/') + 1);
+      this.add.image(p.x, p.y, key).setOrigin(0).setScale(1 / this.map.scale).setDepth(-3);
+    }
+  }
+
+  // The camera zoom that shows the map's game pixels at a whole-number size on screen.
+  protected get zoom(): number {
+    return 64 / this.map.tileWidth;
   }
 
   // Tiled tile animations, such as the windmill sails and chimney smoke.

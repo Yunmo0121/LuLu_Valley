@@ -17,7 +17,7 @@ Kristie 画的山谷，用 Tiled 打开 `valley.tmx` 编辑。48 × 32 格，每
 ## 游戏用到的约定
 
 - **田**：`type=farm`，属性 `owner=li`（李耘噜，左上）、`ye`（叶炜噜，左下）、`both`（右上，两人一起种）。田里每格 16 像素是一块地。
-- **家**：帐篷、一层小屋、两层小屋放在同一个位置，各带属性 `home=tent / cottage / house`。门口（`type=door`）、出门站的位置（`door_out`）、脚底碰撞也按 `home` 分开。帐篷和两层小屋用的是 `../lulu_home/lulu_objects.tsx` 里我们画的图。
+- **家**：帐篷、一层小屋、两层小屋放在同一个位置，各带属性 `home=tent / cottage / house`。门口（`type=door`）、出门站的位置（`door_out`）、脚底碰撞也按 `home` 分开。帐篷是 `assets/lu_home.png`（「噜家」旗子，`assets/lu_home.tsx`），两层小屋用的是 `../lulu_home/lulu_objects.tsx` 里我们画的图。
 - **出生点**：`spawn_li`、`spawn_ye`。
 - **鸭子**：`ducks` 点，鸭子一家绕着它游。
 - **动画**：风车和烟用 Tiled 的图块动画（`assets/objects.tsx`），游戏按帧时长播放。

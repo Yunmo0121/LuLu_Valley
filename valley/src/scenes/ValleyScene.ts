@@ -17,7 +17,7 @@ import { players, WalkScene } from './WalkScene';
 
 const crops: Record<string, Crop> = cropData;
 // Things that sit flush on the ground or the water and would look odd with a blob under them.
-const NO_SHADOW = ['tent', 'house', 'cottage', 'windmill', 'smoke', 'fence', 'sign'];
+const NO_SHADOW = ['lu_home', 'house', 'cottage', 'windmill', 'smoke', 'fence', 'sign'];
 
 export class ValleyScene extends WalkScene {
   private farms = farmsFrom(valleyMap.areas, valleyMap);
@@ -39,7 +39,6 @@ export class ValleyScene extends WalkScene {
 
   create() {
     this.map = forHome(valleyMap, this.home);
-    this.actorScale = 0.5;
     this.farm = loadFarm(this.store, saveKey(this.speed));
     this.plots.clear();
     this.drawTiles();
@@ -50,7 +49,7 @@ export class ValleyScene extends WalkScene {
     const cam = this.cameras.main;
     cam.postFX.addVignette(0.5, 0.5, 0.9, this.look.vignette);
     cam.setBounds(0, 0, this.map.width * this.map.tileWidth, this.map.height * this.map.tileHeight).setRoundPixels(true);
-    cam.setZoom(4);
+    cam.setZoom(this.zoom);
     this.follow();
   }
 
