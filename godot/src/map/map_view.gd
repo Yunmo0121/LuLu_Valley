@@ -6,6 +6,8 @@ const FALLS := "Waterfall"
 # no blob shadow under these
 const NO_SHADOW := ["lu_home", "house", "cottage", "windmill", "smoke", "fence", "sign"]
 const SWAY := ["tree", "pink_tree"]
+# trees throw a long shadow instead of a blob
+const TALL := ["tree", "pink_tree"]
 
 var map: TmxMap
 var world: Node2D
@@ -127,7 +129,9 @@ func _thing(o: Dictionary, shaded: bool) -> Node2D:
 		(s.material as ShaderMaterial).set_shader_parameter("phase", o.x * 0.05)
 	if map.anims.has(o.gid):
 		_animate(s, map.anims[o.gid])
-	if shaded:
+	if shaded and TALL.any(func(n): return o.name.begins_with(n)):
+		node.add_child(_long_shadow(tex, s, o, sort_y))
+	elif shaded:
 		var pad := tex.get_height() - tex.get_image().get_used_rect().end.y
 		var shadow := Sprite2D.new()
 		shadow.texture = _shadow_tex
@@ -138,6 +142,21 @@ func _thing(o: Dictionary, shaded: bool) -> Node2D:
 		node.add_child(shadow)
 	node.add_child(s)
 	return node
+
+
+# The sprite flattened and sheared along the ground, away from the sun at the top left.
+func _long_shadow(tex: Texture2D, s: Sprite2D, o: Dictionary, sort_y: float) -> Sprite2D:
+	var pad := tex.get_height() - tex.get_image().get_used_rect().end.y
+	var shadow := Sprite2D.new()
+	shadow.texture = tex
+	shadow.centered = false
+	shadow.offset = Vector2(-tex.get_width() / 2.0, -(tex.get_height() - pad))
+	shadow.scale = Vector2(s.scale.x, -s.scale.y * 0.4)
+	shadow.skew = -0.8
+	shadow.modulate = Color(0.14, 0.22, 0.34, 0.2)
+	shadow.position = Vector2(0, o.y - sort_y - pad * s.scale.y)
+	shadow.z_index = -1
+	return shadow
 
 
 func _animate(s: Sprite2D, anim: Dictionary) -> void:

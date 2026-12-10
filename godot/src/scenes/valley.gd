@@ -13,6 +13,8 @@ func _ready() -> void:
 		Atmosphere.rain(camera)
 	elif weather == "mist":
 		Atmosphere.mist(self)
+	Atmosphere.ground(self, map.pixel_size())
+	Atmosphere.rays(self, weather)
 	Atmosphere.grade(self)
 	party.stepped.connect(func(feet): Sound.footstep(); _dust(feet))
 

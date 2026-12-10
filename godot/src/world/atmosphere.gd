@@ -136,6 +136,32 @@ static func mist(scene: Node) -> void:
 	layer.add_child(fog)
 
 
+static func ground(scene: Node2D, size: Vector2) -> void:
+	var r := ColorRect.new()
+	r.size = size
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	r.material = ShaderMaterial.new()
+	(r.material as ShaderMaterial).shader = load("res://src/world/ground.gdshader")
+	# above the ground and the objects, so cloud shadows fall on trees too
+	r.z_index = 80
+	scene.add_child(r)
+
+
+static func rays(scene: Node, weather: String) -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 1
+	scene.add_child(layer)
+	var r := ColorRect.new()
+	r.set_anchors_preset(Control.PRESET_FULL_RECT)
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var m := ShaderMaterial.new()
+	m.shader = load("res://src/world/rays.gdshader")
+	var sun := clampf(1.0 - Daylight.darkness(Game.hour()) * 2.5, 0.0, 1.0)
+	m.set_shader_parameter("amount", sun * (0.25 if weather != "clear" else 1.0))
+	r.material = m
+	layer.add_child(r)
+
+
 static func grade(scene: Node) -> void:
 	var layer := CanvasLayer.new()
 	layer.layer = 2
