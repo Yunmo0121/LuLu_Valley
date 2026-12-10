@@ -1,0 +1,42 @@
+import valley from '../../../maps/valley/valley.tmx?raw';
+import floor1 from '../../../maps/lulu_home/house_1f.tmx?raw';
+import floor2 from '../../../maps/lulu_home/house_2f.tmx?raw';
+import tent from '../../../maps/lulu_home/tent.tmx?raw';
+import objectsTsx from '../../../maps/lulu_home/lulu_objects.tsx?raw';
+import roomTsx from '../../../maps/lulu_home/room.tsx?raw';
+import { parseMap } from './tmx';
+
+const valleyTsx = import.meta.glob<string>('../../../maps/valley/assets/*.tsx', { eager: true, query: '?raw', import: 'default' });
+
+// Read straight from the Tiled files so edits in Tiled show up without an export step.
+// Keys are the tileset paths exactly as each .tmx writes them.
+const tilesets: Record<string, string> = {
+  'lulu_objects.tsx': objectsTsx,
+  '../lulu_home/lulu_objects.tsx': objectsTsx,
+  'room.tsx': roomTsx,
+  ...Object.fromEntries(Object.entries(valleyTsx).map(([path, text]) => [path.slice(path.indexOf('assets/')), text])),
+};
+
+export const valleyMap = parseMap(valley, tilesets);
+
+export const rooms = {
+  tent: parseMap(tent, tilesets),
+  '1f': parseMap(floor1, tilesets),
+  '2f': parseMap(floor2, tilesets),
+};
+
+export type Floor = keyof typeof rooms;
+
+const url = (files: Record<string, string>, cut: (path: string) => string) =>
+  Object.fromEntries(Object.entries(files).map(([path, u]) => [cut(path), u]));
+
+// Image URLs keyed the way the tilesets name them: "objects/tent.png" for our
+// props, plain "cottage.png" for the valley's own art.
+export const images = {
+  ...url(import.meta.glob<string>('../../../maps/lulu_home/objects/*.png', { eager: true, query: '?url', import: 'default' }), (p) =>
+    p.slice(p.indexOf('objects/')),
+  ),
+  ...url(import.meta.glob<string>('../../../maps/valley/assets/*.png', { eager: true, query: '?url', import: 'default' }), (p) =>
+    p.slice(p.lastIndexOf('/') + 1),
+  ),
+};

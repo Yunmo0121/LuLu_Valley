@@ -2,7 +2,36 @@
 
 李耘噜和叶炜噜的小山谷：种田、盖房子，还有一些可以两个人一起玩的小游戏。
 
-> 山谷本体还在做地图（Tiled，2.5D 等距视角）。下面的小游戏已经可以玩了。
+在线玩：`https://yunmo0121.github.io/LuLu_Valley/`
+
+## 山谷 Valley
+
+山谷本体在 `valley/`，现在是能玩的雏形，只支持电脑浏览器：
+
+- 方向键或点地面走路，会自己绕开水和树、从桥上过河。
+- 三块大田：左上是李耘噜的，左下是叶炜噜的，右上两个噜都能种。在田里给对方种 TA 最爱吃的：叶炜噜给李耘噜种西瓜，李耘噜给叶炜噜种芒果。作物按真实时间长，熟了点一下，就送进对方的背包；芒果收完 12 小时后还会再结。
+- 开局住在小帐篷里，走到门口就钻进去。以后会盖成一层小屋、再盖成两层小屋；想先看看，网址加 `?home=cottage` 或 `?home=house`（只是看看，不改存档）。
+- 按 `1` / `2` 或点顶上的名字换人。顶上显示两个噜的钱包，就是小游戏存钱的那个钱包。
+- 网址加 `?speed=60` 时间快 60 倍，用单独的测试存档，不影响正式的田。
+
+本地运行：
+
+```bash
+cd valley
+npm install
+npm run dev      # 打开终端里给出的地址，路径是 /LuLu_Valley/valley/
+npm test
+npm run build
+```
+
+山谷地图是 Kristie 画的 `maps/valley/valley.tmx`，帐篷和小屋里面在 `maps/lulu_home/`。都直接读 Tiled 文件，在 Tiled 里改完保存，刷新就能看到。
+
+两个素材脚本（需要 Python、Pillow 和 NumPy）：
+
+- `npm run sprites`：从 `assets/` 的原画生成角色和作物的小图。
+- `npm run objects`：画帐篷、两层小屋、稻草人和室内家具，并同步 Tiled 图块集里的图片尺寸。
+
+推到 `main` 后，GitHub Actions 会跑测试、构建山谷，把入口页、小游戏和山谷一起发布到 GitHub Pages。
 
 ## 小游戏 Mini-games
 
@@ -10,11 +39,12 @@
 |---|---|---|
 | **Lulu Gold Rush 捞金子** | [`minigames/gold-rush/index.html`](minigames/gold-rush/index.html) | 单人闯关 · 双人同屏比赛 |
 | **Lulu Adventure 橘子炮大冒险** | [`minigames/adventure/index.html`](minigames/adventure/index.html) | 单人（手机也能玩）· 双人合作（电脑键盘） |
+| **Lulu Kitchen 噜闹厨房** | [`minigames/kitchen/index.html`](minigames/kitchen/index.html) | 单人营业（手机也能玩）· 双人一起开店（电脑键盘） |
 
 每个游戏都是**一个独立的 HTML 文件**，代码、像素画、关卡和音效都在里面，不需要安装任何东西：
 
 - **直接玩**：下载文件，双击用浏览器打开。
-- **在线玩**：开启 GitHub Pages 后访问 `https://yunmo0121.github.io/LuLu_Valley/`。
+- **在线玩**：访问 `https://yunmo0121.github.io/LuLu_Valley/`。
 - **看代码**：游戏逻辑在每个文件底部的 `<script>` 里；角色图片以 base64 PNG 嵌在代码中。
 
 ### 捞金子 Gold Rush
@@ -29,9 +59,16 @@
 - 单人：`← →` / `A D` 移动，`↑` / `W` 跳，`空格` / `J` 发射橘子炮；手机用屏幕按钮。
 - 双人：李耘噜 `A D W` + `空格`，叶炜噜 `← → ↑` + `Enter`。爱心用完会被装进泡泡，另一个噜碰一下就能救回来。
 
+### 噜闹厨房 Kitchen
+
+- 两只噜开了一家小厨房：拿食材 → 切菜 → 下锅 → 装盘 → 送到出菜口，赶在客人等不及之前上菜。菜单都是两只噜最爱吃的东西。
+- 每天营业 3 分钟，打烊时把赚到的金币存进山谷钱包；双人模式两个噜平分。
+- 单人：`WASD` / 方向键走路，`Space` 拿起或放下，按住 `F` 切菜；手机用画面下方的方向键和「拿 / 放」「切 / 用」按钮。
+- 双人：李耘噜 `WASD` + `Space` 拿放 + 按住 `F` 切菜，叶炜噜 方向键 + `Enter` 拿放 + 按住 `/` 切菜。
+
 ## 山谷钱包
 
-所有小游戏的金币都存进同一个浏览器本地钱包 `luluValley:wallet:<玩家名>`，以后山谷本体放在同一个 GitHub Pages 网站下就能直接读取。接入方式见 [`docs/MINIGAMES_WALLET.md`](docs/MINIGAMES_WALLET.md)。
+三个小游戏的金币都存进同一个浏览器本地钱包 `luluValley:wallet:<玩家名>`，以后山谷本体放在同一个 GitHub Pages 网站下就能直接读取。接入方式见 [`docs/MINIGAMES_WALLET.md`](docs/MINIGAMES_WALLET.md)。
 
 ## 角色
 

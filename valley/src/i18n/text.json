@@ -1,0 +1,21 @@
+{
+  "title": "Lulu Valley",
+  "subtitle": "噜噜山谷",
+  "coins": "{name} 的钱包：{coins} 金币",
+  "playing": "现在是 {name}",
+  "bag": "背包：{items}",
+  "bagEmpty": "背包：空空的",
+  "bagItem": "{crop} ×{count}",
+  "speed": "时间加速 ×{speed}（测试存档）",
+  "help": "方向键或点地面走路 · 在自己的田里给对方种 TA 最爱吃的，熟了点一下送过去 · 走到家门口进屋 · 按 1 / 2 或点上面的名字换人",
+  "back": "回小游戏机",
+  "planted": "种下了{crop}",
+  "harvested": "收获了{crop}，送给{to}！{to}的背包里有 {count} 个",
+  "growing": "{crop}还在长，还要 {left}",
+  "notYours": "这是{owner}的田",
+  "hours": "{h} 小时 {m} 分",
+  "minutes": "{m} 分钟",
+  "crop.watermelon": "西瓜",
+  "crop.mango": "芒果",
+  "desktopOnly": "山谷要在电脑上打开哦。小游戏机里的小游戏手机也能玩。"
+}
