@@ -17,6 +17,7 @@
   <tileset firstgid="929" source="assets/objects.tsx" />
   <tileset firstgid="955" source="assets/collision_-_terrain.tsx" />
   <tileset firstgid="956" source="../lulu_home/lulu_objects.tsx" />
+  <tileset firstgid="1100" source="assets/lu_home.tsx" />
   <layer id="1" name="Grass" width="48" height="32" x="0" y="0" opacity="1" visible="1">
     <data encoding="csv">
 1,2,3,4,5,4,4,5,5,5,2,6,3,3,3,4,7,1,1,2,3,2,1,1,4,6,1,5,3,3,4,6,2,5,3,4,5,4,7,7,4,4,7,5,6,7,6,7,
@@ -589,7 +590,7 @@
         <property name="sortY" type="bool" value="true" />
       </properties>
     </object>
-    <object id="91" name="tent" gid="1013" x="128" y="144" width="56" height="46">
+    <object id="91" name="lu_home" gid="1100" x="80" y="144" width="96" height="80">
       <properties>
         <property name="home" value="tent" />
       </properties>
@@ -853,7 +854,7 @@
         <property name="objectId" type="int" value="85" />
       </properties>
     </object>
-    <object id="94" name="tent footprint" type="block" x="106" y="130" width="44" height="14">
+    <object id="94" name="lu_home footprint" type="block" x="90" y="114" width="76" height="30">
       <properties>
         <property name="home" value="tent" />
       </properties>
@@ -890,7 +891,7 @@
         <property name="owner" value="both" />
       </properties>
     </object>
-    <object id="97" name="door_home" type="door" x="120" y="144" width="16" height="6">
+    <object id="97" name="door_home" type="door" x="116" y="144" width="24" height="16">
       <properties>
         <property name="home" value="tent,house" />
       </properties>
@@ -900,7 +901,7 @@
         <property name="home" value="cottage" />
       </properties>
     </object>
-    <object id="99" name="door_out" type="spawn" x="128" y="162">
+    <object id="99" name="door_out" type="spawn" x="128" y="164">
       <properties>
         <property name="home" value="tent,house" />
       </properties>
