@@ -30,6 +30,30 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      # The Godot demo: the engine and its web export template are cached between runs.
+      - uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-4.7.1-web
+      - name: Install Godot
+        run: |
+          if [ ! -x ~/godot/godot ]; then
+            mkdir -p ~/godot/templates && cd ~/godot
+            url=https://github.com/godotengine/godot/releases/download/4.7.1-stable
+            curl -sL -o g.zip $url/Godot_v4.7.1-stable_linux.x86_64.zip
+            unzip -q g.zip && mv Godot_v4.7.1-stable_linux.x86_64 godot && rm g.zip
+            curl -sL -o t.tpz $url/Godot_v4.7.1-stable_export_templates.tpz
+            unzip -qj t.tpz templates/web_nothreads_release.zip templates/version.txt -d templates && rm t.tpz
+          fi
+          mkdir -p ~/.local/share/godot/export_templates/4.7.1.stable
+          cp ~/godot/templates/* ~/.local/share/godot/export_templates/4.7.1.stable/
+      - name: Test and export the Godot demo
+        working-directory: godot
+        run: |
+          ~/godot/godot --headless --path . --import
+          ~/godot/godot --headless --path . -s tests/run.gd
+          mkdir -p build/web
+          ~/godot/godot --headless --path . --export-release Web build/web/index.html
       - name: Assemble site
         run: |
           mkdir -p ../_site
@@ -37,6 +61,7 @@ jobs:
           cp -r ../minigames ../_site/
           cp -r ../arcade ../_site/
           cp -r dist ../_site/valley
+          cp -r ../godot/build/web ../_site/godot
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
