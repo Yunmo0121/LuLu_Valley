@@ -23,6 +23,8 @@ let muted = readMuted();
 let step = 0;
 let nextAt = 0;
 let lastStep = 0;
+let raining = false;
+let rain: GainNode | undefined;
 
 function readMuted(): boolean {
   try {
@@ -51,6 +53,7 @@ export function startSoundOnFirstInput(): void {
     effects.gain.value = 0.3;
     effects.connect(master);
     nextAt = ctx.currentTime + 0.1;
+    rain = rainLoop();
     window.setInterval(schedule, 100);
   };
   window.addEventListener('pointerdown', start);
@@ -58,6 +61,30 @@ export function startSoundOnFirstInput(): void {
 }
 
 export const isMuted = () => muted;
+
+export function setRain(on: boolean): void {
+  raining = on;
+  if (ctx && rain) rain.gain.setTargetAtTime(on ? 0.16 : 0, ctx.currentTime, 0.8);
+}
+
+// Two seconds of soft noise, looped and low-passed, sounds like steady rain on grass.
+function rainLoop(): GainNode {
+  const c = ctx!;
+  const buf = c.createBuffer(1, c.sampleRate * 2, c.sampleRate);
+  const data = buf.getChannelData(0);
+  for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+  const src = c.createBufferSource();
+  src.buffer = buf;
+  src.loop = true;
+  const low = c.createBiquadFilter();
+  low.type = 'lowpass';
+  low.frequency.value = 1400;
+  const gain = c.createGain();
+  gain.gain.value = raining ? 0.16 : 0;
+  src.connect(low).connect(gain).connect(master);
+  src.start();
+  return gain;
+}
 
 export function toggleMute(): boolean {
   muted = !muted;

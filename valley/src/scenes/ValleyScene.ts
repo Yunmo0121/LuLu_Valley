@@ -15,6 +15,9 @@ import type { Look } from '../look/types';
 import { addOutdoor, celebrate } from './ambient';
 import { play } from '../sound';
 import { addDaylight } from './light';
+import { addWeather } from './weather';
+import { hourOf } from '../logic/daylight';
+import { weatherAt } from '../logic/weather';
 import { players, WalkScene } from './WalkScene';
 
 const crops: Record<string, Crop> = cropData;
@@ -47,10 +50,15 @@ export class ValleyScene extends WalkScene {
     this.drawPlots();
     this.startWorld(this.spot(this.entry === 'door' ? 'door_out' : `spawn_${this.active}`), NO_SHADOW);
     addOutdoor(this, this.map, this.look);
-    addDaylight(this, this.map, this.registry.get('hour'));
+    const pinned: number | undefined = this.registry.get('hour');
+    const hour = () => pinned ?? hourOf(new Date());
+    const weather = this.registry.get('weather') ?? weatherAt(new Date(), hour());
+    addDaylight(this, this.map, weather, pinned);
+    addWeather(this, this.map, weather, hour);
 
     const cam = this.cameras.main;
     cam.postFX.addVignette(0.5, 0.5, 0.9, this.look.vignette);
+    cam.setPostPipeline('Grade');
     cam.setBounds(0, 0, this.map.width * this.map.tileWidth, this.map.height * this.map.tileHeight).setRoundPixels(true);
     cam.setZoom(this.zoom);
     this.follow();
