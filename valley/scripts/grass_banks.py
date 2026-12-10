@@ -10,7 +10,6 @@ from PIL import Image
 
 PATH = Path(__file__).resolve().parents[2] / "maps/valley/assets/cliffs.png"
 
-# The flat grass on top of the banks, left as it is.
 TOP = {(173, 201, 120), (186, 212, 133), (160, 193, 110), (178, 206, 126)}
 
 LIP = [(196, 222, 140), (166, 208, 113)]
@@ -33,7 +32,6 @@ def shade(x, depth, length):
         return BASE
     t = (depth - len(LIP)) / max(1, length - len(LIP) - 1) * (len(FACE) - 1)
     i = min(int(t), len(FACE) - 2)
-    # Ordered dithering between neighbouring shades keeps the ramp pixel-crisp.
     return FACE[i + 1] if (t - i) * 16 > BAYER[depth % 4][x % 4] else FACE[i]
 
 
@@ -54,7 +52,7 @@ def main():
             length = y - top
             for d in range(length):
                 px[x, top + d] = (*shade(x, d, length), 255)
-            # A few grass blades on taller faces, so the bank doesn't read as a flat band.
+            # a few blades on the taller faces
             for d in range(len(LIP) + 1, length - 2):
                 if noise(x, top + d) < 2:
                     px[x, top + d] = (*BLADE, 255)

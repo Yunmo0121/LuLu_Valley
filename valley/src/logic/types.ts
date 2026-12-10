@@ -5,7 +5,6 @@ export type PlayerId = 'li' | 'ye';
 export interface Player {
   id: PlayerId;
   name: string;
-  // Each player grows the other's favourite food; the harvest goes to the partner.
   crop: string;
   partner: PlayerId;
 }

@@ -6,7 +6,7 @@ export interface Poses {
   front: string;
   back: string;
   side: string;
-  // Which way the side art looks, so the other way is drawn mirrored.
+  // mirrored for the other direction
   sideFaces: 'left' | 'right';
   walk: string[];
   walkFaces: 'left' | 'right';
@@ -15,11 +15,10 @@ export interface Poses {
 export interface Pose {
   key: string;
   flip: boolean;
-  // Lift off the ground in art pixels: a little hop while walking, a slow breath while standing.
+  // art px: hop while walking, breathe while standing
   lift: number;
 }
 
-// Mostly-sideways movement faces sideways; otherwise up or down. Standing still keeps the last facing.
 export function facingFrom(dx: number, dy: number, last: Facing): Facing {
   if (!dx && !dy) return last;
   if (Math.abs(dx) > Math.abs(dy) * 1.2) return dx < 0 ? 'left' : 'right';
@@ -37,14 +36,13 @@ export function poseFor(p: Poses, facing: Facing, moving: boolean, seconds: numb
   return { key, flip, lift };
 }
 
-// Ease the velocity towards where the player wants to go, so starting and
-// stopping take a moment instead of snapping. `rate` is how quickly, per second.
+// rate is per second
 export function approach(v: { x: number; y: number }, target: { x: number; y: number }, rate: number, dt: number) {
   const k = Math.min(1, rate * dt);
   return { x: v.x + (target.x - v.x) * k, y: v.y + (target.y - v.y) * k };
 }
 
-// The spot `gap` tiles back along the leader's trail (newest point last), where a follower should be.
+// point `gap` tiles back along the trail (newest last)
 export function behind(trail: Tile[], gap: number): Tile | undefined {
   let left = gap;
   for (let i = trail.length - 1; i > 0; i--) {

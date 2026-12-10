@@ -1,16 +1,15 @@
 import type { Tile } from './grid';
 import type { ValleyMap } from './tmx';
 
-// Things you can walk over or that are just scenery on the ground.
 const WALK_THROUGH = ['bridge', 'dock', 'picnic', 'lily', 'flowers', 'rug', 'door_mat', 'smoke'];
-// These have hand-drawn Logic "block" areas instead, so the doorway in front stays open.
+// hand-drawn block areas instead (keeps the doorway open)
 const OWN_FOOTPRINT = ['tent', 'house', 'greenhouse', 'bed', 'stairs'];
 
 type Rect = { x: number; y: number; width: number; height: number };
 
 const inside = (r: Rect, x: number, y: number) => x >= r.x && x < r.x + r.width && y >= r.y && y < r.y + r.height;
 
-// Even-odd rule: a point is inside if a ray from it crosses the outline an odd number of times.
+// even-odd rule
 function inPolygon(points: { x: number; y: number }[], x: number, y: number): boolean {
   let hit = false;
   for (let i = 0, j = points.length - 1; i < points.length; j = i++) {
@@ -23,8 +22,7 @@ function inPolygon(points: { x: number; y: number }[], x: number, y: number): bo
 
 const solidCache = new WeakMap<ValleyMap, Rect[]>();
 
-// Each standing object blocks a strip of ground under its base, and Logic
-// "block" areas mark footprints drawn by hand. Worked out once per map.
+// block areas + a thin strip under each object's base
 function solids(map: ValleyMap): Rect[] {
   let rects = solidCache.get(map);
   if (rects) return rects;
@@ -45,7 +43,7 @@ export function blocked(map: ValleyMap, { tx, ty }: Tile): boolean {
   const px = tx * map.tileWidth;
   const py = ty * map.tileHeight;
   if (map.areas.some((a) => a.type === 'walkable' && inside(a, px, py))) return false;
-  // Rooms drawn as one picture mark where feet may go with an outline instead of tiles.
+  // painted rooms use a walkable polygon
   const bounds = map.areas.filter((a) => a.type === 'WalkableBoundary');
   if (bounds.length && !bounds.some((a) => inPolygon(a.points!, px, py))) return true;
   if (solids(map).some((r) => inside(r, px, py))) return true;
@@ -54,7 +52,6 @@ export function blocked(map: ValleyMap, { tx, ty }: Tile): boolean {
 
 const wallCache = new WeakMap<ValleyMap, boolean[]>();
 
-// Any non-empty cell in a "Collision" tile layer is a wall.
 function walls(map: ValleyMap): boolean[] {
   let cells = wallCache.get(map);
   if (!cells) {
@@ -65,8 +62,7 @@ function walls(map: ValleyMap): boolean[] {
   return cells;
 }
 
-// Slide along an edge instead of stopping dead, so walking diagonally into
-// the river bank still moves you along it.
+// slide along walls
 export function move(map: ValleyMap, from: Tile, d: Tile): Tile {
   const both = { tx: from.tx + d.tx, ty: from.ty + d.ty };
   if (!blocked(map, both)) return both;
@@ -82,8 +78,7 @@ const STEPS = [
   [1, 1], [1, -1], [-1, 1], [-1, -1],
 ] as const;
 
-// Paths are searched on a fine grid of 4 game pixels, so they fit through the
-// narrow gaps between furniture rather than only whole tiles.
+// 4px grid so paths fit between furniture
 const CELL = 4;
 
 export function findPath(map: ValleyMap, from: Tile, to: Tile): Tile[] {
@@ -108,7 +103,7 @@ export function findPath(map: ValleyMap, from: Tile, to: Tile): Tile[] {
     const r = Math.floor(queue[i] / cols);
     for (const [dc, dr] of STEPS) {
       const n = id(c + dc, r + dr);
-      // No corner cutting: a diagonal needs both side cells free too.
+      // no corner cutting
       if (prev.has(n) || !free(c + dc, r + dr) || !free(c + dc, r) || !free(c, r + dr)) continue;
       prev.set(n, queue[i]);
       queue.push(n);
@@ -122,7 +117,6 @@ export function findPath(map: ValleyMap, from: Tile, to: Tile): Tile[] {
   return straighten(map, from, cells);
 }
 
-// Can the feet walk in a straight line from a to b? Checked every 2 game pixels.
 export function clearLine(map: ValleyMap, a: Tile, b: Tile): boolean {
   const steps = Math.ceil(Math.hypot((b.tx - a.tx) * map.tileWidth, (b.ty - a.ty) * map.tileHeight) / 2);
   for (let i = 1; i <= steps; i++) {
@@ -132,8 +126,6 @@ export function clearLine(map: ValleyMap, a: Tile, b: Tile): boolean {
   return true;
 }
 
-// Grid paths zigzag; keep only the corners needed to get round things, so the
-// walk is a few straight legs.
 function straighten(map: ValleyMap, from: Tile, cells: Tile[]): Tile[] {
   const path: Tile[] = [];
   let at = from;

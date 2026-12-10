@@ -1,21 +1,22 @@
 import Phaser from 'phaser';
-import { darkness, hourOf, lightAt } from '../logic/daylight';
+import { darkness, hourOf, lightAt, mix } from '../logic/daylight';
+import type { Weather } from '../logic/weather';
 import type { ValleyMap } from '../map/tmx';
 
-// Where light spills out of a home at night, from its bottom-centre anchor, in game pixels.
+// window glow offsets from the object's anchor, game px
 const WINDOWS: Record<string, { x: number; y: number; size: number }[]> = {
   lu_home: [{ x: 0, y: -14, size: 30 }],
   cottage: [{ x: 0, y: -14, size: 26 }],
   house_home: [{ x: 0, y: -16, size: 30 }],
 };
 
-// The 噜家 room picture's lantern, in game pixels.
 const LANTERN = { x: 95, y: 20 };
 
 const ABOVE_ALL = 1e6;
 
-// Tints the whole valley by the real time of day. ?hour= in the address pins a time.
-export function addDaylight(scene: Phaser.Scene, map: ValleyMap, pinned?: number): void {
+const RAIN_LIGHT = 0x9ea8c8;
+
+export function addDaylight(scene: Phaser.Scene, map: ValleyMap, weather: Weather, pinned?: number): void {
   makeGlow(scene);
   const hour = () => pinned ?? hourOf(new Date());
   const shade = scene.add.rectangle(0, 0, 1, 1, 0xffffff).setOrigin(0).setDepth(ABOVE_ALL).setBlendMode(Phaser.BlendModes.MULTIPLY);
@@ -25,8 +26,8 @@ export function addDaylight(scene: Phaser.Scene, map: ValleyMap, pinned?: number
     const view = scene.cameras.main.worldView;
     shade.setPosition(view.x - 2, view.y - 2).setSize(view.width + 4, view.height + 4);
     const h = hour();
-    shade.fillColor = lightAt(h);
-    const dark = darkness(h);
+    shade.fillColor = weather === 'rain' ? mix(lightAt(h), RAIN_LIGHT, 0.45) : lightAt(h);
+    const dark = Math.min(1, darkness(h) + (weather === 'rain' ? 0.3 : 0));
     for (const l of lamps) l.setAlpha(dark * (0.75 + Math.sin(scene.time.now / 400 + l.x) * 0.08));
     for (const f of flies) f.setVisible(dark > 0.5);
   };
@@ -51,7 +52,6 @@ function homeLamps(scene: Phaser.Scene, map: ValleyMap) {
   return lamps;
 }
 
-// Little lights drifting over the grass after dark.
 function fireflies(scene: Phaser.Scene, map: ValleyMap) {
   const w = map.width * map.tileWidth;
   const h = map.height * map.tileHeight;
@@ -79,8 +79,6 @@ function fireflies(scene: Phaser.Scene, map: ValleyMap) {
   return flies;
 }
 
-// Inside 噜家: the lantern glows and flickers, a warm halo sits behind the room,
-// and specks of dust drift through the light.
 export function addRoomLight(scene: Phaser.Scene, map: ValleyMap): void {
   if (!map.pictures.length) return;
   makeGlow(scene);
@@ -123,7 +121,7 @@ export function addRoomLight(scene: Phaser.Scene, map: ValleyMap): void {
   }
 }
 
-function makeGlow(scene: Phaser.Scene) {
+export function makeGlow(scene: Phaser.Scene) {
   if (scene.textures.exists('glow')) return;
   const size = 64;
   const tex = scene.textures.createCanvas('glow', size, size)!;

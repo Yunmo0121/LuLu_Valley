@@ -10,7 +10,7 @@ export interface Point {
   y: number;
 }
 
-// Tile coordinates are fractional: (2.5, 3.5) is the middle of tile (2, 3).
+// fractional: (2.5, 3.5) is the middle of tile (2, 3)
 export interface Tile {
   tx: number;
   ty: number;

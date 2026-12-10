@@ -16,14 +16,11 @@ import { approach, behind, facingFrom, poseFor, type Facing } from '../logic/mot
 import { CROP_FRAME, POSES, sprites } from '../sprites';
 
 export const players = playerData as Player[];
-// Walking speed in tiles per second, so it feels the same on maps with different tile sizes.
+// tiles/sec
 const WALK = 3.4;
 const TRIGGERS = ['door', 'exit', 'stairs'];
-// Shared across scenes, like the textures they describe.
 const pads = new Map<string, number>();
 
-// Everything the outdoor valley and the rooms share: two capybaras who walk by
-// keyboard or click, standing objects sorted by depth, and the HUD.
 export abstract class WalkScene extends Phaser.Scene {
   protected map!: ValleyMap;
   protected pos = {} as Record<PlayerId, Tile>;
@@ -72,12 +69,11 @@ export abstract class WalkScene extends Phaser.Scene {
     }
   }
 
-  // The active capybara stands on `spot`; the other one waits just beside.
   protected startWorld(spot: Tile, noShadow: string[]) {
     this.leaving = false;
     this.following = false;
     this.route = [];
-    // Characters are drawn for 32px tiles; maps with smaller tiles show them smaller.
+    // sprites are drawn for 32px tiles
     this.actorScale = this.map.tileWidth / 32;
     if (!this.textures.exists('tap-ring')) {
       const g = this.add.graphics().lineStyle(2, 0xfffaf0, 1).strokeEllipse(13, 7, 22, 10);
@@ -126,8 +122,6 @@ export abstract class WalkScene extends Phaser.Scene {
     for (const p of players) this.placeActor(p.id);
   }
 
-  // Keys or the clicked route say where to head; the velocity eases towards that,
-  // so the capybara starts and stops softly.
   private steer(dt: number) {
     const k = this.keys;
     const kx = Number(k.right.isDown) - Number(k.left.isDown);
@@ -143,7 +137,7 @@ export abstract class WalkScene extends Phaser.Scene {
       const to = toScreen(this.map, this.route[0]);
       const dist = Math.hypot(to.x - from.x, to.y - from.y);
       const last = this.route.length === 1;
-      // Slow down over the last few pixels so the stop lands on the spot instead of overshooting.
+      // ease into the last waypoint
       const pace = last ? Math.min(speed, dist * 8) : speed;
       if (dist < 0.5 || dist < pace * dt) {
         this.walk(to.x - from.x, to.y - from.y);
@@ -174,8 +168,7 @@ export abstract class WalkScene extends Phaser.Scene {
     return players.find((p) => p.id !== this.active)!.id;
   }
 
-  // The other capybara walks the leader's trail a step behind. It only sets off once
-  // the leader is clearly away, so a leader passing close by doesn't drag it around.
+  // partner waits till the leader is properly away, otherwise it jitters
   private followLeader(dt: number) {
     const lead = this.pos[this.active];
     const last = this.trail[this.trail.length - 1];
@@ -207,7 +200,6 @@ export abstract class WalkScene extends Phaser.Scene {
     if (this.route.length) this.mark(tile);
   }
 
-  // A small ring where the player clicked, fading out, so they see the click landed.
   private mark(tile: Tile) {
     const p = toScreen(this.map, tile);
     play('tap');
@@ -217,7 +209,6 @@ export abstract class WalkScene extends Phaser.Scene {
 
   protected onArea(_area: Area) {}
 
-  // Fade out, then hand over to another scene.
   protected leave(key: string, data: object) {
     this.leaving = true;
     play('door');
@@ -237,7 +228,6 @@ export abstract class WalkScene extends Phaser.Scene {
     });
   }
 
-  // The camera drifts after the capybara rather than snapping to every step.
   protected follow() {
     this.following = true;
     this.cameras.main.startFollow(this.actors[this.active], true, 0.12, 0.12);
@@ -284,7 +274,7 @@ export abstract class WalkScene extends Phaser.Scene {
   private placeActor(id: PlayerId) {
     const p = toScreen(this.map, this.pos[id]);
     const pose = poseFor(POSES[id], this.facing[id], this.moving[id], this.clock + (id === 'ye' ? 0.37 : 0));
-    // +0.5 keeps a character in front of a crop on the tile it stands on.
+    // +0.5: stay in front of the crop on the same tile
     this.actors[id]
       .setTexture(pose.key)
       .setFlipX(pose.flip)
@@ -293,7 +283,7 @@ export abstract class WalkScene extends Phaser.Scene {
     this.shadows[id].setPosition(p.x, p.y - 2 * this.actorScale);
   }
 
-  // How many transparent rows sit under an image's art, so shadows land at the object's real base.
+  // transparent rows under the art, for placing shadows
   private padOf(key: string): number {
     if (!pads.has(key)) {
       const src = this.textures.get(key).getSourceImage() as HTMLImageElement;
@@ -315,13 +305,12 @@ export abstract class WalkScene extends Phaser.Scene {
   }
 
   private drawObjects(noShadow: string[]) {
-    // Decor lies flat on the ground or the wall, so it always stays under characters.
     for (const [list, flat] of [[this.map.decor, true], [this.map.objects, false]] as const) {
       for (const o of list) {
         const key = this.map.tiles.get(o.gid)!.image!;
         const pad = this.padOf(key);
         const img = this.add.image(o.x, o.y, key).setOrigin(0.5, 1);
-        // Occluders cut from a room picture sort by the line the artist marked, not their image bottom.
+        // occluders sort by the artist's line, not the image bottom
         const sortY = o.props.sortY ? Number(o.props.sortY) / this.map.scale : o.y;
         img.setDisplaySize(o.width, o.height).setDepth(flat ? -1 : sortY);
         const shaded = !flat && !o.props.overlayOnly && !noShadow.some((n) => o.name.startsWith(n));
@@ -331,8 +320,7 @@ export abstract class WalkScene extends Phaser.Scene {
     }
   }
 
-  // Image layers are shown at their full art resolution: scaled down into game
-  // pixels here, then back up by the camera zoom, so no detail is lost.
+  // full art resolution: scaled down here, back up by the camera
   private drawPictures() {
     for (const p of this.map.pictures) {
       const key = p.image.slice(p.image.lastIndexOf('/') + 1);
@@ -340,12 +328,10 @@ export abstract class WalkScene extends Phaser.Scene {
     }
   }
 
-  // The camera zoom that shows the map's game pixels at a whole-number size on screen.
   protected get zoom(): number {
     return 64 / this.map.tileWidth;
   }
 
-  // Tiled tile animations, such as the windmill sails and chimney smoke.
   private animate(img: Phaser.GameObjects.Image, gid: number) {
     const anim = this.map.anims.get(gid);
     if (!anim) return;
@@ -354,7 +340,7 @@ export abstract class WalkScene extends Phaser.Scene {
     this.time.addEvent({ delay: anim.ms, loop: true, callback: () => img.setTexture(keys[(frame = (frame + 1) % keys.length)]) });
   }
 
-  // Painting is slow-ish, so each map is painted once and reused on later visits.
+  // painting is slow, cache per map
   protected paint(key: string, make: () => Painting) {
     if (!this.textures.exists(key)) {
       const { width, height, pixels } = make();

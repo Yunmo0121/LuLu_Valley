@@ -4,8 +4,6 @@ import type { Look } from '../look/types';
 import { toScreen } from '../map/grid';
 import type { ValleyMap } from '../map/tmx';
 
-// Small moving things that make the valley feel alive. None of it affects
-// gameplay, so it lives apart from the scenes' logic.
 export function addOutdoor(scene: Phaser.Scene, map: ValleyMap, look: Look): void {
   makeTextures(scene, look);
   sparkles(scene, map);
@@ -21,22 +19,19 @@ export function addIndoor(scene: Phaser.Scene, map: ValleyMap): void {
   fire(scene, map);
 }
 
-// Offsets from an object's bottom-centre anchor to a spot on its drawing,
-// matching the art made by draw_objects.py.
-// In the art's own pixels; scaled with the object when it is drawn smaller.
+// art px from the bottom-centre anchor (see draw_objects.py)
 const CHIMNEYS: Record<string, { x: number; y: number; width: number }> = {
   house_home: { x: 57, y: -276, width: 223 },
 };
 const HEARTH = { y: -16 };
 
-// Per-frame effects must stop with their scene, or a restarted scene would keep
-// driving objects that no longer exist.
+// unhook on shutdown or a restarted scene keeps driving dead objects
 function onUpdate(scene: Phaser.Scene, fn: (time: number) => void) {
   scene.events.on('update', fn);
   scene.events.once('shutdown', () => scene.events.off('update', fn));
 }
 
-// Effects are drawn for 32px tiles; smaller-tiled maps shrink them to match.
+// effects are sized for 32px tiles
 const size = (map: ValleyMap) => map.tileWidth / 32;
 
 const named = (map: ValleyMap, name: string) => map.objects.filter((o) => o.name === name);
@@ -78,7 +73,6 @@ function ducks(scene: Phaser.Scene, map: ValleyMap) {
 }
 
 
-// Little puffs kicked up behind the walking capybara, every few pixels rather than every frame.
 function dust(scene: Phaser.Scene) {
   let last = { x: 0, y: 0 };
   const kick = (at: { x: number; y: number }, scale: number) => {
@@ -102,7 +96,6 @@ function dust(scene: Phaser.Scene) {
   scene.events.once('shutdown', () => scene.events.off('step', kick));
 }
 
-// A little burst of sparkles and a word floating up from a plot, for planting and harvesting.
 export function celebrate(scene: Phaser.Scene, at: { x: number; y: number }, text: string, zoom: number): void {
   for (let i = 0; i < 8; i++) {
     const angle = (i / 8) * Math.PI * 2;
@@ -117,7 +110,7 @@ export function celebrate(scene: Phaser.Scene, at: { x: number; y: number }, tex
       onComplete: () => s.destroy(),
     });
   }
-  // Drawn large and scaled down by the zoom, so the text lands on screen at its natural size.
+  // big text scaled down by the zoom = crisp on screen
   const label = scene.add
     .text(at.x, at.y - 6, text, {
       fontFamily: '"LXGW WenKai Screen", serif',
@@ -150,7 +143,6 @@ function makeTextures(scene: Phaser.Scene, look: Look) {
   }
   g.destroy();
 
-  // A dithered blob reads as a soft shadow while staying pixel-crisp.
   const w = 220;
   const h = 110;
   const tex = scene.textures.createCanvas('cloud', w, h)!;

@@ -15,10 +15,13 @@ import type { Look } from '../look/types';
 import { addOutdoor, celebrate } from './ambient';
 import { play } from '../sound';
 import { addDaylight } from './light';
+import { addWeather } from './weather';
+import { hourOf } from '../logic/daylight';
+import { weatherAt } from '../logic/weather';
 import { players, WalkScene } from './WalkScene';
 
 const crops: Record<string, Crop> = cropData;
-// Things that sit flush on the ground or the water and would look odd with a blob under them.
+// no blob shadow under these
 const NO_SHADOW = ['lu_home', 'house', 'cottage', 'windmill', 'smoke', 'fence', 'sign'];
 
 export class ValleyScene extends WalkScene {
@@ -47,10 +50,15 @@ export class ValleyScene extends WalkScene {
     this.drawPlots();
     this.startWorld(this.spot(this.entry === 'door' ? 'door_out' : `spawn_${this.active}`), NO_SHADOW);
     addOutdoor(this, this.map, this.look);
-    addDaylight(this, this.map, this.registry.get('hour'));
+    const pinned: number | undefined = this.registry.get('hour');
+    const hour = () => pinned ?? hourOf(new Date());
+    const weather = this.registry.get('weather') ?? weatherAt(new Date(), hour());
+    addDaylight(this, this.map, weather, pinned);
+    addWeather(this, this.map, weather, hour);
 
     const cam = this.cameras.main;
     cam.postFX.addVignette(0.5, 0.5, 0.9, this.look.vignette);
+    cam.setPostPipeline('Grade');
     cam.setBounds(0, 0, this.map.width * this.map.tileWidth, this.map.height * this.map.tileHeight).setRoundPixels(true);
     cam.setZoom(this.zoom);
     this.follow();
@@ -110,8 +118,7 @@ export class ValleyScene extends WalkScene {
     super.refresh();
   }
 
-  // The Tiled tile layers (grass, banks, paths, water, bridge, soil) are drawn
-  // once into a single texture; only the collision layer stays hidden.
+  // bake the tile layers into one texture
   private drawTiles() {
     const key = 'valley-tiles';
     if (!this.textures.exists(key)) {

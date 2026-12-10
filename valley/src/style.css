@@ -130,3 +130,23 @@ button { font: inherit; color: inherit; }
     padding: 24px; text-align: center; font-size: 20px; background: var(--sky);
   }
 }
+
+/* The opening picture at the lake: the HUD waits until the valley. */
+#titleCard { display: none; }
+body.on-title #hud, body.on-title #corner, body.on-title #bag, body.on-title #help { display: none; }
+body.on-title #titleCard {
+  display: flex; flex-direction: column; align-items: center; position: fixed; z-index: 2;
+  left: 0; right: 0; top: 9vh; cursor: pointer; text-align: center;
+}
+#titleCard h1 {
+  margin: 0; font: 700 clamp(48px, 7vw, 88px)/1 "Pixelify Sans", sans-serif; color: var(--cream);
+  text-shadow: 4px 4px 0 #8a5a7a; letter-spacing: 2px;
+}
+#titleCard .sub { margin: 10px 0 0; font: clamp(24px, 2.6vw, 34px)/1 var(--title); color: var(--cream); text-shadow: 2px 2px 0 #8a5a7a; }
+#titleCard .go {
+  margin: 4vh 0 0; padding: 6px 18px; font: 18px/1.4 var(--title); color: var(--cream);
+  background: rgba(90, 58, 90, .45); border: 2px solid rgba(255, 247, 230, .7); border-radius: 999px;
+  animation: breathe 2.4s ease-in-out infinite;
+}
+@keyframes breathe { 50% { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { #titleCard .go { animation: none; } }

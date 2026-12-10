@@ -13,8 +13,7 @@ export interface Painting {
 
 const rgb = (hex: string): Rgb => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) as Rgb;
 
-// Paints a room: the back wall seen face-on (beam, plaster, wainscot), plank
-// floor, and the thick edges of the side and front walls seen from above.
+// back wall face-on, plank floor, side/front wall tops from above
 export function paintRoom(map: ValleyMap, look: Look): Painting {
   const width = map.width * map.tileWidth;
   const height = map.height * map.tileHeight;
@@ -51,7 +50,6 @@ export function paintRoom(map: ValleyMap, look: Look): Painting {
     if (py % 8 === 7 || (px + offset) % 48 === 0) return c.floor[3];
     let tone = hash(plank, row) < 0.5 ? 1 : 0;
     if (valueNoise(px / 6, py / 2) > 0.8) tone = 2;
-    // A soft shadow along the foot of the back wall and the side walls.
     const nearWall = (kindAt(x, y - 1) === 'wall' && py % 32 < 6) || (kindAt(x - 1, y) === 'edge' && px % 32 < 4) || (kindAt(x + 1, y) === 'edge' && px % 32 > 27);
     if (nearWall && bayer(px, py) < 0.75) tone = 2;
     return c.floor[tone];

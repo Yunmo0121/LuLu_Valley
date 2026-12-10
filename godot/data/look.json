@@ -1,0 +1,30 @@
+{
+  "shadow": "#2f6a4c",
+  "vignette": 0.2,
+  "room": {
+    "floor": [
+      "#d9a26c",
+      "#c98d55",
+      "#b47a46",
+      "#8f5a33"
+    ],
+    "wall": [
+      "#fff4de",
+      "#f6e4c4",
+      "#e8cfa6"
+    ],
+    "wainscot": [
+      "#c98d55",
+      "#a56c3c"
+    ],
+    "beam": [
+      "#a8693f",
+      "#7f4f2b"
+    ],
+    "edge": [
+      "#6e4226",
+      "#4e2e1a"
+    ]
+  },
+  "indoorVignette": 0.35
+}

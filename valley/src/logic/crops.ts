@@ -4,8 +4,7 @@ export type Stage = 0 | 1 | 2 | 3;
 
 export const HOUR = 3_600_000;
 
-// Growth is derived from timestamps rather than ticked, so a plot is right
-// even after the game has been closed for days.
+// from timestamps, so it's right after days offline
 export function readyAt(crop: Crop, plot: Plot): number {
   if (plot.regrowFrom !== undefined) return plot.regrowFrom + crop.regrowHours! * HOUR;
   return plot.plantedAt + crop.growHours * HOUR;

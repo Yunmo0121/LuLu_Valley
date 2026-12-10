@@ -1,4 +1,4 @@
-// Self-hosted rather than from Google Fonts, which does not load in mainland China.
+// self-hosted: Google Fonts doesn't load in mainland China
 import '@fontsource/pixelify-sans/500.css';
 import '@fontsource/pixelify-sans/700.css';
 import '@fontsource/zcool-kuaile/400.css';

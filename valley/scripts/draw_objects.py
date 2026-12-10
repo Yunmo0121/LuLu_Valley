@@ -84,7 +84,7 @@ class Art:
         return img.size
 
 
-# ---------- foliage ----------
+# foliage
 
 LEAF = [hexc(c) for c in ("#d6f58a", "#a8e061", "#7cc653", "#57a64a", "#3d8344")]
 
@@ -129,7 +129,7 @@ def canopy(art, blobs, pal, seed):
             art.px(x, y, pal[tone])
 
 
-# ---------- buildings and props (front-facing, light from the top left) ----------
+# buildings and props, lit from the top left
 
 WALL = [hexc(c) for c in ("#fff6e2", "#f7e4c0", "#e6c99e", "#cfab82")]
 TIMBER = [hexc("#c08255"), hexc("#94603a")]
@@ -276,8 +276,6 @@ def cottage(name):
     return art.trim_save(name)
 
 
-
-
 def scarecrow(name):
     w, h = 46, 66
     art = Art(w, h)
@@ -328,7 +326,7 @@ def ducks():
         art.img.crop(art.img.getbbox()).save(OUT / f"{name}.png")
 
 
-# ---------- furniture (indoors, against a back wall seen from the front) ----------
+# furniture
 
 CURTAIN = [hexc("#fffaf2"), hexc("#f2e4d6"), hexc("#f6a06a")]
 PINK = [hexc("#ffc2d4"), hexc("#f59ab6"), hexc("#d97598"), hexc("#b85b7d")]
@@ -656,12 +654,6 @@ def wardrobe(name):
     art.rect(54, 98, 58, 106, WOOD[3])
     art.outline()
     return art.trim_save(name)
-
-
-
-
-
-
 
 
 def sync_tiled():

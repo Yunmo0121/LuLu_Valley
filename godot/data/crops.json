@@ -1,0 +1,4 @@
+{
+  "watermelon": { "growHours": 24 },
+  "mango": { "growHours": 24, "regrowHours": 12 }
+}
