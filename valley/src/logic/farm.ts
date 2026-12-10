@@ -4,7 +4,8 @@ import type { Grid } from '../map/grid';
 import type { Area } from '../map/tmx';
 
 export interface Farm {
-  owner: PlayerId;
+  // A shared farm belongs to both capybaras; either can plant there.
+  owner: PlayerId | 'both';
   x: number;
   y: number;
   width: number;
@@ -26,7 +27,7 @@ export function farmsFrom(areas: Area[], g: Grid): Farm[] {
   return areas
     .filter((a) => a.type === 'farm')
     .map((a) => ({
-      owner: a.props.owner as PlayerId,
+      owner: a.props.owner as PlayerId | 'both',
       x: a.x / g.tileWidth,
       y: a.y / g.tileHeight,
       width: a.width / g.tileWidth,
@@ -49,7 +50,7 @@ export function tapPlot(
 ): { state: FarmState; result: TapResult } {
   const farm = plotAt(farms, x, y);
   if (!farm) return { state, result: { kind: 'none' } };
-  if (farm.owner !== player.id) return { state, result: { kind: 'notYours', owner: farm.owner } };
+  if (farm.owner !== player.id && farm.owner !== 'both') return { state, result: { kind: 'notYours', owner: farm.owner } };
 
   const key = plotKey(x, y);
   const plot = state.plots[key];

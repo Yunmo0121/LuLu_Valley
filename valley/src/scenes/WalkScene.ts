@@ -4,19 +4,19 @@ import { drawHud } from '../hud';
 import { loadFarm, readWallet, saveKey, type Store } from '../logic/storage';
 import type { Home } from '../logic/home';
 import type { Player, PlayerId } from '../logic/types';
-import { grade } from '../look/grade';
-import type { Painting } from '../look/paint';
+import type { Painting } from '../look/room';
 import type { Look } from '../look/types';
 import { toScreen, toTile, toTileDelta, type Tile } from '../map/grid';
-import { objectImages } from '../map/maps';
+import { images } from '../map/maps';
 import type { Area, ValleyMap } from '../map/tmx';
 import { findPath, move } from '../map/walk';
 import { CROP_FRAME, sprites } from '../sprites';
 
 export const players = playerData as Player[];
-const WALK = 110;
+// Walking speed in tiles per second, so it feels the same on maps with different tile sizes.
+const WALK = 3.4;
 const TRIGGERS = ['door', 'exit', 'stairs'];
-// Shared across scenes, like the graded textures they describe.
+// Shared across scenes, like the textures they describe.
 const pads = new Map<string, number>();
 
 // Everything the outdoor valley and the rooms share: two capybaras who walk by
@@ -31,6 +31,8 @@ export abstract class WalkScene extends Phaser.Scene {
   private arrive?: () => void;
   private keys!: Phaser.Types.Input.Keyboard.CursorKeys;
   private leaving = false;
+  // How big the capybaras are drawn on this map; the valley's art uses smaller tiles than the rooms.
+  protected actorScale = 1;
 
   constructor(
     key: string,
@@ -50,7 +52,7 @@ export abstract class WalkScene extends Phaser.Scene {
   }
 
   preload() {
-    for (const [path, url] of Object.entries(objectImages)) {
+    for (const [path, url] of Object.entries(images)) {
       if (!this.textures.exists(path)) this.load.image(path, url);
     }
     for (const p of players) {
@@ -70,8 +72,8 @@ export abstract class WalkScene extends Phaser.Scene {
     for (const p of players) {
       const beside = { tx: spot.tx + 0.9, ty: spot.ty + 0.2 };
       this.pos[p.id] = p.id === this.active ? spot : beside;
-      this.shadows[p.id] = this.shadow(0, 0, 34);
-      this.actors[p.id] = this.add.image(0, 0, p.id).setOrigin(0.5, 1);
+      this.shadows[p.id] = this.shadow(0, 0, 34 * this.actorScale);
+      this.actors[p.id] = this.add.image(0, 0, p.id).setOrigin(0.5, 1).setScale(this.actorScale);
       this.placeActor(p.id);
     }
 
@@ -97,7 +99,7 @@ export abstract class WalkScene extends Phaser.Scene {
     const k = this.keys;
     const dx = Number(k.right.isDown) - Number(k.left.isDown);
     const dy = Number(k.down.isDown) - Number(k.up.isDown);
-    const step = WALK * (delta / 1000);
+    const step = WALK * this.map.tileWidth * (delta / 1000);
     if (dx || dy) {
       this.stop();
       const len = Math.hypot(dx, dy);
@@ -198,21 +200,18 @@ export abstract class WalkScene extends Phaser.Scene {
     this.shadows[id].setPosition(Math.round(p.x), Math.round(p.y - 2));
   }
 
-  // Returns the graded texture and how many transparent rows sit under the art,
-  // so shadows land at the object's real base.
-  private gradedTexture(key: string): { key: string; pad: number } {
-    const graded = `${key}#graded`;
-    if (!this.textures.exists(graded)) {
+  // How many transparent rows sit under an image's art, so shadows land at the object's real base.
+  private padOf(key: string): number {
+    if (!pads.has(key)) {
       const src = this.textures.get(key).getSourceImage() as HTMLImageElement;
-      const tex = this.textures.createCanvas(graded, src.width, src.height)!;
-      tex.context.drawImage(src, 0, 0);
-      const data = tex.context.getImageData(0, 0, src.width, src.height);
-      grade(data.data, this.look.objects);
-      tex.context.putImageData(data, 0, 0);
-      tex.refresh();
-      pads.set(graded, bottomPad(data));
+      const canvas = document.createElement('canvas');
+      canvas.width = src.width;
+      canvas.height = src.height;
+      const ctx = canvas.getContext('2d')!;
+      ctx.drawImage(src, 0, 0);
+      pads.set(key, bottomPad(ctx.getImageData(0, 0, src.width, src.height)));
     }
-    return { key: graded, pad: pads.get(graded)! };
+    return pads.get(key)!;
   }
 
   protected shadow(x: number, y: number, width: number): Phaser.GameObjects.Ellipse {
@@ -226,12 +225,23 @@ export abstract class WalkScene extends Phaser.Scene {
     // Decor lies flat on the ground or the wall, so it always stays under characters.
     for (const [list, flat] of [[this.map.decor, true], [this.map.objects, false]] as const) {
       for (const o of list) {
-        const { key, pad } = this.gradedTexture(this.map.tiles.get(o.gid)!.image!);
+        const key = this.map.tiles.get(o.gid)!.image!;
+        const pad = this.padOf(key);
         const img = this.add.image(o.x, o.y, key).setOrigin(0.5, 1);
         img.setDisplaySize(o.width, o.height).setDepth(flat ? -1 : o.y);
-        if (!flat && !noShadow.some((n) => o.name.startsWith(n))) this.shadow(o.x, o.y - pad - 1, o.width * 0.6);
+        if (!flat && !noShadow.some((n) => o.name.startsWith(n))) this.shadow(o.x, o.y - pad * (o.height / img.height) - 1, o.width * 0.6);
+        this.animate(img, o.gid);
       }
     }
+  }
+
+  // Tiled tile animations, such as the windmill sails and chimney smoke.
+  private animate(img: Phaser.GameObjects.Image, gid: number) {
+    const anim = this.map.anims.get(gid);
+    if (!anim) return;
+    const keys = anim.frames.map((f) => this.map.tiles.get(f)!.image!);
+    let frame = 0;
+    this.time.addEvent({ delay: anim.ms, loop: true, callback: () => img.setTexture(keys[(frame = (frame + 1) % keys.length)]) });
   }
 
   // Painting is slow-ish, so each map is painted once and reused on later visits.

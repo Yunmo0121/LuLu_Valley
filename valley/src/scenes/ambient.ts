@@ -12,10 +12,8 @@ export function addOutdoor(scene: Phaser.Scene, map: ValleyMap, look: Look): voi
   petals(scene, map);
   butterflies(scene, map);
   clouds(scene, map);
-  windmills(scene, map);
   smoke(scene, map);
   ducks(scene, map);
-  foam(scene, map);
 }
 
 export function addIndoor(scene: Phaser.Scene, map: ValleyMap): void {
@@ -24,10 +22,9 @@ export function addIndoor(scene: Phaser.Scene, map: ValleyMap): void {
 
 // Offsets from an object's bottom-centre anchor to a spot on its drawing,
 // matching the art made by draw_objects.py.
-const HUB = { x: -1, y: -104 };
-const CHIMNEYS: Record<string, { x: number; y: number }> = {
-  house_home: { x: 57, y: -276 },
-  house_small: { x: 57, y: -206 },
+// In the art's own pixels; scaled with the object when it is drawn smaller.
+const CHIMNEYS: Record<string, { x: number; y: number; width: number }> = {
+  house_home: { x: 57, y: -276, width: 223 },
 };
 const HEARTH = { y: -16 };
 
@@ -38,20 +35,18 @@ function onUpdate(scene: Phaser.Scene, fn: (time: number) => void) {
   scene.events.once('shutdown', () => scene.events.off('update', fn));
 }
 
+// Effects are drawn for 32px tiles; smaller-tiled maps shrink them to match.
+const size = (map: ValleyMap) => map.tileWidth / 32;
+
 const named = (map: ValleyMap, name: string) => map.objects.filter((o) => o.name === name);
 
-function windmills(scene: Phaser.Scene, map: ValleyMap) {
-  for (const o of named(map, 'windmill')) {
-    const blades = scene.add.image(o.x + HUB.x, o.y + HUB.y, 'objects/windmill_blades.png').setDepth(o.y + 0.1);
-    scene.tweens.add({ targets: blades, angle: 360, duration: 9000, repeat: -1 });
-  }
-}
 
 function smoke(scene: Phaser.Scene, map: ValleyMap) {
   for (const o of map.objects.filter((o) => CHIMNEYS[o.name])) {
     const chimney = CHIMNEYS[o.name];
+    const k = o.width / chimney.width;
     scene.add
-      .particles(o.x + chimney.x, o.y + chimney.y, 'puff', {
+      .particles(o.x + chimney.x * k, o.y + chimney.y * k, 'puff', {
         lifespan: 3200,
         speedX: { min: 2, max: 8 },
         speedY: { min: -14, max: -9 },
@@ -73,29 +68,14 @@ function ducks(scene: Phaser.Scene, map: ValleyMap) {
     onUpdate(scene, (time: number) => {
       family.forEach((d, k) => {
         const t = time / 6000 - k * 0.09;
-        const x = spot.x + Math.cos(t) * 64;
-        const y = spot.y + Math.sin(t) * 22 + Math.sin(time / 300 + k) * 0.6;
-        d.setPosition(Math.round(x), Math.round(y)).setDepth(y).setFlipX(Math.sin(t) < 0);
+        const x = spot.x + Math.cos(t) * map.tileWidth * 2;
+        const y = spot.y + Math.sin(t) * map.tileHeight * 0.7 + Math.sin(time / 300 + k) * 0.6;
+        d.setPosition(x, y).setDepth(y).setFlipX(Math.sin(t) < 0).setScale(size(map));
       });
     });
   }
 }
 
-function foam(scene: Phaser.Scene, map: ValleyMap) {
-  for (const o of named(map, 'waterfall')) {
-    scene.add
-      .particles(o.x, o.y - 8, 'spark', {
-        x: { min: -o.width * 0.4, max: o.width * 0.4 },
-        lifespan: 700,
-        speedY: { min: -18, max: -6 },
-        speedX: { min: -10, max: 10 },
-        gravityY: 40,
-        alpha: { start: 1, end: 0 },
-        frequency: 60,
-      })
-      .setDepth(o.y + 1);
-  }
-}
 
 function makeTextures(scene: Phaser.Scene, look: Look) {
   if (scene.textures.exists('spark')) return;
@@ -135,8 +115,8 @@ function makeTextures(scene: Phaser.Scene, look: Look) {
 
 function waterPoints(map: ValleyMap) {
   const pts: { x: number; y: number }[] = [];
-  map.ground.forEach((gid, i) => {
-    if (map.tiles.get(gid)?.collides) pts.push(toScreen(map, { tx: (i % map.width) + 0.5, ty: Math.floor(i / map.width) + 0.5 }));
+  map.layers.find((l) => l.name === 'Water')?.data.forEach((gid, i) => {
+    if (gid) pts.push(toScreen(map, { tx: (i % map.width) + 0.5, ty: Math.floor(i / map.width) + 0.5 }));
   });
   return pts;
 }
@@ -144,10 +124,11 @@ function waterPoints(map: ValleyMap) {
 function sparkles(scene: Phaser.Scene, map: ValleyMap) {
   const water = waterPoints(map);
   for (let i = 0; i < 36; i++) {
-    const s = scene.add.image(0, 0, 'spark').setDepth(-2).setAlpha(0);
+    const s = scene.add.image(0, 0, 'spark').setDepth(-2).setAlpha(0).setScale(size(map));
     const twinkle = () => {
       const p = Phaser.Utils.Array.GetRandom(water);
-      s.setPosition(Math.round(p.x + Phaser.Math.Between(-20, 20)), Math.round(p.y + Phaser.Math.Between(-8, 8)));
+      const jitter = map.tileWidth * 0.6;
+      s.setPosition(Math.round(p.x + Phaser.Math.Between(-jitter, jitter)), Math.round(p.y + Phaser.Math.Between(-jitter / 2, jitter / 2)));
       scene.tweens.add({ targets: s, alpha: 0.9, duration: 500, yoyo: true, delay: Phaser.Math.Between(0, 4000), onComplete: twinkle });
     };
     twinkle();
@@ -156,10 +137,11 @@ function sparkles(scene: Phaser.Scene, map: ValleyMap) {
 
 function petals(scene: Phaser.Scene, map: ValleyMap) {
   for (const o of map.objects) {
-    if (o.name !== 'tree_cherry' && o.name !== 'cherry_swing') continue;
+    if (o.name !== 'pink_tree') continue;
     const p = { x: o.x, y: o.y };
     scene.add
       .particles(p.x, p.y - o.height * 0.6, 'petal', {
+        scale: size(map),
         x: { min: -o.width * 0.35, max: o.width * 0.35 },
         y: { min: -10, max: 10 },
         lifespan: 5000,
@@ -175,11 +157,12 @@ function petals(scene: Phaser.Scene, map: ValleyMap) {
 function butterflies(scene: Phaser.Scene, map: ValleyMap) {
   for (let i = 0; i < 4; i++) {
     const home = toScreen(map, { tx: Phaser.Math.Between(6, map.width - 6), ty: Phaser.Math.Between(9, map.height - 4) });
-    const fly = scene.add.image(home.x, home.y, 'fly-open').setDepth(9999);
+    const fly = scene.add.image(home.x, home.y, 'fly-open').setDepth(9999).setScale(size(map));
     const phase = Math.random() * 10;
     onUpdate(scene, (time: number) => {
       const t = time / 1000 + phase;
-      fly.setPosition(Math.round(home.x + Math.sin(t * 0.4) * 60 + Math.sin(t * 1.7) * 8), Math.round(home.y - 30 + Math.cos(t * 0.5) * 30 + Math.sin(t * 3) * 4));
+      const k = size(map);
+      fly.setPosition(home.x + (Math.sin(t * 0.4) * 60 + Math.sin(t * 1.7) * 8) * k, home.y + (-30 + Math.cos(t * 0.5) * 30 + Math.sin(t * 3) * 4) * k);
       fly.setTexture(Math.floor(time / 140 + phase) % 2 ? 'fly-open' : 'fly-shut');
     });
   }
@@ -189,7 +172,7 @@ function clouds(scene: Phaser.Scene, map: ValleyMap) {
   const width = map.width * map.tileWidth;
   const height = map.height * map.tileHeight;
   for (let i = 0; i < 3; i++) {
-    const cloud = scene.add.image(0, 0, 'cloud').setAlpha(0.1).setDepth(9998);
+    const cloud = scene.add.image(0, 0, 'cloud').setAlpha(0.1).setDepth(9998).setScale(size(map));
     const drift = () => {
       const y = Phaser.Math.Between(0, height);
       cloud.setPosition(-200, y);

@@ -1,62 +1,6 @@
 {
-  "grass": [
-    "#dcf5a6",
-    "#c1ea8e",
-    "#a2da7c",
-    "#84c56c"
-  ],
-  "flowers": [
-    "#ffffff",
-    "#ffd84d",
-    "#ff9cc2",
-    "#ff8f9c"
-  ],
-  "water": [
-    "#f6fdff",
-    "#b7e6ff",
-    "#86cdf5",
-    "#62afe8"
-  ],
-  "sand": [
-    "#f8efcf",
-    "#e9dbb0"
-  ],
-  "soil": [
-    "#c98b5a",
-    "#a96b42",
-    "#83502f"
-  ],
-  "path": [
-    "#fbeed2",
-    "#f0ddb4",
-    "#d9c08f"
-  ],
-  "sky": [
-    "#b4e1ff",
-    "#e8f6ff"
-  ],
-  "mountains": [
-    "#dceef8",
-    "#9cc6e2",
-    "#7aa9cf"
-  ],
-  "treeline": [
-    "#97cf7c",
-    "#74b56a"
-  ],
   "shadow": "#2f6a4c",
-  "objects": {
-    "saturation": 1.05,
-    "brightness": 1.0,
-    "warmth": 2
-  },
   "vignette": 0.2,
-  "rock": [
-    "#e4d8e0",
-    "#c7b6c6",
-    "#a897aa",
-    "#867589"
-  ],
   "room": {
     "floor": [
       "#d9a26c",

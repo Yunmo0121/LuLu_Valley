@@ -1,7 +1,17 @@
 import type { ValleyMap } from '../map/tmx';
 import { bayer, hash, valueNoise } from './noise';
-import { rgb, type Painting, type Rgb } from './paint';
+
 import type { Look } from './types';
+
+type Rgb = [number, number, number];
+
+export interface Painting {
+  width: number;
+  height: number;
+  pixels: Uint8ClampedArray<ArrayBuffer>;
+}
+
+const rgb = (hex: string): Rgb => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) as Rgb;
 
 // Paints a room: the back wall seen face-on (beam, plaster, wainscot), plank
 // floor, and the thick edges of the side and front walls seen from above.

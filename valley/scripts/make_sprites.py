@@ -14,8 +14,8 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "valley" / "src" / "assets" / "sprites"
 
 CHAR_HEIGHT = 72
-CROP_SIZE = 48
-CROP_WIDTH = 40
+CROP_SIZE = 32
+CROP_WIDTH = 28
 
 
 def shrink(img: Image.Image, scale: float) -> Image.Image:

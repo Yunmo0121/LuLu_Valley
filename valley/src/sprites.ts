@@ -8,4 +8,4 @@ export const sprites = Object.fromEntries(
   Object.entries(files).map(([path, url]) => [path.split('/').pop()!.replace('.png', ''), url]),
 );
 
-export const CROP_FRAME = 48;
+export const CROP_FRAME = 32;
