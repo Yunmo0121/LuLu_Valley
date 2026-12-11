@@ -7,7 +7,7 @@ import { readWallet, type Store } from '../logic/storage';
 import type { Player, PlayerId } from '../logic/types';
 import { play } from '../sound';
 import {
-  BACK, BUTTONS, COIN_ICON, COIN_NUMBER, DESIGN, farmImages, GEM_ICON, GEM_NUMBER, HUD, MORE, NEXT,
+  BACK, BUTTONS, COIN_ICON, COIN_NUMBER, DESIGN, farmImages, GEM_ICON, GEM_NUMBER, MORE, NEXT,
   PILL_COLOR, PLOTS, PLUS, PREV, SEED_ORDER, SEED_SLOTS,
 } from '../farm/art';
 import {
@@ -90,7 +90,6 @@ export class FarmScene extends Phaser.Scene {
       this.patches.push(this.add.image(p.x, p.y, `farm:plot_${String(p.id).padStart(2, '0')}_original`).setOrigin(0));
       this.plants.push(this.add.container(0, 0));
     });
-    for (const u of HUD) this.add.image(u.x, u.y, `farm:${u.image.slice(u.image.lastIndexOf('/') + 1, -4)}`).setOrigin(0);
     this.drawOverlays();
 
     const cam = this.cameras.main;
@@ -138,9 +137,9 @@ export class FarmScene extends Phaser.Scene {
     g.fillStyle(PILL_COLOR, 1);
     for (const [x, y, w, h] of [COIN_NUMBER, GEM_NUMBER]) g.fillRoundedRect(x, y, w, h, 12);
     // the partner's pill gets a coin too, cut from the first pill
-    g.fillCircle(GEM_ICON[0] + GEM_ICON[2] / 2, GEM_ICON[1] + GEM_ICON[3] / 2, 27);
-    const coin = this.add.image(1121 + GEM_ICON[0] + 6 - COIN_ICON[0], 0, 'farm:ui_currency').setOrigin(0);
-    coin.setCrop(COIN_ICON[0] - 1121, COIN_ICON[1], COIN_ICON[2], COIN_ICON[3]);
+    g.fillCircle(GEM_ICON[0] + GEM_ICON[2] / 2, GEM_ICON[1] + GEM_ICON[3] / 2, 25);
+    const coin = this.add.image(GEM_ICON[0] + 4 - COIN_ICON[0], 0, 'farm:farm_base').setOrigin(0);
+    coin.setCrop(COIN_ICON[0], COIN_ICON[1], COIN_ICON[2], COIN_ICON[3]);
     const num = (x: number) =>
       this.add.text(x, COIN_NUMBER[1] + 21, '', { fontFamily: 'Pixelify Sans', fontStyle: '700', fontSize: '34px', color: '#4a2e1c' }).setOrigin(0.5);
     this.coinText = num(COIN_NUMBER[0] + COIN_NUMBER[2] / 2);
@@ -151,7 +150,7 @@ export class FarmScene extends Phaser.Scene {
           fontFamily: 'ZCOOL KuaiLe', fontSize: '21px', color: '#5a3a1e', backgroundColor: '#fff7e6', padding: { x: 10, y: 2 },
         })
         .setOrigin(0.5, 0);
-    this.names = [name(1255), name(1445)];
+    this.names = [name(1238), name(1446)];
     // Phaser draws text once: redo it when the web fonts arrive
     Promise.all(['700 34px "Pixelify Sans"', '21px "ZCOOL KuaiLe"'].map((f) => document.fonts.load(f, '噜农场0'))).then(() => {
       if (!this.sys.isActive()) return;

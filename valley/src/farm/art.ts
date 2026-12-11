@@ -1,4 +1,4 @@
-// The Lulu Farm picture and where things sit on it, in its own 1672×941 pixels.
+// The Farm picture and where things sit on it, in its own 1671×941 pixels.
 import manifest from '../../../maps/farm/farm_manifest.json';
 import type { CropId } from './logic';
 
@@ -16,45 +16,41 @@ export const iconUrl = (crop: CropId) => farmImages[`farm:icon_${crop}`];
 
 export const DESIGN = { width: manifest.width, height: manifest.height };
 export const PLOTS = manifest.plots;
-// drawn over the picture in the same order as the Tiled map
-export const HUD = manifest.ui;
 
 type Rect = [number, number, number, number];
-const hud = (name: string) => {
-  const u = HUD.find((h) => h.name === name)!;
-  return [u.x, u.y, u.width, u.height] as Rect;
+type UiName = keyof typeof manifest.ui;
+// the buttons are painted into the background; the manifest gives their boxes
+const ui = (name: UiName): Rect => {
+  const u = manifest.ui[name];
+  return [u.x, u.y, u.right - u.x, u.bottom - u.y];
 };
 
-// the HUD's buttons, from the Tiled map's "HUD hit areas"
 export const BUTTONS = {
-  seeds: hud('seeds'),
-  bag: hud('bag'),
-  tasks: hud('tasks'),
-  shop: hud('shop'),
-  settings: hud('settings'),
-  harvest: hud('harvest'),
-  till: hud('till'),
-  water: hud('water'),
+  seeds: ui('seeds'),
+  bag: ui('bag'),
+  tasks: ui('tasks'),
+  shop: ui('shop'),
+  settings: ui('settings'),
+  harvest: ui('harvest'),
+  till: ui('till'),
+  water: ui('water'),
 };
 
-// the seed bar, split into its buttons by looking at the picture
-export const SEED_SLOTS: Rect[] = [
-  [528, 808, 89, 83], [632, 808, 88, 83], [735, 808, 86, 83],
-  [833, 808, 89, 83], [934, 808, 89, 83], [1038, 808, 85, 83],
-];
+// the seed bar's six buttons, found by matching the seed_*.png slices against the picture
+export const SEED_SLOTS: Rect[] = [527, 628, 729, 831, 932, 1034].map((x) => [x, 810, 85, 85] as Rect);
 export const SEED_ORDER: CropId[] = ['carrot', 'greens', 'strawberry', 'wheat', 'sunflower', 'pumpkin'];
-export const PREV: Rect = [446, 815, 60, 70];
-export const MORE: Rect = [1134, 815, 40, 70];
-export const NEXT: Rect = [1174, 815, 60, 70];
+export const PREV: Rect = [440, 815, 70, 75];
+export const MORE: Rect = [1130, 815, 44, 75];
+export const NEXT: Rect = [1174, 815, 62, 75];
 
 // the two money pills at the top: the painted numbers are only a sample, so they get
 // covered and redrawn; the second pill shows the partner's coins instead of gems
-export const PILL_COLOR = 0xfcedd2;
-export const COIN_NUMBER: Rect = [1196, 27, 118, 42];
-export const GEM_NUMBER: Rect = [1410, 27, 80, 42];
-export const COIN_ICON: Rect = [1146, 22, 42, 46];
-export const GEM_ICON: Rect = [1352, 20, 54, 52];
-export const PLUS: Rect = [1490, 16, 52, 58];
+export const PILL_COLOR = 0xfde7c6;
+export const COIN_NUMBER: Rect = [1210, 29, 100, 42];
+export const GEM_NUMBER: Rect = [1414, 29, 72, 42];
+export const COIN_ICON: Rect = [1160, 28, 44, 42];
+export const GEM_ICON: Rect = [1356, 26, 50, 46];
+export const PLUS: Rect = [1490, 22, 50, 56];
 
-// Tiled "Scene links": return_to_valley
-export const BACK: Rect = [781, 756, 163, 34];
+// back to the valley, on the stepping stones below the field
+export const BACK: Rect = [735, 752, 170, 34];

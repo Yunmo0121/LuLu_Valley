@@ -4,7 +4,7 @@ The farm art has no separate crop sprites: each plot comes as an "original"
 patch (plants on soil) and an "empty" patch (bare soil). Where the two differ
 and the colour is leaf green, carrot orange or berry red, that's a plant; its
 dark outline comes along with it. Wheat, sunflower and pumpkin only appear on
-the seed bar, so their icons are cut off the slot background as well.
+the seed bar, so their icons are cut off the seed buttons' backgrounds as well.
 Writes maps/farm/crops/. Needs numpy, pillow and scipy.
 
     python3 valley/scripts/make_farm_crops.py
@@ -21,9 +21,7 @@ OUT = ROOT / "maps" / "farm" / "crops"
 
 # which plot of the original picture shows which growth frame
 PLANTS = {"sprout": 6, "young": 10, "carrot_young": 5, "carrot": 11, "strawberry": 4, "greens": 8}
-# seed bar slots, x ranges inside ui_seedbar.png
-SLOTS = {"carrot": (99, 188), "greens": (203, 291), "strawberry": (306, 392),
-         "wheat": (404, 493), "sunflower": (505, 594), "pumpkin": (609, 694)}
+CROPS = ["carrot", "greens", "strawberry", "wheat", "sunflower", "pumpkin"]
 
 
 def keep_big(m, least):
@@ -56,9 +54,9 @@ def plant(plot):
     return o
 
 
-def icon(x0, x1):
-    bar = np.array(Image.open(SRC / "ui_seedbar.png").convert("RGBA")).astype(float)
-    a = bar[25:96, x0 + 8:x1 - 7].copy()
+def icon(crop):
+    slot = np.array(Image.open(SRC / f"seed_{crop}.png").convert("RGBA")).astype(float)
+    a = slot[8:-8, 8:-8].copy()
     rgb = a[..., :3] / 255
     hi, lo = rgb.max(-1), rgb.min(-1)
     pale = ((hi - lo) / np.maximum(hi, 1e-6) < 0.42) & (hi > 0.76)
@@ -78,8 +76,8 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     for name, plot in PLANTS.items():
         save(plant(plot), name)
-    for name, (x0, x1) in SLOTS.items():
-        save(icon(x0, x1), f"icon_{name}")
+    for crop in CROPS:
+        save(icon(crop), f"icon_{crop}")
     print("farm crops written to", OUT)
 
 

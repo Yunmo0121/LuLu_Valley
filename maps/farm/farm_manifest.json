@@ -1,143 +1,143 @@
 {
-  "width": 1672,
+  "width": 1671,
   "height": 941,
   "plots": [
     {
       "id": 1,
       "initial": "sprout",
-      "x": 659,
-      "y": 449,
+      "x": 577,
+      "y": 437,
       "width": 77,
-      "height": 44,
+      "height": 47,
       "original": "assets/plot_01_original.png",
       "empty": "assets/plot_01_empty.png",
       "polygon": [
         [
-          654,
-          444
+          548,
+          433
         ],
         [
-          765,
-          444
+          700,
+          433
         ],
         [
-          743,
-          506
+          700,
+          497
         ],
         [
-          613,
-          506
+          548,
+          497
         ]
       ]
     },
     {
       "id": 2,
       "initial": "carrot",
-      "x": 775,
-      "y": 386,
-      "width": 138,
-      "height": 107,
+      "x": 746,
+      "y": 403,
+      "width": 117,
+      "height": 84,
       "original": "assets/plot_02_original.png",
       "empty": "assets/plot_02_empty.png",
       "polygon": [
         [
-          776,
-          444
+          714,
+          433
         ],
         [
-          916,
-          444
+          881,
+          433
         ],
         [
-          917,
-          508
+          881,
+          497
         ],
         [
-          761,
-          508
+          714,
+          497
         ]
       ]
     },
     {
       "id": 3,
       "initial": "sprout",
-      "x": 972,
-      "y": 379,
-      "width": 93,
-      "height": 114,
+      "x": 942,
+      "y": 444,
+      "width": 73,
+      "height": 42,
       "original": "assets/plot_03_original.png",
       "empty": "assets/plot_03_empty.png",
       "polygon": [
         [
-          931,
-          444
+          898,
+          433
         ],
         [
-          1067,
-          444
+          1072,
+          433
         ],
         [
-          1079,
-          508
+          1072,
+          497
         ],
         [
-          931,
-          508
+          898,
+          497
         ]
       ]
     },
     {
       "id": 4,
       "initial": "strawberry",
-      "x": 1112,
-      "y": 420,
-      "width": 103,
-      "height": 77,
+      "x": 1117,
+      "y": 419,
+      "width": 99,
+      "height": 69,
       "original": "assets/plot_04_original.png",
       "empty": "assets/plot_04_empty.png",
       "polygon": [
         [
-          1084,
-          444
+          1085,
+          433
         ],
         [
-          1225,
-          444
+          1244,
+          433
         ],
         [
-          1258,
-          508
+          1244,
+          497
         ],
         [
-          1098,
-          508
+          1085,
+          497
         ]
       ]
     },
     {
       "id": 5,
-      "initial": "carrot_young",
-      "x": 590,
-      "y": 482,
-      "width": 134,
-      "height": 87,
+      "initial": "greens",
+      "x": 533,
+      "y": 499,
+      "width": 124,
+      "height": 74,
       "original": "assets/plot_05_original.png",
       "empty": "assets/plot_05_empty.png",
       "polygon": [
         [
-          612,
-          516
+          512,
+          513
         ],
         [
-          744,
-          516
+          688,
+          513
         ],
         [
-          719,
+          688,
           585
         ],
         [
-          567,
+          512,
           585
         ]
       ]
@@ -145,27 +145,27 @@
     {
       "id": 6,
       "initial": "sprout",
-      "x": 798,
-      "y": 518,
-      "width": 68,
-      "height": 45,
+      "x": 753,
+      "y": 522,
+      "width": 78,
+      "height": 44,
       "original": "assets/plot_06_original.png",
       "empty": "assets/plot_06_empty.png",
       "polygon": [
         [
-          762,
-          516
+          702,
+          513
         ],
         [
-          915,
-          516
+          885,
+          513
         ],
         [
-          914,
+          885,
           585
         ],
         [
-          742,
+          702,
           585
         ]
       ]
@@ -173,83 +173,83 @@
     {
       "id": 7,
       "initial": "sprout",
-      "x": 927,
-      "y": 506,
-      "width": 167,
-      "height": 68,
+      "x": 945,
+      "y": 525,
+      "width": 75,
+      "height": 44,
       "original": "assets/plot_07_original.png",
       "empty": "assets/plot_07_empty.png",
       "polygon": [
         [
-          931,
-          516
+          899,
+          513
         ],
         [
-          1084,
-          516
+          1076,
+          513
         ],
         [
-          1097,
+          1076,
           585
         ],
         [
-          929,
+          899,
           585
         ]
       ]
     },
     {
       "id": 8,
-      "initial": "lettuce",
-      "x": 1118,
+      "initial": "greens",
+      "x": 1123,
       "y": 503,
-      "width": 126,
-      "height": 68,
+      "width": 119,
+      "height": 70,
       "original": "assets/plot_08_original.png",
       "empty": "assets/plot_08_empty.png",
       "polygon": [
         [
-          1102,
-          516
+          1092,
+          513
         ],
         [
-          1259,
-          516
+          1276,
+          513
         ],
         [
-          1288,
+          1276,
           585
         ],
         [
-          1117,
+          1092,
           585
         ]
       ]
     },
     {
       "id": 9,
-      "initial": "lettuce",
-      "x": 569,
-      "y": 585,
-      "width": 124,
-      "height": 75,
+      "initial": "greens",
+      "x": 517,
+      "y": 593,
+      "width": 122,
+      "height": 71,
       "original": "assets/plot_09_original.png",
       "empty": "assets/plot_09_empty.png",
       "polygon": [
         [
-          559,
-          598
+          483,
+          601
         ],
         [
-          720,
-          598
+          676,
+          601
         ],
         [
-          692,
+          676,
           683
         ],
         [
-          516,
+          483,
           683
         ]
       ]
@@ -257,27 +257,27 @@
     {
       "id": 10,
       "initial": "sprout",
-      "x": 775,
-      "y": 607,
-      "width": 97,
-      "height": 52,
+      "x": 741,
+      "y": 611,
+      "width": 81,
+      "height": 56,
       "original": "assets/plot_10_original.png",
       "empty": "assets/plot_10_empty.png",
       "polygon": [
         [
-          741,
-          598
+          691,
+          601
         ],
         [
-          913,
-          598
+          885,
+          601
         ],
         [
-          914,
+          885,
           683
         ],
         [
-          718,
+          691,
           683
         ]
       ]
@@ -285,27 +285,27 @@
     {
       "id": 11,
       "initial": "carrot",
-      "x": 949,
-      "y": 574,
-      "width": 135,
-      "height": 93,
+      "x": 938,
+      "y": 587,
+      "width": 118,
+      "height": 81,
       "original": "assets/plot_11_original.png",
       "empty": "assets/plot_11_empty.png",
       "polygon": [
         [
-          930,
-          598
+          898,
+          601
         ],
         [
-          1100,
-          598
+          1096,
+          601
         ],
         [
-          1110,
+          1096,
           683
         ],
         [
-          930,
+          898,
           683
         ]
       ]
@@ -313,120 +313,116 @@
     {
       "id": 12,
       "initial": "empty",
-      "x": 1126,
-      "y": 603,
-      "width": 156,
-      "height": 68,
+      "x": 1116,
+      "y": 613,
+      "width": 142,
+      "height": 56,
       "original": "assets/plot_12_original.png",
       "empty": "assets/plot_12_empty.png",
       "polygon": [
         [
-          1119,
-          598
+          1108,
+          601
         ],
         [
-          1292,
-          598
+          1301,
+          601
         ],
         [
-          1329,
+          1301,
           683
         ],
         [
-          1135,
+          1108,
           683
         ]
       ]
     }
   ],
-  "ui": [
-    {
-      "name": "title",
-      "x": 0,
-      "y": 0,
-      "width": 413,
-      "height": 193,
+  "ui": {
+    "title": {
+      "x": 17,
+      "y": 12,
+      "right": 403,
+      "bottom": 211,
       "image": "assets/ui_title.png"
     },
-    {
-      "name": "seeds",
-      "x": 0,
-      "y": 227,
-      "width": 152,
-      "height": 133,
+    "seeds": {
+      "x": 12,
+      "y": 235,
+      "right": 145,
+      "bottom": 361,
       "image": "assets/ui_seeds.png"
     },
-    {
-      "name": "bag",
-      "x": 0,
-      "y": 360,
-      "width": 152,
-      "height": 137,
+    "bag": {
+      "x": 12,
+      "y": 367,
+      "right": 145,
+      "bottom": 493,
       "image": "assets/ui_bag.png"
     },
-    {
-      "name": "tasks",
-      "x": 0,
-      "y": 497,
-      "width": 156,
-      "height": 137,
+    "tasks": {
+      "x": 12,
+      "y": 499,
+      "right": 148,
+      "bottom": 627,
       "image": "assets/ui_tasks.png"
     },
-    {
-      "name": "shop",
-      "x": 0,
-      "y": 634,
-      "width": 152,
-      "height": 137,
+    "shop": {
+      "x": 12,
+      "y": 633,
+      "right": 146,
+      "bottom": 763,
       "image": "assets/ui_shop.png"
     },
-    {
-      "name": "currency",
-      "x": 1121,
-      "y": 0,
-      "width": 436,
-      "height": 92,
-      "image": "assets/ui_currency.png"
+    "coins": {
+      "x": 1145,
+      "y": 16,
+      "right": 1332,
+      "bottom": 84,
+      "image": "assets/ui_coins.png"
     },
-    {
-      "name": "settings",
-      "x": 1568,
-      "y": 0,
-      "width": 104,
-      "height": 97,
+    "gems": {
+      "x": 1340,
+      "y": 16,
+      "right": 1553,
+      "bottom": 84,
+      "image": "assets/ui_gems.png"
+    },
+    "settings": {
+      "x": 1575,
+      "y": 14,
+      "right": 1662,
+      "bottom": 94,
       "image": "assets/ui_settings.png"
     },
-    {
-      "name": "harvest",
-      "x": 1502,
-      "y": 380,
-      "width": 170,
-      "height": 152,
+    "harvest": {
+      "x": 1515,
+      "y": 383,
+      "right": 1664,
+      "bottom": 527,
       "image": "assets/ui_harvest.png"
     },
-    {
-      "name": "till",
-      "x": 1502,
-      "y": 532,
-      "width": 170,
-      "height": 145,
+    "till": {
+      "x": 1515,
+      "y": 533,
+      "right": 1664,
+      "bottom": 674,
       "image": "assets/ui_till.png"
     },
-    {
-      "name": "water",
-      "x": 1441,
-      "y": 718,
-      "width": 231,
-      "height": 223,
+    "water": {
+      "x": 1458,
+      "y": 722,
+      "right": 1664,
+      "bottom": 927,
       "image": "assets/ui_water.png"
     },
-    {
-      "name": "seedbar",
-      "x": 429,
+    "seedbar": {
+      "x": 424,
       "y": 790,
-      "width": 816,
-      "height": 131,
+      "right": 1244,
+      "bottom": 915,
       "image": "assets/ui_seedbar.png"
     }
-  ]
+  }
 }

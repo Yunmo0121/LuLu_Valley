@@ -1,0 +1,130 @@
+<?xml version='1.0' encoding='utf-8'?>
+<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="105" height="59" tilewidth="16" tileheight="16" infinite="0" nextlayerid="16" nextobjectid="25">
+  <imagelayer id="1" name="Farm base" offsetx="0" offsety="0">
+    <image source="assets/farm_base.png" />
+  </imagelayer>
+  <imagelayer id="2" name="Plot 01" offsetx="577" offsety="437">
+    <image source="assets/plot_01_original.png" />
+  </imagelayer>
+  <imagelayer id="3" name="Plot 02" offsetx="746" offsety="403">
+    <image source="assets/plot_02_original.png" />
+  </imagelayer>
+  <imagelayer id="4" name="Plot 03" offsetx="942" offsety="444">
+    <image source="assets/plot_03_original.png" />
+  </imagelayer>
+  <imagelayer id="5" name="Plot 04" offsetx="1117" offsety="419">
+    <image source="assets/plot_04_original.png" />
+  </imagelayer>
+  <imagelayer id="6" name="Plot 05" offsetx="533" offsety="499">
+    <image source="assets/plot_05_original.png" />
+  </imagelayer>
+  <imagelayer id="7" name="Plot 06" offsetx="753" offsety="522">
+    <image source="assets/plot_06_original.png" />
+  </imagelayer>
+  <imagelayer id="8" name="Plot 07" offsetx="945" offsety="525">
+    <image source="assets/plot_07_original.png" />
+  </imagelayer>
+  <imagelayer id="9" name="Plot 08" offsetx="1123" offsety="503">
+    <image source="assets/plot_08_original.png" />
+  </imagelayer>
+  <imagelayer id="10" name="Plot 09" offsetx="517" offsety="593">
+    <image source="assets/plot_09_original.png" />
+  </imagelayer>
+  <imagelayer id="11" name="Plot 10" offsetx="741" offsety="611">
+    <image source="assets/plot_10_original.png" />
+  </imagelayer>
+  <imagelayer id="12" name="Plot 11" offsetx="938" offsety="587">
+    <image source="assets/plot_11_original.png" />
+  </imagelayer>
+  <imagelayer id="13" name="Plot 12" offsetx="1116" offsety="613">
+    <image source="assets/plot_12_original.png" />
+  </imagelayer>
+  <objectgroup id="14" name="PlotInteractions">
+    <object id="1" name="plot_01" type="FarmPlot" x="548" y="433" width="152" height="64">
+      <properties>
+        <property name="plot_id" type="int" value="1" />
+        <property name="initial" type="string" value="sprout" />
+      </properties>
+    </object>
+    <object id="2" name="plot_02" type="FarmPlot" x="714" y="433" width="167" height="64">
+      <properties>
+        <property name="plot_id" type="int" value="2" />
+        <property name="initial" type="string" value="carrot" />
+      </properties>
+    </object>
+    <object id="3" name="plot_03" type="FarmPlot" x="898" y="433" width="174" height="64">
+      <properties>
+        <property name="plot_id" type="int" value="3" />
+        <property name="initial" type="string" value="sprout" />
+      </properties>
+    </object>
+    <object id="4" name="plot_04" type="FarmPlot" x="1085" y="433" width="159" height="64">
+      <properties>
+        <property name="plot_id" type="int" value="4" />
+        <property name="initial" type="string" value="strawberry" />
+      </properties>
+    </object>
+    <object id="5" name="plot_05" type="FarmPlot" x="512" y="513" width="176" height="72">
+      <properties>
+        <property name="plot_id" type="int" value="5" />
+        <property name="initial" type="string" value="greens" />
+      </properties>
+    </object>
+    <object id="6" name="plot_06" type="FarmPlot" x="702" y="513" width="183" height="72">
+      <properties>
+        <property name="plot_id" type="int" value="6" />
+        <property name="initial" type="string" value="sprout" />
+      </properties>
+    </object>
+    <object id="7" name="plot_07" type="FarmPlot" x="899" y="513" width="177" height="72">
+      <properties>
+        <property name="plot_id" type="int" value="7" />
+        <property name="initial" type="string" value="sprout" />
+      </properties>
+    </object>
+    <object id="8" name="plot_08" type="FarmPlot" x="1092" y="513" width="184" height="72">
+      <properties>
+        <property name="plot_id" type="int" value="8" />
+        <property name="initial" type="string" value="greens" />
+      </properties>
+    </object>
+    <object id="9" name="plot_09" type="FarmPlot" x="483" y="601" width="193" height="82">
+      <properties>
+        <property name="plot_id" type="int" value="9" />
+        <property name="initial" type="string" value="greens" />
+      </properties>
+    </object>
+    <object id="10" name="plot_10" type="FarmPlot" x="691" y="601" width="194" height="82">
+      <properties>
+        <property name="plot_id" type="int" value="10" />
+        <property name="initial" type="string" value="sprout" />
+      </properties>
+    </object>
+    <object id="11" name="plot_11" type="FarmPlot" x="898" y="601" width="198" height="82">
+      <properties>
+        <property name="plot_id" type="int" value="11" />
+        <property name="initial" type="string" value="carrot" />
+      </properties>
+    </object>
+    <object id="12" name="plot_12" type="FarmPlot" x="1108" y="601" width="193" height="82">
+      <properties>
+        <property name="plot_id" type="int" value="12" />
+        <property name="initial" type="string" value="empty" />
+      </properties>
+    </object>
+  </objectgroup>
+  <objectgroup id="15" name="UIInteractions">
+    <object id="13" name="title" type="UIAction" x="17" y="12" width="386" height="199" />
+    <object id="14" name="seeds" type="UIAction" x="12" y="235" width="133" height="126" />
+    <object id="15" name="bag" type="UIAction" x="12" y="367" width="133" height="126" />
+    <object id="16" name="tasks" type="UIAction" x="12" y="499" width="136" height="128" />
+    <object id="17" name="shop" type="UIAction" x="12" y="633" width="134" height="130" />
+    <object id="18" name="coins" type="UIAction" x="1145" y="16" width="187" height="68" />
+    <object id="19" name="gems" type="UIAction" x="1340" y="16" width="213" height="68" />
+    <object id="20" name="settings" type="UIAction" x="1575" y="14" width="87" height="80" />
+    <object id="21" name="harvest" type="UIAction" x="1515" y="383" width="149" height="144" />
+    <object id="22" name="till" type="UIAction" x="1515" y="533" width="149" height="141" />
+    <object id="23" name="water" type="UIAction" x="1458" y="722" width="206" height="205" />
+    <object id="24" name="seedbar" type="UIAction" x="424" y="790" width="820" height="125" />
+  </objectgroup>
+</map>
