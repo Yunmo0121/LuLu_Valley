@@ -1,0 +1,1141 @@
+{
+  "source": "Original generated transparent PNG; RGB pixels retained; low-alpha fringe removed and crops isolated. No resizing.",
+  "tile_grid": [
+    64,
+    32
+  ],
+  "assets": [
+    {
+      "id": 0,
+      "name": "pond_complete",
+      "category": "scenes",
+      "file": "sprites/scenes/pond_complete.png",
+      "width": 758,
+      "height": 447,
+      "source_rect": [
+        7,
+        7,
+        758,
+        447
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 1,
+      "name": "pond_water",
+      "category": "water",
+      "file": "sprites/water/pond_water.png",
+      "width": 430,
+      "height": 280,
+      "source_rect": [
+        725,
+        26,
+        430,
+        280
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 2,
+      "name": "water_patch_1_1",
+      "category": "water",
+      "file": "sprites/water/water_patch_1_1.png",
+      "width": 106,
+      "height": 90,
+      "source_rect": [
+        1172,
+        26,
+        106,
+        90
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 3,
+      "name": "water_patch_1_2",
+      "category": "water",
+      "file": "sprites/water/water_patch_1_2.png",
+      "width": 102,
+      "height": 83,
+      "source_rect": [
+        1296,
+        34,
+        102,
+        83
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 4,
+      "name": "water_patch_1_3",
+      "category": "water",
+      "file": "sprites/water/water_patch_1_3.png",
+      "width": 103,
+      "height": 91,
+      "source_rect": [
+        1418,
+        26,
+        103,
+        91
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 5,
+      "name": "water_patch_2_1",
+      "category": "water",
+      "file": "sprites/water/water_patch_2_1.png",
+      "width": 102,
+      "height": 86,
+      "source_rect": [
+        1174,
+        133,
+        102,
+        86
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 6,
+      "name": "water_patch_2_2",
+      "category": "water",
+      "file": "sprites/water/water_patch_2_2.png",
+      "width": 101,
+      "height": 80,
+      "source_rect": [
+        1297,
+        137,
+        101,
+        80
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 7,
+      "name": "water_patch_2_3",
+      "category": "water",
+      "file": "sprites/water/water_patch_2_3.png",
+      "width": 99,
+      "height": 84,
+      "source_rect": [
+        1419,
+        133,
+        99,
+        84
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 8,
+      "name": "water_patch_3_1",
+      "category": "water",
+      "file": "sprites/water/water_patch_3_1.png",
+      "width": 96,
+      "height": 74,
+      "source_rect": [
+        1182,
+        235,
+        96,
+        74
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 9,
+      "name": "water_patch_3_2",
+      "category": "water",
+      "file": "sprites/water/water_patch_3_2.png",
+      "width": 102,
+      "height": 76,
+      "source_rect": [
+        1297,
+        234,
+        102,
+        76
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 10,
+      "name": "water_patch_3_3",
+      "category": "water",
+      "file": "sprites/water/water_patch_3_3.png",
+      "width": 92,
+      "height": 77,
+      "source_rect": [
+        1419,
+        233,
+        92,
+        77
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 11,
+      "name": "water_idle",
+      "category": "water",
+      "file": "sprites/water/water_idle.png",
+      "width": 101,
+      "height": 96,
+      "source_rect": [
+        769,
+        331,
+        101,
+        96
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 12,
+      "name": "water_ripple",
+      "category": "water",
+      "file": "sprites/water/water_ripple.png",
+      "width": 104,
+      "height": 96,
+      "source_rect": [
+        881,
+        331,
+        104,
+        96
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 13,
+      "name": "water_splash",
+      "category": "water",
+      "file": "sprites/water/water_splash.png",
+      "width": 102,
+      "height": 94,
+      "source_rect": [
+        991,
+        331,
+        102,
+        94
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 14,
+      "name": "water_shimmer",
+      "category": "water",
+      "file": "sprites/water/water_shimmer.png",
+      "width": 103,
+      "height": 93,
+      "source_rect": [
+        1103,
+        331,
+        103,
+        93
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 15,
+      "name": "fish_shadow_single",
+      "category": "water",
+      "file": "sprites/water/fish_shadow_single.png",
+      "width": 43,
+      "height": 19,
+      "source_rect": [
+        1244,
+        377,
+        43,
+        19
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 16,
+      "name": "fish_shadow_pair",
+      "category": "water",
+      "file": "sprites/water/fish_shadow_pair.png",
+      "width": 78,
+      "height": 35,
+      "source_rect": [
+        1310,
+        367,
+        78,
+        35
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 17,
+      "name": "fish_shadow_school",
+      "category": "water",
+      "file": "sprites/water/fish_shadow_school.png",
+      "width": 107,
+      "height": 57,
+      "source_rect": [
+        1406,
+        356,
+        107,
+        57
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 18,
+      "name": "dock_plain",
+      "category": "props",
+      "file": "sprites/props/dock_plain.png",
+      "width": 183,
+      "height": 142,
+      "source_rect": [
+        15,
+        480,
+        183,
+        142
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 19,
+      "name": "dock_rope",
+      "category": "props",
+      "file": "sprites/props/dock_rope.png",
+      "width": 180,
+      "height": 147,
+      "source_rect": [
+        222,
+        472,
+        180,
+        147
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 20,
+      "name": "dock_lantern",
+      "category": "props",
+      "file": "sprites/props/dock_lantern.png",
+      "width": 155,
+      "height": 172,
+      "source_rect": [
+        421,
+        447,
+        155,
+        172
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 21,
+      "name": "dock_stairs",
+      "category": "props",
+      "file": "sprites/props/dock_stairs.png",
+      "width": 99,
+      "height": 106,
+      "source_rect": [
+        588,
+        509,
+        99,
+        106
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 22,
+      "name": "post_short",
+      "category": "props",
+      "file": "sprites/props/post_short.png",
+      "width": 33,
+      "height": 40,
+      "source_rect": [
+        704,
+        485,
+        33,
+        40
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 23,
+      "name": "post_tall",
+      "category": "props",
+      "file": "sprites/props/post_tall.png",
+      "width": 37,
+      "height": 55,
+      "source_rect": [
+        704,
+        551,
+        37,
+        55
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 24,
+      "name": "rope",
+      "category": "props",
+      "file": "sprites/props/rope.png",
+      "width": 80,
+      "height": 31,
+      "source_rect": [
+        764,
+        526,
+        80,
+        31
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 25,
+      "name": "rope_fence",
+      "category": "props",
+      "file": "sprites/props/rope_fence.png",
+      "width": 99,
+      "height": 47,
+      "source_rect": [
+        862,
+        526,
+        99,
+        47
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 26,
+      "name": "bucket",
+      "category": "props",
+      "file": "sprites/props/bucket.png",
+      "width": 57,
+      "height": 67,
+      "source_rect": [
+        990,
+        505,
+        57,
+        67
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 27,
+      "name": "crate",
+      "category": "props",
+      "file": "sprites/props/crate.png",
+      "width": 66,
+      "height": 64,
+      "source_rect": [
+        1074,
+        512,
+        66,
+        64
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 28,
+      "name": "stool_pink",
+      "category": "props",
+      "file": "sprites/props/stool_pink.png",
+      "width": 73,
+      "height": 80,
+      "source_rect": [
+        1159,
+        505,
+        73,
+        80
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 29,
+      "name": "box_green_cloth",
+      "category": "props",
+      "file": "sprites/props/box_green_cloth.png",
+      "width": 85,
+      "height": 72,
+      "source_rect": [
+        1251,
+        512,
+        85,
+        72
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 30,
+      "name": "lantern",
+      "category": "props",
+      "file": "sprites/props/lantern.png",
+      "width": 54,
+      "height": 87,
+      "source_rect": [
+        1362,
+        499,
+        54,
+        87
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 31,
+      "name": "basket",
+      "category": "props",
+      "file": "sprites/props/basket.png",
+      "width": 74,
+      "height": 67,
+      "source_rect": [
+        1441,
+        509,
+        74,
+        67
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 32,
+      "name": "fishing_rod",
+      "category": "fishing",
+      "file": "sprites/fishing/fishing_rod.png",
+      "width": 167,
+      "height": 133,
+      "source_rect": [
+        18,
+        622,
+        167,
+        133
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 33,
+      "name": "bobber_hanging",
+      "category": "fishing",
+      "file": "sprites/fishing/bobber_hanging.png",
+      "width": 26,
+      "height": 83,
+      "source_rect": [
+        233,
+        657,
+        26,
+        83
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 34,
+      "name": "bobber_idle",
+      "category": "fishing",
+      "file": "sprites/fishing/bobber_idle.png",
+      "width": 82,
+      "height": 47,
+      "source_rect": [
+        296,
+        681,
+        82,
+        47
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 35,
+      "name": "bobber_ripple",
+      "category": "fishing",
+      "file": "sprites/fishing/bobber_ripple.png",
+      "width": 81,
+      "height": 46,
+      "source_rect": [
+        397,
+        682,
+        81,
+        46
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 36,
+      "name": "bobber_bite",
+      "category": "fishing",
+      "file": "sprites/fishing/bobber_bite.png",
+      "width": 83,
+      "height": 68,
+      "source_rect": [
+        497,
+        663,
+        83,
+        68
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 37,
+      "name": "bobber_splash",
+      "category": "fishing",
+      "file": "sprites/fishing/bobber_splash.png",
+      "width": 89,
+      "height": 70,
+      "source_rect": [
+        602,
+        663,
+        89,
+        70
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 38,
+      "name": "fish_on_line",
+      "category": "fishing",
+      "file": "sprites/fishing/fish_on_line.png",
+      "width": 47,
+      "height": 108,
+      "source_rect": [
+        731,
+        628,
+        47,
+        108
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 39,
+      "name": "fish_blue",
+      "category": "fish",
+      "file": "sprites/fish/fish_blue.png",
+      "width": 102,
+      "height": 58,
+      "source_rect": [
+        855,
+        661,
+        102,
+        58
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 40,
+      "name": "fish_green",
+      "category": "fish",
+      "file": "sprites/fish/fish_green.png",
+      "width": 95,
+      "height": 56,
+      "source_rect": [
+        974,
+        663,
+        95,
+        56
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 41,
+      "name": "fish_koi",
+      "category": "fish",
+      "file": "sprites/fish/fish_koi.png",
+      "width": 96,
+      "height": 58,
+      "source_rect": [
+        1086,
+        661,
+        96,
+        58
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 42,
+      "name": "fish_olive",
+      "category": "fish",
+      "file": "sprites/fish/fish_olive.png",
+      "width": 104,
+      "height": 56,
+      "source_rect": [
+        1200,
+        663,
+        104,
+        56
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 43,
+      "name": "fish_pink",
+      "category": "fish",
+      "file": "sprites/fish/fish_pink.png",
+      "width": 88,
+      "height": 57,
+      "source_rect": [
+        1321,
+        662,
+        88,
+        57
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 44,
+      "name": "fish_gold",
+      "category": "fish",
+      "file": "sprites/fish/fish_gold.png",
+      "width": 89,
+      "height": 56,
+      "source_rect": [
+        1427,
+        662,
+        89,
+        56
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 45,
+      "name": "lily_single",
+      "category": "plants",
+      "file": "sprites/plants/lily_single.png",
+      "width": 90,
+      "height": 53,
+      "source_rect": [
+        20,
+        783,
+        90,
+        53
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 46,
+      "name": "lily_cluster",
+      "category": "plants",
+      "file": "sprites/plants/lily_cluster.png",
+      "width": 109,
+      "height": 66,
+      "source_rect": [
+        127,
+        780,
+        109,
+        66
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 47,
+      "name": "lily_pink",
+      "category": "plants",
+      "file": "sprites/plants/lily_pink.png",
+      "width": 123,
+      "height": 68,
+      "source_rect": [
+        256,
+        771,
+        123,
+        68
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 48,
+      "name": "lily_white",
+      "category": "plants",
+      "file": "sprites/plants/lily_white.png",
+      "width": 115,
+      "height": 63,
+      "source_rect": [
+        397,
+        775,
+        115,
+        63
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 49,
+      "name": "lotus_bud_pink",
+      "category": "plants",
+      "file": "sprites/plants/lotus_bud_pink.png",
+      "width": 44,
+      "height": 58,
+      "source_rect": [
+        533,
+        783,
+        44,
+        58
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 50,
+      "name": "lotus_bud_white",
+      "category": "plants",
+      "file": "sprites/plants/lotus_bud_white.png",
+      "width": 34,
+      "height": 55,
+      "source_rect": [
+        601,
+        786,
+        34,
+        55
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 51,
+      "name": "cattail_large",
+      "category": "plants",
+      "file": "sprites/plants/cattail_large.png",
+      "width": 101,
+      "height": 113,
+      "source_rect": [
+        659,
+        749,
+        101,
+        113
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 52,
+      "name": "cattail_medium",
+      "category": "plants",
+      "file": "sprites/plants/cattail_medium.png",
+      "width": 82,
+      "height": 110,
+      "source_rect": [
+        784,
+        751,
+        82,
+        110
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 53,
+      "name": "cattail_small",
+      "category": "plants",
+      "file": "sprites/plants/cattail_small.png",
+      "width": 73,
+      "height": 79,
+      "source_rect": [
+        896,
+        770,
+        73,
+        79
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 54,
+      "name": "reeds",
+      "category": "plants",
+      "file": "sprites/plants/reeds.png",
+      "width": 54,
+      "height": 58,
+      "source_rect": [
+        990,
+        788,
+        54,
+        58
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 55,
+      "name": "yellow_flowers",
+      "category": "plants",
+      "file": "sprites/plants/yellow_flowers.png",
+      "width": 64,
+      "height": 75,
+      "source_rect": [
+        1084,
+        774,
+        64,
+        75
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 56,
+      "name": "round_leaves",
+      "category": "plants",
+      "file": "sprites/plants/round_leaves.png",
+      "width": 79,
+      "height": 69,
+      "source_rect": [
+        1169,
+        780,
+        79,
+        69
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 57,
+      "name": "clover",
+      "category": "plants",
+      "file": "sprites/plants/clover.png",
+      "width": 62,
+      "height": 47,
+      "source_rect": [
+        1265,
+        802,
+        62,
+        47
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 58,
+      "name": "daisies_large",
+      "category": "plants",
+      "file": "sprites/plants/daisies_large.png",
+      "width": 75,
+      "height": 67,
+      "source_rect": [
+        1350,
+        776,
+        75,
+        67
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 59,
+      "name": "daisies_small",
+      "category": "plants",
+      "file": "sprites/plants/daisies_small.png",
+      "width": 72,
+      "height": 53,
+      "source_rect": [
+        1444,
+        791,
+        72,
+        53
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 60,
+      "name": "rocks_cluster",
+      "category": "terrain",
+      "file": "sprites/terrain/rocks_cluster.png",
+      "width": 150,
+      "height": 104,
+      "source_rect": [
+        10,
+        882,
+        150,
+        104
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 61,
+      "name": "rock_moss",
+      "category": "terrain",
+      "file": "sprites/terrain/rock_moss.png",
+      "width": 99,
+      "height": 83,
+      "source_rect": [
+        160,
+        888,
+        99,
+        83
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 62,
+      "name": "rock_small",
+      "category": "terrain",
+      "file": "sprites/terrain/rock_small.png",
+      "width": 74,
+      "height": 51,
+      "source_rect": [
+        269,
+        923,
+        74,
+        51
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 63,
+      "name": "pebbles",
+      "category": "terrain",
+      "file": "sprites/terrain/pebbles.png",
+      "width": 60,
+      "height": 80,
+      "source_rect": [
+        357,
+        899,
+        60,
+        80
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 64,
+      "name": "pink_flowers",
+      "category": "terrain",
+      "file": "sprites/terrain/pink_flowers.png",
+      "width": 101,
+      "height": 83,
+      "source_rect": [
+        431,
+        895,
+        101,
+        83
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 65,
+      "name": "white_flowers",
+      "category": "terrain",
+      "file": "sprites/terrain/white_flowers.png",
+      "width": 79,
+      "height": 70,
+      "source_rect": [
+        546,
+        902,
+        79,
+        70
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 66,
+      "name": "moss_block",
+      "category": "terrain",
+      "file": "sprites/terrain/moss_block.png",
+      "width": 83,
+      "height": 80,
+      "source_rect": [
+        636,
+        897,
+        83,
+        80
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 67,
+      "name": "stepping_stones",
+      "category": "terrain",
+      "file": "sprites/terrain/stepping_stones.png",
+      "width": 163,
+      "height": 104,
+      "source_rect": [
+        730,
+        886,
+        163,
+        104
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 68,
+      "name": "grass_square_a",
+      "category": "terrain",
+      "file": "sprites/terrain/grass_square_a.png",
+      "width": 120,
+      "height": 89,
+      "source_rect": [
+        902,
+        889,
+        120,
+        89
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 69,
+      "name": "grass_square_b",
+      "category": "terrain",
+      "file": "sprites/terrain/grass_square_b.png",
+      "width": 94,
+      "height": 81,
+      "source_rect": [
+        1033,
+        893,
+        94,
+        81
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 70,
+      "name": "grass_edge_a",
+      "category": "terrain",
+      "file": "sprites/terrain/grass_edge_a.png",
+      "width": 66,
+      "height": 80,
+      "source_rect": [
+        1139,
+        892,
+        66,
+        80
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 71,
+      "name": "grass_edge_b",
+      "category": "terrain",
+      "file": "sprites/terrain/grass_edge_b.png",
+      "width": 63,
+      "height": 73,
+      "source_rect": [
+        1217,
+        894,
+        63,
+        73
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 72,
+      "name": "grass_strip",
+      "category": "terrain",
+      "file": "sprites/terrain/grass_strip.png",
+      "width": 102,
+      "height": 58,
+      "source_rect": [
+        1290,
+        899,
+        102,
+        58
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 73,
+      "name": "grass_tiny_a",
+      "category": "terrain",
+      "file": "sprites/terrain/grass_tiny_a.png",
+      "width": 50,
+      "height": 48,
+      "source_rect": [
+        1405,
+        913,
+        50,
+        48
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": 74,
+      "name": "grass_tiny_b",
+      "category": "terrain",
+      "file": "sprites/terrain/grass_tiny_b.png",
+      "width": 54,
+      "height": 56,
+      "source_rect": [
+        1468,
+        902,
+        54,
+        56
+      ],
+      "anchor": "bottom-center"
+    }
+  ],
+  "maps": [
+    "maps/pond_original.tmj",
+    "maps/pond_modular.tmj",
+    "maps/pond_asset_palette.tmj"
+  ],
+  "map_preview_geometry": "Tiled isometric object positions are projected from pixel-space markers; tune in target engine.",
+  "animation": "animations/fishing_feedback.json"
+}

@@ -1,0 +1,1368 @@
+{
+  "type": "tileset",
+  "version": "1.10",
+  "tiledversion": "1.11.0",
+  "name": "Lulu Pond - original art",
+  "tilewidth": 758,
+  "tileheight": 447,
+  "tilecount": 75,
+  "columns": 0,
+  "objectalignment": "bottom",
+  "grid": {
+    "orientation": "orthogonal",
+    "width": 1,
+    "height": 1
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "image": "../sprites/scenes/pond_complete.png",
+      "imagewidth": 758,
+      "imageheight": 447,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "pond_complete"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "scenes"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "image": "../sprites/water/pond_water.png",
+      "imagewidth": 430,
+      "imageheight": 280,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "pond_water"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "water"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "image": "../sprites/water/water_patch_1_1.png",
+      "imagewidth": 106,
+      "imageheight": 90,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "water_patch_1_1"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "water"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "image": "../sprites/water/water_patch_1_2.png",
+      "imagewidth": 102,
+      "imageheight": 83,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "water_patch_1_2"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "water"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "image": "../sprites/water/water_patch_1_3.png",
+      "imagewidth": 103,
+      "imageheight": 91,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "water_patch_1_3"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "water"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "image": "../sprites/water/water_patch_2_1.png",
+      "imagewidth": 102,
+      "imageheight": 86,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "water_patch_2_1"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "water"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "image": "../sprites/water/water_patch_2_2.png",
+      "imagewidth": 101,
+      "imageheight": 80,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "water_patch_2_2"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "water"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "image": "../sprites/water/water_patch_2_3.png",
+      "imagewidth": 99,
+      "imageheight": 84,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "water_patch_2_3"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "water"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "image": "../sprites/water/water_patch_3_1.png",
+      "imagewidth": 96,
+      "imageheight": 74,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "water_patch_3_1"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "water"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "image": "../sprites/water/water_patch_3_2.png",
+      "imagewidth": 102,
+      "imageheight": 76,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "water_patch_3_2"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "water"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "image": "../sprites/water/water_patch_3_3.png",
+      "imagewidth": 92,
+      "imageheight": 77,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "water_patch_3_3"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "water"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "image": "../sprites/water/water_idle.png",
+      "imagewidth": 101,
+      "imageheight": 96,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "water_idle"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "water"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "image": "../sprites/water/water_ripple.png",
+      "imagewidth": 104,
+      "imageheight": 96,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "water_ripple"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "water"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "image": "../sprites/water/water_splash.png",
+      "imagewidth": 102,
+      "imageheight": 94,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "water_splash"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "water"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "image": "../sprites/water/water_shimmer.png",
+      "imagewidth": 103,
+      "imageheight": 93,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "water_shimmer"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "water"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "image": "../sprites/water/fish_shadow_single.png",
+      "imagewidth": 43,
+      "imageheight": 19,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "fish_shadow_single"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "water"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "image": "../sprites/water/fish_shadow_pair.png",
+      "imagewidth": 78,
+      "imageheight": 35,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "fish_shadow_pair"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "water"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "image": "../sprites/water/fish_shadow_school.png",
+      "imagewidth": 107,
+      "imageheight": 57,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "fish_shadow_school"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "water"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "image": "../sprites/props/dock_plain.png",
+      "imagewidth": 183,
+      "imageheight": 142,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "dock_plain"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "props"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "image": "../sprites/props/dock_rope.png",
+      "imagewidth": 180,
+      "imageheight": 147,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "dock_rope"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "props"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "image": "../sprites/props/dock_lantern.png",
+      "imagewidth": 155,
+      "imageheight": 172,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "dock_lantern"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "props"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "image": "../sprites/props/dock_stairs.png",
+      "imagewidth": 99,
+      "imageheight": 106,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "dock_stairs"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "props"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "image": "../sprites/props/post_short.png",
+      "imagewidth": 33,
+      "imageheight": 40,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "post_short"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "props"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "image": "../sprites/props/post_tall.png",
+      "imagewidth": 37,
+      "imageheight": 55,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "post_tall"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "props"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "image": "../sprites/props/rope.png",
+      "imagewidth": 80,
+      "imageheight": 31,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "rope"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "props"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "image": "../sprites/props/rope_fence.png",
+      "imagewidth": 99,
+      "imageheight": 47,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "rope_fence"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "props"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "image": "../sprites/props/bucket.png",
+      "imagewidth": 57,
+      "imageheight": 67,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "bucket"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "props"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "image": "../sprites/props/crate.png",
+      "imagewidth": 66,
+      "imageheight": 64,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "crate"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "props"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "image": "../sprites/props/stool_pink.png",
+      "imagewidth": 73,
+      "imageheight": 80,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "stool_pink"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "props"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "image": "../sprites/props/box_green_cloth.png",
+      "imagewidth": 85,
+      "imageheight": 72,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "box_green_cloth"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "props"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "image": "../sprites/props/lantern.png",
+      "imagewidth": 54,
+      "imageheight": 87,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "lantern"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "props"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "image": "../sprites/props/basket.png",
+      "imagewidth": 74,
+      "imageheight": 67,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "basket"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "props"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "image": "../sprites/fishing/fishing_rod.png",
+      "imagewidth": 167,
+      "imageheight": 133,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "fishing_rod"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "fishing"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "image": "../sprites/fishing/bobber_hanging.png",
+      "imagewidth": 26,
+      "imageheight": 83,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "bobber_hanging"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "fishing"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "image": "../sprites/fishing/bobber_idle.png",
+      "imagewidth": 82,
+      "imageheight": 47,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "bobber_idle"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "fishing"
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "image": "../sprites/fishing/bobber_ripple.png",
+      "imagewidth": 81,
+      "imageheight": 46,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "bobber_ripple"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "fishing"
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "image": "../sprites/fishing/bobber_bite.png",
+      "imagewidth": 83,
+      "imageheight": 68,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "bobber_bite"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "fishing"
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "image": "../sprites/fishing/bobber_splash.png",
+      "imagewidth": 89,
+      "imageheight": 70,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "bobber_splash"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "fishing"
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "image": "../sprites/fishing/fish_on_line.png",
+      "imagewidth": 47,
+      "imageheight": 108,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "fish_on_line"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "fishing"
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "image": "../sprites/fish/fish_blue.png",
+      "imagewidth": 102,
+      "imageheight": 58,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "fish_blue"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "fish"
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "image": "../sprites/fish/fish_green.png",
+      "imagewidth": 95,
+      "imageheight": 56,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "fish_green"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "fish"
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "image": "../sprites/fish/fish_koi.png",
+      "imagewidth": 96,
+      "imageheight": 58,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "fish_koi"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "fish"
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "image": "../sprites/fish/fish_olive.png",
+      "imagewidth": 104,
+      "imageheight": 56,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "fish_olive"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "fish"
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "image": "../sprites/fish/fish_pink.png",
+      "imagewidth": 88,
+      "imageheight": 57,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "fish_pink"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "fish"
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "image": "../sprites/fish/fish_gold.png",
+      "imagewidth": 89,
+      "imageheight": 56,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "fish_gold"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "fish"
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "image": "../sprites/plants/lily_single.png",
+      "imagewidth": 90,
+      "imageheight": 53,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "lily_single"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "plants"
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "image": "../sprites/plants/lily_cluster.png",
+      "imagewidth": 109,
+      "imageheight": 66,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "lily_cluster"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "plants"
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "image": "../sprites/plants/lily_pink.png",
+      "imagewidth": 123,
+      "imageheight": 68,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "lily_pink"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "plants"
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "image": "../sprites/plants/lily_white.png",
+      "imagewidth": 115,
+      "imageheight": 63,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "lily_white"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "plants"
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "image": "../sprites/plants/lotus_bud_pink.png",
+      "imagewidth": 44,
+      "imageheight": 58,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "lotus_bud_pink"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "plants"
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "image": "../sprites/plants/lotus_bud_white.png",
+      "imagewidth": 34,
+      "imageheight": 55,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "lotus_bud_white"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "plants"
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "image": "../sprites/plants/cattail_large.png",
+      "imagewidth": 101,
+      "imageheight": 113,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "cattail_large"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "plants"
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "image": "../sprites/plants/cattail_medium.png",
+      "imagewidth": 82,
+      "imageheight": 110,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "cattail_medium"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "plants"
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "image": "../sprites/plants/cattail_small.png",
+      "imagewidth": 73,
+      "imageheight": 79,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "cattail_small"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "plants"
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "image": "../sprites/plants/reeds.png",
+      "imagewidth": 54,
+      "imageheight": 58,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "reeds"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "plants"
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "image": "../sprites/plants/yellow_flowers.png",
+      "imagewidth": 64,
+      "imageheight": 75,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "yellow_flowers"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "plants"
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "image": "../sprites/plants/round_leaves.png",
+      "imagewidth": 79,
+      "imageheight": 69,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "round_leaves"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "plants"
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "image": "../sprites/plants/clover.png",
+      "imagewidth": 62,
+      "imageheight": 47,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "clover"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "plants"
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "image": "../sprites/plants/daisies_large.png",
+      "imagewidth": 75,
+      "imageheight": 67,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "daisies_large"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "plants"
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "image": "../sprites/plants/daisies_small.png",
+      "imagewidth": 72,
+      "imageheight": 53,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "daisies_small"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "plants"
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "image": "../sprites/terrain/rocks_cluster.png",
+      "imagewidth": 150,
+      "imageheight": 104,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "rocks_cluster"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "terrain"
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "image": "../sprites/terrain/rock_moss.png",
+      "imagewidth": 99,
+      "imageheight": 83,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "rock_moss"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "terrain"
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "image": "../sprites/terrain/rock_small.png",
+      "imagewidth": 74,
+      "imageheight": 51,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "rock_small"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "terrain"
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "image": "../sprites/terrain/pebbles.png",
+      "imagewidth": 60,
+      "imageheight": 80,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "pebbles"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "terrain"
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "image": "../sprites/terrain/pink_flowers.png",
+      "imagewidth": 101,
+      "imageheight": 83,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "pink_flowers"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "terrain"
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "image": "../sprites/terrain/white_flowers.png",
+      "imagewidth": 79,
+      "imageheight": 70,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "white_flowers"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "terrain"
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "image": "../sprites/terrain/moss_block.png",
+      "imagewidth": 83,
+      "imageheight": 80,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "moss_block"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "terrain"
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "image": "../sprites/terrain/stepping_stones.png",
+      "imagewidth": 163,
+      "imageheight": 104,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "stepping_stones"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "terrain"
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "image": "../sprites/terrain/grass_square_a.png",
+      "imagewidth": 120,
+      "imageheight": 89,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "grass_square_a"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "terrain"
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "image": "../sprites/terrain/grass_square_b.png",
+      "imagewidth": 94,
+      "imageheight": 81,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "grass_square_b"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "terrain"
+        }
+      ]
+    },
+    {
+      "id": 70,
+      "image": "../sprites/terrain/grass_edge_a.png",
+      "imagewidth": 66,
+      "imageheight": 80,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "grass_edge_a"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "terrain"
+        }
+      ]
+    },
+    {
+      "id": 71,
+      "image": "../sprites/terrain/grass_edge_b.png",
+      "imagewidth": 63,
+      "imageheight": 73,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "grass_edge_b"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "terrain"
+        }
+      ]
+    },
+    {
+      "id": 72,
+      "image": "../sprites/terrain/grass_strip.png",
+      "imagewidth": 102,
+      "imageheight": 58,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "grass_strip"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "terrain"
+        }
+      ]
+    },
+    {
+      "id": 73,
+      "image": "../sprites/terrain/grass_tiny_a.png",
+      "imagewidth": 50,
+      "imageheight": 48,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "grass_tiny_a"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "terrain"
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "image": "../sprites/terrain/grass_tiny_b.png",
+      "imagewidth": 54,
+      "imageheight": 56,
+      "properties": [
+        {
+          "name": "asset_name",
+          "type": "string",
+          "value": "grass_tiny_b"
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "value": "terrain"
+        }
+      ]
+    }
+  ]
+}

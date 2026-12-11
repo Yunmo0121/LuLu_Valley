@@ -1,0 +1,28 @@
+{
+  "image": "fishing_feedback.png",
+  "frameWidth": 112,
+  "frameHeight": 96,
+  "frames": [
+    {
+      "index": 0,
+      "name": "bobber_idle",
+      "duration_ms": 450
+    },
+    {
+      "index": 1,
+      "name": "bobber_ripple",
+      "duration_ms": 450
+    },
+    {
+      "index": 2,
+      "name": "bobber_bite",
+      "duration_ms": 300
+    },
+    {
+      "index": 3,
+      "name": "bobber_splash",
+      "duration_ms": 250
+    }
+  ],
+  "note": "Use idle/ripple as loop; bite and splash as state transitions, not one continuous loop."
+}
