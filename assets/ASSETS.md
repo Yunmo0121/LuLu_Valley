@@ -21,6 +21,7 @@
 | `maps/windmill/` | 风车房：整张外观、一层工具间和二层仓库原画、拆好的家具和农具小图、Tiled 示例地图、原图 | 你们给的 Lulu_Valley_Windmill_Tiled_V2 包，原样放进来 | `Windmill1F.tmx`、`Windmill2F.tmx` 是我们按游戏写的室内地图（可走区域、楼梯、出口、工作台和货架） |
 | `maps/wheat_shop/` | 小麦杂货铺：整张外观、室内原画和拆好的家具小图、Tiled 示例地图、原图 | 你们给的 Lulu_Valley_Wheat_Shop_Tiled 包，原样放进来 | `WheatShop.tmx` 是我们按游戏写的室内地图（可走区域、出口、柜台） |
 | `maps/pond/` | 池塘：完整原画、水面、浮标动画、鱼、码头和植物小图、Tiled 示例地图 | 你们给的 Lulu_Valley_Pond_Tiled 包，原样放进来 | `pond_base.png` 是 `valley/scripts/make_pond_base.py` 去掉画上鱼线和浮标的底图，其余像素没动 |
+| `maps/trees/` | 绿树和海棠树 | 你们给的图（`trees_original.webp`，原样保存） | `tree_green.png`、`tree_haitang.png` 是 `valley/scripts/make_trees.py` 按原图 8 像素的格子缩回原本像素大小切出来的，没有重画 |
 | `minigames/*` | 三个小游戏，角色精灵内嵌在文件里 | 项目内生成，角色画像来自 Kristie | |
 
 所有原画只用于本项目，请勿另作他用。
