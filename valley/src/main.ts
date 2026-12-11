@@ -16,7 +16,7 @@ import { FarmScene } from './scenes/FarmScene';
 import { t } from './i18n/t';
 
 const args = [speedFrom(location.search), localStorage, look] as const;
-const farmFirst = new URLSearchParams(location.search).has('farm');
+const farmFirst = new URLSearchParams(location.search).has('farm') || location.hash === '#farm';
 
 const game = new Phaser.Game({
   type: Phaser.AUTO,
