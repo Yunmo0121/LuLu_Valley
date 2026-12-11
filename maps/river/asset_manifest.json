@@ -1,0 +1,36 @@
+{
+  "source": "Latest simplified generated river and bridge illustration",
+  "original_size": [
+    1774,
+    887
+  ],
+  "assets": [
+    {
+      "id": 0,
+      "image": "../sprites/river_bridge_scene.png",
+      "imagewidth": 1774,
+      "imageheight": 887,
+      "properties": [
+        {
+          "name": "asset_key",
+          "type": "string",
+          "value": "river_bridge_scene"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "image": "../sprites/bridge_cutout_draft.png",
+      "imagewidth": 811,
+      "imageheight": 477,
+      "properties": [
+        {
+          "name": "asset_key",
+          "type": "string",
+          "value": "bridge_cutout_draft"
+        }
+      ]
+    }
+  ],
+  "notes": "Bridge cutout is a manually traced draft; scene contains baked-in bridge and scenery. Reference detail crops are opaque."
+}

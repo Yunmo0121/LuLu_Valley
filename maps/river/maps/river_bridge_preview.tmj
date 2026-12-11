@@ -1,0 +1,187 @@
+{
+  "type": "map",
+  "version": "1.10",
+  "tiledversion": "1.11.0",
+  "orientation": "orthogonal",
+  "renderorder": "right-down",
+  "width": 28,
+  "height": 28,
+  "tilewidth": 64,
+  "tileheight": 32,
+  "infinite": false,
+  "nextlayerid": 4,
+  "nextobjectid": 5,
+  "tilesets": [
+    {
+      "firstgid": 1,
+      "source": "river_bridge.tsj"
+    }
+  ],
+  "layers": [
+    {
+      "id": 1,
+      "name": "Original artwork",
+      "type": "imagelayer",
+      "image": "../sprites/river_bridge_scene.png",
+      "x": 0,
+      "y": 0,
+      "offsetx": 0,
+      "offsety": 0,
+      "opacity": 1,
+      "visible": true
+    },
+    {
+      "id": 2,
+      "name": "Draft water collision (review)",
+      "type": "objectgroup",
+      "opacity": 0.6,
+      "visible": false,
+      "objects": [
+        {
+          "id": 1,
+          "name": "Upper water",
+          "type": "water",
+          "x": 0,
+          "y": 0,
+          "polygon": [
+            {
+              "x": 801,
+              "y": 226
+            },
+            {
+              "x": 1242,
+              "y": 0
+            },
+            {
+              "x": 1653,
+              "y": 0
+            },
+            {
+              "x": 1458,
+              "y": 246
+            },
+            {
+              "x": 1160,
+              "y": 421
+            },
+            {
+              "x": 1068,
+              "y": 339
+            }
+          ],
+          "visible": true,
+          "rotation": 0,
+          "width": 0,
+          "height": 0
+        },
+        {
+          "id": 2,
+          "name": "Lower water",
+          "type": "water",
+          "x": 0,
+          "y": 0,
+          "polygon": [
+            {
+              "x": 0,
+              "y": 887
+            },
+            {
+              "x": 154,
+              "y": 683
+            },
+            {
+              "x": 380,
+              "y": 575
+            },
+            {
+              "x": 534,
+              "y": 493
+            },
+            {
+              "x": 790,
+              "y": 554
+            },
+            {
+              "x": 903,
+              "y": 678
+            },
+            {
+              "x": 1129,
+              "y": 887
+            }
+          ],
+          "visible": true,
+          "rotation": 0,
+          "width": 0,
+          "height": 0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Draft bridge walk area (review)",
+      "type": "objectgroup",
+      "opacity": 0.6,
+      "visible": false,
+      "objects": [
+        {
+          "id": 3,
+          "name": "Bridge deck",
+          "type": "walkable",
+          "x": 0,
+          "y": 0,
+          "polygon": [
+            {
+              "x": 410,
+              "y": 422
+            },
+            {
+              "x": 571,
+              "y": 340
+            },
+            {
+              "x": 719,
+              "y": 318
+            },
+            {
+              "x": 857,
+              "y": 357
+            },
+            {
+              "x": 1047,
+              "y": 478
+            },
+            {
+              "x": 1098,
+              "y": 522
+            },
+            {
+              "x": 991,
+              "y": 569
+            },
+            {
+              "x": 816,
+              "y": 459
+            },
+            {
+              "x": 669,
+              "y": 408
+            },
+            {
+              "x": 534,
+              "y": 424
+            },
+            {
+              "x": 462,
+              "y": 463
+            }
+          ],
+          "visible": true,
+          "rotation": 0,
+          "width": 0,
+          "height": 0
+        }
+      ]
+    }
+  ]
+}

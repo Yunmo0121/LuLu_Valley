@@ -1,0 +1,39 @@
+{
+  "type": "tileset",
+  "version": "1.10",
+  "tiledversion": "1.11.0",
+  "name": "River Bridge",
+  "tilewidth": 1774,
+  "tileheight": 887,
+  "tilecount": 2,
+  "columns": 0,
+  "objectalignment": "bottomleft",
+  "tiles": [
+    {
+      "id": 0,
+      "image": "../sprites/river_bridge_scene.png",
+      "imagewidth": 1774,
+      "imageheight": 887,
+      "properties": [
+        {
+          "name": "asset_key",
+          "type": "string",
+          "value": "river_bridge_scene"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "image": "../sprites/bridge_cutout_draft.png",
+      "imagewidth": 811,
+      "imageheight": 477,
+      "properties": [
+        {
+          "name": "asset_key",
+          "type": "string",
+          "value": "bridge_cutout_draft"
+        }
+      ]
+    }
+  ]
+}
