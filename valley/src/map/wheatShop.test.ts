@@ -1,22 +1,22 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from 'vitest';
 import { toTile } from './grid';
-import { forHome } from './home';
-import { valleyMap, wheatShop } from './maps';
+import { wheatShop } from './maps';
+import { buildValley } from './valley';
 import { blocked, findPath } from './walk';
 import { SHOP_AREAS } from './wheatShop';
 
 const centre = (a: { x: number; y: number; width: number; height: number }) => ({ x: a.x + a.width / 2, y: a.y + a.height / 2 });
 
 describe("Xiaomai's shop in the valley", () => {
-  const map = { ...forHome(valleyMap, 'tent'), areas: [...forHome(valleyMap, 'tent').areas, ...SHOP_AREAS] };
+  const map = buildValley('tent');
   const door = toTile(map, centre(SHOP_AREAS.find((a) => a.type === 'shop_door')!));
   const out = toTile(map, SHOP_AREAS.find((a) => a.name === 'from_shop')!);
   const home = toTile(map, map.areas.find((a) => a.name === 'spawn_li')!);
 
   it('walls are solid but the door is not', () => {
-    expect(blocked(map, toTile(map, { x: 640, y: 310 }))).toBe(true);
-    expect(blocked(map, toTile(map, { x: 700, y: 310 }))).toBe(true);
+    expect(blocked(map, toTile(map, { x: 652, y: 340 }))).toBe(true);
+    expect(blocked(map, toTile(map, { x: 712, y: 340 }))).toBe(true);
     expect(blocked(map, door)).toBe(false);
     expect(blocked(map, out)).toBe(false);
   });

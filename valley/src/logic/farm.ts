@@ -71,3 +71,22 @@ export function tapPlot(
   const bag = { ...state.bag, [to]: { ...state.bag[to], [plot.crop]: count } };
   return { state: { ...state, plots, bag }, result: { kind: 'harvested', crop: plot.crop, to, count } };
 }
+
+// The second valley moved the gardens. Crops planted before move with their garden,
+// once: each garden says where it was (`was`, in tiles) and saves remember they moved.
+export function movePlots(state: FarmState, areas: Area[], tile: number): FarmState {
+  if (state.layout === 2) return { ...state };
+  const plots: FarmState['plots'] = {};
+  for (const [key, plot] of Object.entries(state.plots)) {
+    const [x, y] = key.split(',').map(Number);
+    const farm = areas.find((a) => {
+      if (a.type !== 'farm' || !a.props.was) return false;
+      const [wx, wy] = a.props.was.split(',').map(Number);
+      return x >= wx && x < wx + a.width / tile && y >= wy && y < wy + a.height / tile;
+    });
+    if (!farm) continue;
+    const [wx, wy] = farm.props.was.split(',').map(Number);
+    plots[plotKey(x - wx + farm.x / tile, y - wy + farm.y / tile)] = plot;
+  }
+  return { ...state, plots, layout: 2 };
+}

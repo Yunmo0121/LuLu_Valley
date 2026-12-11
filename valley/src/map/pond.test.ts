@@ -1,17 +1,11 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from 'vitest';
 import { toTile } from './grid';
-import { forHome } from './home';
-import { valleyMap } from './maps';
-import { FISHING, FISH, HIDDEN_OBJECTS, pickFish, POND_AREAS, toWorld } from './pond';
+import { FISHING, FISH, pickFish, toWorld } from './pond';
+import { buildValley } from './valley';
 import { blocked, findPath } from './walk';
 
-const valley = forHome(valleyMap, 'tent');
-const map = {
-  ...valley,
-  objects: valley.objects.filter((o) => !HIDDEN_OBJECTS.some((h) => o.name === h.name && Math.hypot(o.x - h.near.x, o.y - h.near.y) < 4)),
-  areas: [...valley.areas.filter((a) => !(a.name === 'rock footprint' && a.x === 552)), ...POND_AREAS],
-};
+const map = buildValley('tent');
 const at = (p: { x: number; y: number }) => toTile(map, p);
 
 describe('the pond', () => {
@@ -30,10 +24,6 @@ describe('the pond', () => {
     const home = at(map.areas.find((a) => a.name === 'spawn_li')!);
     expect(findPath(map, at(toWorld([658, 355])), at(FISHING.stand)).length).toBeGreaterThan(0);
     expect(findPath(map, home, at(FISHING.stand)).length).toBeGreaterThan(0);
-  });
-
-  it('hides only the rock that stood where the dock is', () => {
-    expect(valley.objects.filter((o) => o.name === 'rock').length - map.objects.filter((o) => o.name === 'rock').length).toBe(1);
   });
 
   it('picks fish by their weights', () => {

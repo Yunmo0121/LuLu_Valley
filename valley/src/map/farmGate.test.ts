@@ -2,12 +2,11 @@
 import { describe, expect, it } from 'vitest';
 import { FARM_GATE } from './farmGate';
 import { toTile } from './grid';
-import { forHome } from './home';
-import { valleyMap } from './maps';
+import { buildValley } from './valley';
 import { blocked, findPath } from './walk';
 
 describe('the way into Lulu Farm', () => {
-  const map = forHome(valleyMap, 'tent');
+  const map = buildValley('tent');
   const [gate, back] = FARM_GATE;
   const home = toTile(map, map.areas.find((a) => a.name === 'spawn_li')!);
   const out = toTile(map, back);

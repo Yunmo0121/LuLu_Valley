@@ -3,24 +3,22 @@ import { showToast } from '../hud';
 import { cropName, t } from '../i18n/t';
 import { gameNow } from '../logic/clock';
 import { cropStage } from '../logic/crops';
-import { farmsFrom, plotAt, plotKey, tapPlot, type TapResult } from '../logic/farm';
+import { farmsFrom, movePlots, plotAt, plotKey, tapPlot, type TapResult } from '../logic/farm';
 import { loadFarm, saveFarm, saveKey } from '../logic/storage';
 import type { Crop, FarmState, PlayerId } from '../logic/types';
 import { toScreen, type Tile } from '../map/grid';
-import { forHome } from '../map/home';
 import { FARM_GATE } from '../map/farmGate';
-import { SHOP_AREAS, SHOP_PICTURE } from '../map/wheatShop';
-import { NEW_TREES, TREE_AREAS, TREE_SCALE } from '../map/trees';
-import { CELL, layRoads, ROADSIDE } from '../map/roads';
-import { roadPieces } from '../map/maps';
-import { RIVER, RIVER_AREAS, RIVER_FLOW, RIVER_RAILS, WATERFALL } from '../map/river';
-import { DOOR_PROMPT, RESTAURANT_AREAS, RESTAURANT_PICTURE, RESTAURANT_REPLACES } from '../map/restaurant';
+import { SHOP_PICTURE } from '../map/wheatShop';
+import { BRIDGE, GROUND_LAYERS, PAINTED_TREES, TREE_SCALE } from '../map/ground';
+import { groundPictures } from '../map/maps';
+import { buildValley } from '../map/valley';
+import { DOOR_PROMPT, RESTAURANT_PICTURE } from '../map/restaurant';
 import { openKitchen } from '../kitchen';
-import { WINDMILL_AREAS, WINDMILL_PICTURE, WINDMILL_REPLACES } from '../map/windmill';
-import { DUCKS_AT, FISHING, HIDDEN_AREAS, HIDDEN_OBJECTS, POND, POND_AREAS, type FishId } from '../map/pond';
+import { WINDMILL_PICTURE } from '../map/windmill';
+import { FISHING, type FishId } from '../map/pond';
 import { Fishing, loadBobber } from './fishing';
 import { valleyMap } from '../map/maps';
-import type { Area, ValleyMap } from '../map/tmx';
+import type { Area } from '../map/tmx';
 import type { Store } from '../logic/storage';
 import type { Look } from '../look/types';
 import { addOutdoor, celebrate } from './ambient';
@@ -57,7 +55,7 @@ export class ValleyScene extends WalkScene {
   preload() {
     super.preload();
     loadBobber(this);
-    for (const [key, url] of Object.entries(roadPieces)) if (!this.textures.exists(key)) this.load.image(key, url);
+    for (const [key, url] of Object.entries(groundPictures)) if (!this.textures.exists(key)) this.load.image(key, url);
   }
 
   private now() {
@@ -65,10 +63,9 @@ export class ValleyScene extends WalkScene {
   }
 
   create() {
-    this.map = forHome(valleyMap, this.home);
-    // the way into Lulu Farm, at the east side of the shared field
-    this.map = withPond({ ...this.map, areas: [...this.map.areas, ...FARM_GATE, ...SHOP_AREAS, ...WINDMILL_AREAS, ...TREE_AREAS, ...RIVER_AREAS, ...RESTAURANT_AREAS] });
-    this.farm = loadFarm(this.store, saveKey(this.speed));
+    this.map = buildValley(this.home);
+    this.farm = movePlots(loadFarm(this.store, saveKey(this.speed)), this.map.areas, this.map.tileWidth);
+    saveFarm(this.store, saveKey(this.speed), this.farm);
     this.plots.clear();
     this.drawTiles();
     this.drawPlots();
@@ -76,8 +73,7 @@ export class ValleyScene extends WalkScene {
     this.startWorld(this.spot(from), NO_SHADOW);
     this.gateSign();
     this.drawShop();
-    this.drawRoads();
-    this.drawRiver();
+    this.drawGround();
     this.drawPond();
     addOutdoor(this, this.map, this.look);
     const pinned: number | undefined = this.registry.get('hour');
@@ -170,44 +166,19 @@ export class ValleyScene extends WalkScene {
     });
   }
 
-  // ---- roads ----
+  // ---- paths, fields, the river and its bridge ----
 
-  private drawRoads() {
-    // over the grass tiles, under everything painted
-    // a touch over the cell, so the pieces overlap where they meet
-    for (const p of layRoads()) this.add.image(p.x + CELL / 2, p.y + CELL / 2, p.key).setScale(0.5 * 1.08).setDepth(-2.8);
-    for (const d of ROADSIDE) this.add.image(d.x, d.y, d.key).setOrigin(0.5, 1).setScale(0.5).setDepth(d.y);
-  }
-
-  // ---- the river ----
-
-  private drawRiver() {
-    const r = RIVER;
-    // between the tiles (-3) and the pond picture (-2), which hides where the river ends
-    this.add.image(r.x, r.y, r.key).setOrigin(0).setScale(r.scale).setDepth(-2.5);
-    for (const rail of RIVER_RAILS) this.add.image(rail.x, rail.y, rail.key).setOrigin(0).setScale(r.scale).setDepth(rail.sortY);
-    // the waterfall: its own pixels sliding down a touch and back, over and over
-    const w = WATERFALL;
-    // one texture pixel lower, so it lands on whole screen pixels; only its fade moves
-    const fall = this.add
-      .image(r.x, r.y + 0.5, r.key)
-      .setOrigin(0)
-      .setScale(r.scale)
-      .setCrop(w.sx * 2, w.sy * 2, w.sw * 2, w.sh * 2)
-      .setDepth(-2.4)
-      .setAlpha(0);
-    this.tweens.add({ targets: fall, alpha: 0.6, duration: 420, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
-    // the river: two stretches of its own surface drifting a pixel downstream and back
-    for (const c of RIVER_FLOW) {
-      const flow = this.add.image(r.x + c.dx, r.y + c.dy, r.key).setOrigin(0).setScale(r.scale).setCrop(c.sx * 2, c.sy * 2, c.sw * 2, c.sh * 2).setDepth(-2.4).setAlpha(0);
-      this.tweens.add({ targets: flow, alpha: 0.5, duration: 1300, delay: c.delay, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
-    }
+  private drawGround() {
+    for (const g of GROUND_LAYERS) this.add.image(0, 0, g.key).setOrigin(0).setScale(0.5).setDepth(g.depth);
+    const b = BRIDGE;
+    this.add.image(b.x, b.y, b.key).setOrigin(0).setScale(0.5).setDepth(-2.4);
+    // the near rail stands in front of anyone on the deck
+    this.add.image(b.x, b.y, b.front).setOrigin(0).setScale(0.5).setDepth(b.frontSortY);
   }
 
   // ---- the pond ----
 
   private drawPond() {
-    this.add.image(POND.x, POND.y, POND.key).setOrigin(0).setScale(POND.scale).setDepth(-2);
     this.fishing = new Fishing(this, (fish) => this.keepFish(fish), () => {
       const p = toScreen(this.map, this.leadAt);
       return { x: p.x, y: p.y };
@@ -285,7 +256,7 @@ export class ValleyScene extends WalkScene {
       .setResolution(4)
       .setDepth(10_000)
       .setVisible(false);
-    for (const t of NEW_TREES) {
+    for (const t of PAINTED_TREES) {
       const img = this.add.image(t.x, t.y, t.key).setOrigin(0.5, 1).setScale(TREE_SCALE).setDepth(t.y);
       this.shadow(t.x, t.y - 3, img.displayWidth * 0.55);
     }
@@ -311,7 +282,7 @@ export class ValleyScene extends WalkScene {
       const { width, height, tileWidth: tw, tileHeight: th } = this.map;
       const tex = this.textures.createCanvas(key, width * tw, height * th)!;
       for (const layer of this.map.layers) {
-        if (!layer.visible || layer.name.startsWith('Collision') || layer.name === 'Paths') continue;
+        if (!layer.visible) continue;
         layer.data.forEach((gid, i) => {
           const sheet = this.map.sheets.find((s) => gid >= s.firstgid && gid < s.firstgid + s.count);
           if (!sheet) return;
@@ -340,29 +311,6 @@ export class ValleyScene extends WalkScene {
   }
 }
 
-
-// the painted pond stands where the tiled one was
-function withPond(map: ValleyMap): ValleyMap {
-  const near = (o: { x: number; y: number }, p: { x: number; y: number }) => Math.hypot(o.x - p.x, o.y - p.y) < 4;
-  // the little ground specks of the old grass stay off the painted river and pond
-  const under = (o: { x: number; y: number }) =>
-    [RIVER, { x: POND.x, y: POND.y, width: POND.width * POND.scale, height: POND.height * POND.scale }].some(
-      (r) => o.x >= r.x && o.x < r.x + r.width && o.y >= r.y && o.y < r.y + r.height,
-    );
-  return {
-    ...map,
-    decor: map.decor.filter((o) => !under(o)),
-    objects: map.objects.filter(
-      (o) => ![...HIDDEN_OBJECTS, WINDMILL_REPLACES.object, RESTAURANT_REPLACES.object].some((h) => o.name === h.name && near(o, h.near)),
-    ),
-    areas: [
-      ...map.areas
-        .filter((a) => ![...HIDDEN_AREAS, WINDMILL_REPLACES.area, RESTAURANT_REPLACES.area].some((h) => a.name === h.name && near(a, h.near)))
-        .map((a) => (a.type === 'ducks' ? { ...a, ...DUCKS_AT } : a)),
-      ...POND_AREAS,
-    ],
-  };
-}
 
 const nameOf = (id: PlayerId) => players.find((p) => p.id === id)!.name;
 

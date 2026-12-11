@@ -60,9 +60,7 @@ export const images = {
         '../../../maps/windmill/sprites/toolroom_interior.png',
         '../../../maps/windmill/sprites/storage_interior.png',
         '../../../maps/trees/*.png',
-        '../../../maps/river/river_valley.png',
         '../../../maps/kitchen/restaurant_valley.png',
-        '../../../maps/river/rail_*.png',
       ],
       { eager: true, query: '?url', import: 'default' },
     ),
@@ -76,10 +74,10 @@ export const windmillProps = url(
   (p) => `windmill/${p.slice(p.lastIndexOf('/') + 1)}`,
 );
 
-// road pieces, scaled for the valley by make_roads.py
-export const roadPieces = url(
-  import.meta.glob<string>('../../../maps/roads/valley/*.png', { eager: true, query: '?url', import: 'default' }),
-  (p) => `road/${p.slice(p.lastIndexOf('/') + 1)}`,
+// the valley's ground pictures, made by make_valley.py
+export const groundPictures = url(
+  import.meta.glob<string>('../../../maps/valley/v2/*.png', { eager: true, query: '?url', import: 'default' }),
+  (p) => `v2/${p.slice(p.lastIndexOf('/') + 1)}`,
 );
 
 // bobber idle, ripple, bite and splash, 112×96 each

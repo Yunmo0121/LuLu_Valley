@@ -21,6 +21,8 @@ export interface Plot {
 }
 
 export interface FarmState {
+  // 2 once the plots moved to the second valley
+  layout?: number;
   home: Home;
   plots: Record<string, Plot>;
   bag: Record<PlayerId, Record<string, number>>;

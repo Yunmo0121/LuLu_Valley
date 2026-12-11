@@ -22,3 +22,4 @@
 | 风车房 | 风车房：原画外观和两层室内，一层工作台存取农具，二层仓库存东西，楼梯上下；Farm 换成低饱和新版美术 | [stage-windmill.md](stage-windmill.md) |
 | 道路和河流 | 河流和小桥原画换掉中间的小溪；泥巴路、石头路、木板路铺满山谷 | [stage-roads-river.md](stage-roads-river.md) |
 | 噜噜餐厅 | 易拉罐餐厅放进山谷，进门直接玩噜闹厨房，出来回到门口 | [stage-kitchen.md](stage-kitchen.md) |
+| 山谷第二版 | 树林边界、弯曲小路、小溪接池塘、单独的小桥、土埂菜地，重新排了位置 | [stage-valley-v2.md](stage-valley-v2.md) |

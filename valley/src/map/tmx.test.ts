@@ -8,21 +8,21 @@ describe('parseMap on the valley map', () => {
   it('reads the grid and its tile layers', () => {
     expect(map).toMatchObject({ width: 48, height: 32, tileWidth: 16, tileHeight: 16 });
     const names = map.layers.map((l) => l.name);
-    expect(names).toEqual(expect.arrayContaining(['Grass', 'Cliffs', 'Paths', 'Water', 'Bridge', 'Farm Soil', 'Collision - Terrain']));
+    expect(names).toEqual(['Ground']);
     expect(map.layers.every((l) => l.data.length === 48 * 32)).toBe(true);
     expect(map.sheets.find((s) => s.image === 'grass.png')).toBeDefined();
   });
 
   it('anchors every drawn object at its bottom centre', () => {
     const cottage = map.objects.find((o) => o.name === 'cottage')!;
-    expect(cottage.x).toBe(82 + 92 / 2);
+    expect(cottage.x).toBe(186 + 92 / 2);
     const tent = map.objects.find((o) => o.name === 'lu_home')!;
-    expect(tent.x).toBe(80 + 96 / 2);
+    expect(tent.x).toBe(184 + 96 / 2);
   });
 
-  it('reads the windmill and smoke animations', () => {
-    const windmill = map.objects.find((o) => o.name.startsWith('windmill'))!;
-    expect(map.anims.get(windmill.gid)?.frames).toHaveLength(8);
+  it('reads the chimney smoke animation', () => {
+    const smoke = map.objects.find((o) => o.name.startsWith('smoke'))!;
+    expect(map.anims.get(smoke.gid)?.frames).toHaveLength(6);
   });
 
   it('splits the farms between the two capybaras and a shared one', () => {

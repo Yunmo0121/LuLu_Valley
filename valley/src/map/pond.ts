@@ -4,7 +4,7 @@ import type { Area } from './tmx';
 // is drawn at a third of its size, which covers the tiled pond and leaves the dock wide
 // enough for a capybara. Shapes are in the painting's pixels, from pond_original.tmj
 // where it has them.
-export const POND = { key: 'pond_base.png', x: 350, y: 271, scale: 1 / 3, width: 758, height: 447 };
+export const POND = { key: 'pond_base.png', x: 330, y: 332, scale: 1 / 3, width: 758, height: 447 };
 
 type Pt = [number, number];
 export const toWorld = ([ax, ay]: Pt) => ({ x: POND.x + ax * POND.scale, y: POND.y + ay * POND.scale });
@@ -54,11 +54,8 @@ export const FISHING = {
   rodTip: toWorld([466, 103]),
 };
 
-// tiles and objects of the old pond the painting now stands on
-export const HIDDEN_OBJECTS = [{ name: 'rock', near: { x: 560.5, y: 320 } }];
-export const HIDDEN_AREAS = [{ name: 'rock footprint', near: { x: 552, y: 311 } }];
 // the ducks keep to open water, clear of the bobber
-export const DUCKS_AT = { x: 470, y: 375 };
+export const DUCKS_AT = { x: 450, y: 436 };
 
 // three of the pack's six fish for now, the commonest first
 export const FISH = [

@@ -165,11 +165,14 @@ function waterPoints(map: ValleyMap) {
   map.layers.find((l) => l.name === 'Water')?.data.forEach((gid, i) => {
     if (gid) pts.push(toScreen(map, { tx: (i % map.width) + 0.5, ty: Math.floor(i / map.width) + 0.5 }));
   });
+  // the second valley's river is painted: its shapes say where the water is
+  for (const a of map.areas) if (a.name.startsWith('river ') && a.width > 10) pts.push({ x: a.x + a.width / 2, y: a.y + a.height / 2 });
   return pts;
 }
 
 function sparkles(scene: Phaser.Scene, map: ValleyMap) {
   const water = waterPoints(map);
+  if (!water.length) return;
   for (let i = 0; i < 36; i++) {
     const s = scene.add.image(0, 0, 'spark').setDepth(-2).setAlpha(0).setScale(size(map));
     const twinkle = () => {
