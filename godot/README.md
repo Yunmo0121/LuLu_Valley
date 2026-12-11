@@ -37,10 +37,10 @@ godot --headless --path godot --export-release Web build/web/index.html
 
 ## 文件
 
-- `src/game.gd`：两只噜的共享状态和场景切换（圆形转场）。
-- `src/map/`：读 Tiled 地图、画地图、走路和找路。
-- `src/actors/`：两只噜：转身、走路帧、跟随。
+- `src/core/game.gd`：两只噜的共享状态和场景切换（圆形转场）。
+- `src/world/map/`：读 Tiled 地图、画地图、走路和找路。
+- `src/player/`：两只噜：转身、走路帧、跟随。
 - `src/world/`：天色、天气、灯光、水面、倒影、调色、湖边画法。
 - `src/scenes/`：湖边（横向）、山谷（斜俯视）、帐篷（室内剖面）、春天山谷（`spring.tscn`）。
-- `src/hd2d/`：HD-2D 春天山谷：地形、着色器、两只噜、搭场景。`tools/hd2d/` 生成它的地形和贴图。
+- `src/world/hd2d/`：HD-2D 春天山谷：地形、着色器、两只噜、搭场景。`tools/hd2d/` 生成它的地形和贴图。
 - `tools/sync.py`：同步地图和素材；`tools/shot.tscn`：不开窗口也能截图检查画面；`tools/tour.tscn`：春天山谷各处截图。

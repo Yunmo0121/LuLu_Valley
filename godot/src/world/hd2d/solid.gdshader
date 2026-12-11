@@ -19,4 +19,4 @@ void fragment() {
 	SPECULAR = 0.0;
 }
 
-#include "res://src/hd2d/toon.gdshaderinc"
+#include "res://src/world/hd2d/toon.gdshaderinc"

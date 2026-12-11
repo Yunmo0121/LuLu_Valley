@@ -35,7 +35,7 @@ static func terrain(g: Ground) -> Node3D:
 				st.add_index(k)
 	st.generate_normals()
 	var mesh := st.commit()
-	var m := _shader("res://src/hd2d/terrain.gdshader")
+	var m := _shader("res://src/world/hd2d/terrain.gdshader")
 	m.set_shader_parameter("top_tex", load(HD + "top.png"))
 	m.set_shader_parameter("rock_tex", load(HD + "tex/rock.png"))
 	m.set_shader_parameter("soil_tex", load(HD + "tex/soil.png"))
@@ -58,7 +58,7 @@ static func sprite(tex: Texture2D, texel := ENV_TEXEL, sway := 0.0, phase := 0.0
 	var mi := MeshInstance3D.new()
 	var q := QuadMesh.new()
 	mi.mesh = q
-	var m := _shader("res://src/hd2d/sprite.gdshader")
+	var m := _shader("res://src/world/hd2d/sprite.gdshader")
 	m.set_shader_parameter("tex", tex)
 	m.set_shader_parameter("sway", sway)
 	m.set_shader_parameter("phase", phase)
@@ -101,7 +101,7 @@ static func box(size: Vector3, tex: String, tile := 2.0) -> MeshInstance3D:
 	var b := BoxMesh.new()
 	b.size = size
 	mi.mesh = b
-	var m := _shader("res://src/hd2d/solid.gdshader")
+	var m := _shader("res://src/world/hd2d/solid.gdshader")
 	m.set_shader_parameter("tex", load(HD + "tex/" + tex + ".png"))
 	m.set_shader_parameter("tile", tile)
 	mi.material_override = m
@@ -129,7 +129,7 @@ static func tent(width := 3.4, depth := 3.6, height := 2.7) -> Node3D:
 	st.generate_normals()
 	var mi := MeshInstance3D.new()
 	mi.mesh = st.commit()
-	var m := _shader("res://src/hd2d/solid.gdshader")
+	var m := _shader("res://src/world/hd2d/solid.gdshader")
 	m.set_shader_parameter("tex", load(HD + "tex/canvas.png"))
 	m.set_shader_parameter("tile", 2.0)
 	mi.material_override = m
@@ -230,7 +230,7 @@ static func blossom_tree(rng: RandomNumberGenerator) -> Node3D:
 		cyl.height = a.distance_to(b)
 		cyl.radial_segments = 7
 		limb.mesh = cyl
-		var m := _shader("res://src/hd2d/solid.gdshader")
+		var m := _shader("res://src/world/hd2d/solid.gdshader")
 		m.set_shader_parameter("tex", load(HD + "tex/bark.png"))
 		m.set_shader_parameter("tile", 1.0)
 		limb.material_override = m

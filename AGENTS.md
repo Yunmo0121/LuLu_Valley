@@ -6,6 +6,7 @@
 
 - 能玩的是网页版 `valley/`（Phaser 3 + TypeScript）。`godot/` 是试验，不要把新玩法只做在那边。
 - 跑测试和构建：`cd valley && npx vitest run && npx tsc --noEmit -p . && npm run build`
+- Godot 测试：`godot --headless --path godot -s tests/run.gd`
 - 本地运行：`cd valley && npm install && npm run dev`
 
 ## 规矩

@@ -23,14 +23,14 @@
 
 | 东西 | 在哪 | Godot 里怎么用 |
 |---|---|---|
-| 山谷地图 | `maps/valley/valley.tmx` + 图块 | 原样读 `.tmx`（`godot/src/map/tmx_map.gd`），Tiled 里改完同步一下就行 |
+| 山谷地图 | `maps/valley/valley.tmx` + 图块 | 原样读 `.tmx`（`godot/src/world/map/tmx_map.gd`），Tiled 里改完同步一下就行 |
 | 噜家帐篷 | `maps/luhome/` | 原样读，整张原画按 4:1 显示，遮挡图照旧排前后 |
 | 一层、两层小屋 | `maps/lulu_home/` | 地图已同步进来；房间地板是 Phaser 里用代码画的（`valley/src/look/room.ts`），还没移植 |
 | 角色和作物小图 | `valley/src/assets/sprites/` | 原样用 |
 | 原画 | `assets/` | 不动；需要新的小图时，还是用 `valley/scripts/` 里的脚本生成 |
 | 数据 | `valley/src/data/*.json`、`valley/src/i18n/text.json` | 同步到 `godot/data/`，读同一份 |
-| 走路、碰撞、找路 | `valley/src/map/walk.ts` | 规则一样，移植成 `godot/src/map/walk.gd`；找路换成 Godot 自带的 AStarGrid2D |
-| 转身、走路帧、跟随 | `valley/src/logic/motion.ts` | 移植成 `godot/src/actors/motion.gd` |
+| 走路、碰撞、找路 | `valley/src/map/walk.ts` | 规则一样，移植成 `godot/src/world/map/walk.gd`；找路换成 Godot 自带的 AStarGrid2D |
+| 转身、走路帧、跟随 | `valley/src/logic/motion.ts` | 移植成 `godot/src/player/motion.gd` |
 | 天色、天气 | `valley/src/logic/daylight.ts`、`weather.ts` | 移植成 `godot/src/world/daylight.gd`，算法完全一样，同一天两个版本天气相同 |
 | 湖边画法 | `valley/src/look/lake.ts` | 移植成 `godot/src/world/lake_paint.gd` |
 | 调色 | `valley/src/look/grade.ts` | 同一段着色器 |

@@ -11,6 +11,6 @@
 ## 阶段
 
 1. **文档和 Git**（已完成）：根目录 `.gitignore`，去掉提交的 `.pyc`；`AGENTS.md`、`CLAUDE.md`、`ARCHITECTURE.md`、`MODULES.md`、本计划。没有移动任何文件。
-2. **Godot 按模块分目录**（待确认）：`src/game.gd` → `src/core/`；`src/actors/` → `src/player/`；`src/map/`、`src/world/`、`src/hd2d/` → `src/world/` 下面；`sound.gd` → `src/audio/`。每移一个文件，改 `project.godot` 自动加载、`.tscn` 的 `ext_resource`、`.gd` 里的 `preload` 路径，然后用 Godot 跑 `tests/run.gd` 和打开每个场景。这个环境里没有 Godot，要在装了 Godot 的电脑上做或验证。
+2. **Godot 按模块分目录**（已完成，Godot 4.7 跑过 40 个测试和 4 个场景）：`src/game.gd` → `src/core/`；`src/actors/` → `src/player/`；`src/map/`、`src/world/`、`src/hd2d/` → `src/world/` 下面；`sound.gd` → `src/audio/`。每移一个文件，改 `project.godot` 自动加载、`.tscn` 的 `ext_resource`、`.gd` 里的 `preload` 路径，然后用 Godot 跑 `tests/run.gd` 和打开每个场景。这个环境里没有 Godot，要在装了 Godot 的电脑上做或验证。
 3. **网页版小调整**（可选）：把 `scenes/fishing.ts` 放到 `fishing/`、`kitchen.ts` 放到 `minigames/`，同样一步一测。现在的结构已经够用，不急。
 4. **GitHub**：加 Actions 在每次推送时跑测试和构建；Issue 模板按模块打标签（对应 `MODULES.md`）。

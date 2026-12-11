@@ -104,7 +104,7 @@ func _water(L: Dictionary) -> void:
 	plane.mesh = pm
 	plane.position = Vector3(ground.size.x / 2.0, L.water_y, ground.size.y / 2.0)
 	var m := ShaderMaterial.new()
-	m.shader = load("res://src/hd2d/stream.gdshader")
+	m.shader = load("res://src/world/hd2d/stream.gdshader")
 	m.set_shader_parameter("depth_tex", load(DIR + "/water.png"))
 	m.set_shader_parameter("flow_x", load(DIR + "/flow_x.png"))
 	m.set_shader_parameter("flow_z", load(DIR + "/flow_z.png"))
@@ -123,7 +123,7 @@ func _water(L: Dictionary) -> void:
 	q.size = Vector2(1.3, top - L.water_y + 0.2)
 	falls.mesh = q
 	var fm := ShaderMaterial.new()
-	fm.shader = load("res://src/hd2d/falls.gdshader")
+	fm.shader = load("res://src/world/hd2d/falls.gdshader")
 	fm.set_shader_parameter("water", Color("8fdcf0"))
 	fm.set_shader_parameter("foam", Color("f2fdff"))
 	fm.set_shader_parameter("height", q.size.y)

@@ -12,8 +12,8 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [autoload]
 
-Game="*res://src/game.gd"
-Sound="*res://src/sound.gd"
+Game="*res://src/core/game.gd"
+Sound="*res://src/audio/sound.gd"
 
 [display]
 

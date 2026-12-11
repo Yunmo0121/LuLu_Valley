@@ -4,16 +4,16 @@
 
 | 模块 | 网页版 `valley/src/` | Godot 版 `godot/` | 测试 |
 |---|---|---|---|
-| core 启动、存档、时间 | `main.ts`、`logic/storage.ts`、`logic/clock.ts` | `src/game.gd` | `logic/*.test.ts`、`tests/test_logic.gd` |
-| world 地图、走路、天气光照 | `map/`、`scenes/WalkScene.ts`、`scenes/ValleyScene.ts`、`scenes/light.ts`、`scenes/weather.ts`、`scenes/ambient.ts`、`look/` | `src/map/`、`src/world/`、`src/hd2d/`、`src/scenes/` | `map/*.test.ts`、`tests/test_map.gd`、`tests/test_hd2d.gd` |
-| player 两只噜 | `sprites.ts`、`scenes/WalkScene.ts`（跟随、领路） | `src/actors/` | `walk.test.ts` |
+| core 启动、存档、时间 | `main.ts`、`logic/storage.ts`、`logic/clock.ts` | `src/core/game.gd` | `logic/*.test.ts`、`tests/test_logic.gd` |
+| world 地图、走路、天气光照 | `map/`、`scenes/WalkScene.ts`、`scenes/ValleyScene.ts`、`scenes/light.ts`、`scenes/weather.ts`、`scenes/ambient.ts`、`look/` | `src/world/`（含 `map/`、`hd2d/`）、`src/scenes/` | `map/*.test.ts`、`tests/test_map.gd`、`tests/test_hd2d.gd` |
+| player 两只噜 | `sprites.ts`、`scenes/WalkScene.ts`（跟随、领路） | `src/player/` | `walk.test.ts` |
 | farming 山谷田地、Farm | `logic/farm.ts`、`logic/crops.ts`、`farm/`、`scenes/FarmScene.ts` | — | `logic/*.test.ts`、`farm/logic.test.ts` |
 | fishing 钓鱼 | `scenes/fishing.ts`、`map/pond.ts` | — | `map/pond.test.ts` |
 | buildings 家、杂货铺、风车房、餐厅 | `map/home.ts`、`map/wheatShop.ts`、`map/windmill.ts`、`map/restaurant.ts`、`scenes/HouseScene.ts` 等室内场景、`windmill/` | `src/scenes/tent.*` | 对应 `map/*.test.ts` |
 | minigames 小游戏 | `kitchen.ts`（打开噜闹厨房） | — | — |
 | inventory 背包、钱包、仓库 | `hud.ts`、`farm/trade.ts`、`windmill/` | — | `windmill/store.test.ts` |
 | ui 界面 | `hud.ts`、`farm/ui.ts`、`style.css`、`i18n/` | — | — |
-| audio 声音 | `sound.ts` | `src/sound.gd` | — |
+| audio 声音 | `sound.ts` | `src/audio/sound.gd` | — |
 | assets 素材 | `../maps/`、`../assets/`、`valley/scripts/`（生成） | `art/`、`assets/`、`tools/` | — |
 | docs | `../docs/` | `README.md` | — |
 
