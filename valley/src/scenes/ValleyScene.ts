@@ -8,6 +8,7 @@ import { loadFarm, saveFarm, saveKey } from '../logic/storage';
 import type { Crop, FarmState, PlayerId } from '../logic/types';
 import { toScreen, type Tile } from '../map/grid';
 import { forHome } from '../map/home';
+import { FARM_GATE } from '../map/farmGate';
 import { valleyMap } from '../map/maps';
 import type { Area } from '../map/tmx';
 import type { Store } from '../logic/storage';
@@ -44,11 +45,15 @@ export class ValleyScene extends WalkScene {
 
   create() {
     this.map = forHome(valleyMap, this.home);
+    // the way into Lulu Farm, at the east side of the shared field
+    this.map = { ...this.map, areas: [...this.map.areas, ...FARM_GATE] };
     this.farm = loadFarm(this.store, saveKey(this.speed));
     this.plots.clear();
     this.drawTiles();
     this.drawPlots();
-    this.startWorld(this.spot(this.entry === 'door' ? 'door_out' : `spawn_${this.active}`), NO_SHADOW);
+    const from = { door: 'door_out', farm: 'from_farm' }[this.entry] ?? `spawn_${this.active}`;
+    this.startWorld(this.spot(from), NO_SHADOW);
+    this.gateSign();
     addOutdoor(this, this.map, this.look);
     const pinned: number | undefined = this.registry.get('hour');
     const hour = () => pinned ?? hourOf(new Date());
@@ -65,6 +70,7 @@ export class ValleyScene extends WalkScene {
   }
 
   protected onArea(area: Area) {
+    if (area.type === 'farm_gate') this.leave('farm', {});
     if (area.type === 'door') this.leave('house', { floor: this.home === 'tent' ? 'tent' : '1f', from: 'outside' });
   }
 
@@ -118,6 +124,19 @@ export class ValleyScene extends WalkScene {
     super.refresh();
   }
 
+  private gateSign() {
+    const g = FARM_GATE[0];
+    const label = this.add
+      .text(g.x + g.width / 2 + 18, g.y + 24, `${t('farm.gate')} →`, {
+        fontFamily: 'ZCOOL KuaiLe', fontSize: '22px', color: '#fff7e6', stroke: '#5a3a1e', strokeThickness: 5,
+      })
+      .setOrigin(0.5, 1)
+      .setScale(0.5)
+      .setResolution(2)
+      .setDepth(g.y + 100);
+    this.tweens.add({ targets: label, y: label.y - 3, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+  }
+
   // bake the tile layers into one texture
   private drawTiles() {
     const key = 'valley-tiles';
@@ -153,6 +172,7 @@ export class ValleyScene extends WalkScene {
     }
   }
 }
+
 
 const nameOf = (id: PlayerId) => players.find((p) => p.id === id)!.name;
 
