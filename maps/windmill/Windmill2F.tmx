@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.11.0" backgroundcolor="#2e1c14" orientation="orthogonal" renderorder="right-down" width="10" height="10" tilewidth="32" tileheight="32" infinite="0" nextlayerid="4" nextobjectid="7">
+  <properties>
+    <property name="artPixelsPerLogicalPixel" type="int" value="2"/>
+  </properties>
+  <imagelayer id="1" name="Storage (upstairs)" offsetx="0" offsety="0">
+    <image source="sprites/storage_interior.png" width="282" height="316"/>
+  </imagelayer>
+  <objectgroup id="2" name="Walkable boundary">
+    <object id="1" name="Floor" type="WalkableBoundary" x="0" y="0">
+      <polygon points="100,167 190,167 212,190 198,215 192,262 160,270 160,314 110,314 108,270 96,250 96,210 100,190"/>
+    </object>
+  </objectgroup>
+  <objectgroup id="3" name="Gameplay - Portals and interactions">
+    <object id="2" name="FromDownstairs" type="spawn" x="154" y="256">
+      <properties><property name="from" value="1f"/></properties>
+      <point/>
+    </object>
+    <object id="3" name="Stairs down" type="stairs" x="112" y="292" width="46" height="22">
+      <properties><property name="to" value="1f"/></properties>
+    </object>
+    <object id="4" name="Shelves and crates" type="storage" x="25" y="30" width="262" height="140"/>
+    <object id="5" name="ShelfFront" type="spawn" x="164" y="186">
+      <point/>
+    </object>
+  </objectgroup>
+</map>

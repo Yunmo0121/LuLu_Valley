@@ -1,0 +1,629 @@
+{
+  "assets": [
+    {
+      "name": "windmill_exterior",
+      "file": "sprites/windmill_exterior.png",
+      "width": 384,
+      "height": 363,
+      "source_box_reference_1493x992": [
+        103,
+        5,
+        479,
+        363
+      ]
+    },
+    {
+      "name": "toolroom_interior",
+      "file": "sprites/toolroom_interior.png",
+      "width": 302,
+      "height": 320,
+      "source_box_reference_1493x992": [
+        471,
+        52,
+        767,
+        365
+      ]
+    },
+    {
+      "name": "storage_interior",
+      "file": "sprites/storage_interior.png",
+      "width": 282,
+      "height": 316,
+      "source_box_reference_1493x992": [
+        768,
+        52,
+        1047,
+        365
+      ]
+    },
+    {
+      "name": "window_shutters",
+      "file": "sprites/window_shutters.png",
+      "width": 76,
+      "height": 80,
+      "source_box_reference_1493x992": [
+        1070,
+        56,
+        1150,
+        137
+      ]
+    },
+    {
+      "name": "window_small",
+      "file": "sprites/window_small.png",
+      "width": 35,
+      "height": 45,
+      "source_box_reference_1493x992": [
+        1160,
+        71,
+        1200,
+        119
+      ]
+    },
+    {
+      "name": "flower_box_a",
+      "file": "sprites/flower_box_a.png",
+      "width": 50,
+      "height": 51,
+      "source_box_reference_1493x992": [
+        1207,
+        56,
+        1263,
+        113
+      ]
+    },
+    {
+      "name": "flower_box_b",
+      "file": "sprites/flower_box_b.png",
+      "width": 58,
+      "height": 42,
+      "source_box_reference_1493x992": [
+        1265,
+        60,
+        1327,
+        113
+      ]
+    },
+    {
+      "name": "lantern_a",
+      "file": "sprites/lantern_a.png",
+      "width": 22,
+      "height": 41,
+      "source_box_reference_1493x992": [
+        1338,
+        44,
+        1367,
+        91
+      ]
+    },
+    {
+      "name": "lantern_b",
+      "file": "sprites/lantern_b.png",
+      "width": 29,
+      "height": 57,
+      "source_box_reference_1493x992": [
+        1378,
+        45,
+        1414,
+        104
+      ]
+    },
+    {
+      "name": "lantern_c",
+      "file": "sprites/lantern_c.png",
+      "width": 31,
+      "height": 53,
+      "source_box_reference_1493x992": [
+        1423,
+        57,
+        1459,
+        113
+      ]
+    },
+    {
+      "name": "roof_large",
+      "file": "sprites/roof_large.png",
+      "width": 108,
+      "height": 103,
+      "source_box_reference_1493x992": [
+        1064,
+        146,
+        1176,
+        253
+      ]
+    },
+    {
+      "name": "roof_tower",
+      "file": "sprites/roof_tower.png",
+      "width": 63,
+      "height": 91,
+      "source_box_reference_1493x992": [
+        1178,
+        129,
+        1245,
+        222
+      ]
+    },
+    {
+      "name": "rotor",
+      "file": "sprites/rotor.png",
+      "width": 113,
+      "height": 117,
+      "source_box_reference_1493x992": [
+        1253,
+        117,
+        1370,
+        233
+      ]
+    },
+    {
+      "name": "blade",
+      "file": "sprites/blade.png",
+      "width": 75,
+      "height": 83,
+      "source_box_reference_1493x992": [
+        1378,
+        126,
+        1459,
+        212
+      ]
+    },
+    {
+      "name": "stone_steps",
+      "file": "sprites/stone_steps.png",
+      "width": 83,
+      "height": 54,
+      "source_box_reference_1493x992": [
+        1066,
+        269,
+        1154,
+        327
+      ]
+    },
+    {
+      "name": "log_shed",
+      "file": "sprites/log_shed.png",
+      "width": 127,
+      "height": 97,
+      "source_box_reference_1493x992": [
+        1162,
+        240,
+        1292,
+        339
+      ]
+    },
+    {
+      "name": "wood_wall",
+      "file": "sprites/wood_wall.png",
+      "width": 82,
+      "height": 86,
+      "source_box_reference_1493x992": [
+        1298,
+        247,
+        1386,
+        337
+      ]
+    },
+    {
+      "name": "fence",
+      "file": "sprites/fence.png",
+      "width": 58,
+      "height": 45,
+      "source_box_reference_1493x992": [
+        1401,
+        238,
+        1466,
+        288
+      ]
+    },
+    {
+      "name": "stone_pair",
+      "file": "sprites/stone_pair.png",
+      "width": 33,
+      "height": 38,
+      "source_box_reference_1493x992": [
+        1393,
+        290,
+        1432,
+        334
+      ]
+    },
+    {
+      "name": "shrub",
+      "file": "sprites/shrub.png",
+      "width": 47,
+      "height": 46,
+      "source_box_reference_1493x992": [
+        1426,
+        302,
+        1472,
+        350
+      ]
+    },
+    {
+      "name": "workbench",
+      "file": "sprites/workbench.png",
+      "width": 158,
+      "height": 134,
+      "source_box_reference_1493x992": [
+        30,
+        402,
+        190,
+        537
+      ]
+    },
+    {
+      "name": "tool_bench",
+      "file": "sprites/tool_bench.png",
+      "width": 121,
+      "height": 129,
+      "source_box_reference_1493x992": [
+        198,
+        402,
+        321,
+        533
+      ]
+    },
+    {
+      "name": "stool",
+      "file": "sprites/stool.png",
+      "width": 43,
+      "height": 49,
+      "source_box_reference_1493x992": [
+        329,
+        452,
+        377,
+        506
+      ]
+    },
+    {
+      "name": "shelf",
+      "file": "sprites/shelf.png",
+      "width": 101,
+      "height": 142,
+      "source_box_reference_1493x992": [
+        383,
+        391,
+        488,
+        533
+      ]
+    },
+    {
+      "name": "drawer",
+      "file": "sprites/drawer.png",
+      "width": 62,
+      "height": 132,
+      "source_box_reference_1493x992": [
+        495,
+        399,
+        559,
+        533
+      ]
+    },
+    {
+      "name": "potted_plant",
+      "file": "sprites/potted_plant.png",
+      "width": 40,
+      "height": 56,
+      "source_box_reference_1493x992": [
+        563,
+        395,
+        606,
+        455
+      ]
+    },
+    {
+      "name": "hanging_plant",
+      "file": "sprites/hanging_plant.png",
+      "width": 50,
+      "height": 64,
+      "source_box_reference_1493x992": [
+        613,
+        398,
+        669,
+        467
+      ]
+    },
+    {
+      "name": "empty_crate",
+      "file": "sprites/empty_crate.png",
+      "width": 53,
+      "height": 53,
+      "source_box_reference_1493x992": [
+        675,
+        409,
+        731,
+        467
+      ]
+    },
+    {
+      "name": "apple_crate",
+      "file": "sprites/apple_crate.png",
+      "width": 53,
+      "height": 55,
+      "source_box_reference_1493x992": [
+        733,
+        408,
+        789,
+        466
+      ]
+    },
+    {
+      "name": "orange_crate",
+      "file": "sprites/orange_crate.png",
+      "width": 53,
+      "height": 56,
+      "source_box_reference_1493x992": [
+        790,
+        408,
+        846,
+        467
+      ]
+    },
+    {
+      "name": "sack_plain",
+      "file": "sprites/sack_plain.png",
+      "width": 42,
+      "height": 57,
+      "source_box_reference_1493x992": [
+        857,
+        404,
+        902,
+        463
+      ]
+    },
+    {
+      "name": "sack_leaf",
+      "file": "sprites/sack_leaf.png",
+      "width": 40,
+      "height": 55,
+      "source_box_reference_1493x992": [
+        896,
+        404,
+        938,
+        463
+      ]
+    },
+    {
+      "name": "barrel_large",
+      "file": "sprites/barrel_large.png",
+      "width": 49,
+      "height": 64,
+      "source_box_reference_1493x992": [
+        941,
+        400,
+        994,
+        465
+      ]
+    },
+    {
+      "name": "barrel_small",
+      "file": "sprites/barrel_small.png",
+      "width": 34,
+      "height": 47,
+      "source_box_reference_1493x992": [
+        995,
+        411,
+        1036,
+        464
+      ]
+    },
+    {
+      "name": "logs",
+      "file": "sprites/logs.png",
+      "width": 71,
+      "height": 56,
+      "source_box_reference_1493x992": [
+        1043,
+        399,
+        1119,
+        461
+      ]
+    },
+    {
+      "name": "rope",
+      "file": "sprites/rope.png",
+      "width": 52,
+      "height": 44,
+      "source_box_reference_1493x992": [
+        1131,
+        407,
+        1188,
+        458
+      ]
+    },
+    {
+      "name": "chest_a",
+      "file": "sprites/chest_a.png",
+      "width": 71,
+      "height": 57,
+      "source_box_reference_1493x992": [
+        1197,
+        403,
+        1274,
+        465
+      ]
+    },
+    {
+      "name": "rug_rect",
+      "file": "sprites/rug_rect.png",
+      "width": 107,
+      "height": 50,
+      "source_box_reference_1493x992": [
+        1287,
+        411,
+        1397,
+        466
+      ]
+    },
+    {
+      "name": "ladder",
+      "file": "sprites/ladder.png",
+      "width": 58,
+      "height": 136,
+      "source_box_reference_1493x992": [
+        1399,
+        394,
+        1461,
+        532
+      ]
+    },
+    {
+      "name": "shovel",
+      "file": "sprites/shovel.png",
+      "width": 27,
+      "height": 68,
+      "source_box_reference_1493x992": [
+        589,
+        473,
+        620,
+        543
+      ]
+    },
+    {
+      "name": "spade",
+      "file": "sprites/spade.png",
+      "width": 23,
+      "height": 62,
+      "source_box_reference_1493x992": [
+        631,
+        477,
+        660,
+        542
+      ]
+    },
+    {
+      "name": "pitchfork",
+      "file": "sprites/pitchfork.png",
+      "width": 25,
+      "height": 59,
+      "source_box_reference_1493x992": [
+        668,
+        474,
+        699,
+        540
+      ]
+    },
+    {
+      "name": "rake",
+      "file": "sprites/rake.png",
+      "width": 35,
+      "height": 59,
+      "source_box_reference_1493x992": [
+        704,
+        477,
+        742,
+        539
+      ]
+    },
+    {
+      "name": "pickaxe",
+      "file": "sprites/pickaxe.png",
+      "width": 31,
+      "height": 54,
+      "source_box_reference_1493x992": [
+        747,
+        477,
+        784,
+        538
+      ]
+    },
+    {
+      "name": "saw",
+      "file": "sprites/saw.png",
+      "width": 26,
+      "height": 53,
+      "source_box_reference_1493x992": [
+        794,
+        482,
+        826,
+        537
+      ]
+    },
+    {
+      "name": "watering_can",
+      "file": "sprites/watering_can.png",
+      "width": 78,
+      "height": 61,
+      "source_box_reference_1493x992": [
+        845,
+        474,
+        926,
+        538
+      ]
+    },
+    {
+      "name": "can_a",
+      "file": "sprites/can_a.png",
+      "width": 33,
+      "height": 48,
+      "source_box_reference_1493x992": [
+        951,
+        483,
+        989,
+        536
+      ]
+    },
+    {
+      "name": "can_b",
+      "file": "sprites/can_b.png",
+      "width": 29,
+      "height": 46,
+      "source_box_reference_1493x992": [
+        1010,
+        482,
+        1043,
+        535
+      ]
+    },
+    {
+      "name": "chest_b",
+      "file": "sprites/chest_b.png",
+      "width": 66,
+      "height": 53,
+      "source_box_reference_1493x992": [
+        1059,
+        479,
+        1129,
+        536
+      ]
+    },
+    {
+      "name": "rug_round",
+      "file": "sprites/rug_round.png",
+      "width": 95,
+      "height": 60,
+      "source_box_reference_1493x992": [
+        1153,
+        477,
+        1251,
+        540
+      ]
+    },
+    {
+      "name": "small_bundle",
+      "file": "sprites/small_bundle.png",
+      "width": 36,
+      "height": 37,
+      "source_box_reference_1493x992": [
+        1263,
+        495,
+        1304,
+        538
+      ]
+    },
+    {
+      "name": "flowers",
+      "file": "sprites/flowers.png",
+      "width": 69,
+      "height": 52,
+      "source_box_reference_1493x992": [
+        1309,
+        480,
+        1386,
+        536
+      ]
+    }
+  ],
+  "notes": "Original artwork, no recoloring. Background removal is approximate; markers are draft."
+}

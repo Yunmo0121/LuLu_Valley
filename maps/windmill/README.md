@@ -1,0 +1,2 @@
+# Lulu Valley – Windmill House V2
+Only windmill assets. Open maps/*.tmj in Tiled. Three scene maps preserve the assembled artwork as image layers; asset_palette.tmj uses the image-collection TSJ. Scene maps use orthogonal 64x32 coordinates to preserve the image placement; integrate exterior into the existing isometric valley as an image/object, not a replacement map. Interaction rectangles are draft screen-space markers, not verified collisions.

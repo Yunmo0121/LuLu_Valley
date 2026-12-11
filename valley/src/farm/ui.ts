@@ -27,7 +27,7 @@ export const cropLabel = (crop: CropId) => t(`farm.crop.${crop}` as Key);
 let current: { name: string; ui: FarmUi } | null = null;
 let line = 'shop.hello';
 
-function root(): HTMLElement {
+export function root(): HTMLElement {
   let el = document.getElementById('farmPanel');
   if (!el) {
     el = document.createElement('div');

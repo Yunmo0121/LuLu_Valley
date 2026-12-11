@@ -1,0 +1,77 @@
+{
+  "type": "map",
+  "version": "1.10",
+  "tiledversion": "1.11.0",
+  "orientation": "orthogonal",
+  "renderorder": "right-down",
+  "width": 12,
+  "height": 14,
+  "tilewidth": 64,
+  "tileheight": 32,
+  "infinite": false,
+  "nextlayerid": 3,
+  "nextobjectid": 4,
+  "layers": [
+    {
+      "id": 1,
+      "type": "imagelayer",
+      "name": "Original artwork",
+      "image": "../sprites/storage_interior.png",
+      "offsetx": 32,
+      "offsety": 16,
+      "opacity": 1,
+      "visible": true,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": 2,
+      "type": "objectgroup",
+      "name": "Interaction markers - draft",
+      "opacity": 1,
+      "visible": true,
+      "draworder": "topdown",
+      "objects": [
+        {
+          "id": 1,
+          "name": "entrance",
+          "type": "",
+          "x": 153,
+          "y": 281,
+          "width": 39,
+          "height": 37,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 2,
+          "name": "interact",
+          "type": "",
+          "x": 150,
+          "y": 167,
+          "width": 50,
+          "height": 47,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 3,
+          "name": "storage_shelf",
+          "type": "",
+          "x": 220,
+          "y": 129,
+          "width": 62,
+          "height": 79,
+          "rotation": 0,
+          "visible": true
+        }
+      ]
+    }
+  ],
+  "tilesets": [
+    {
+      "firstgid": 1,
+      "source": "../tilesets/windmill.tsj"
+    }
+  ]
+}

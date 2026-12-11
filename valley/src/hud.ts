@@ -1,7 +1,7 @@
 import { cropName, t } from './i18n/t';
 import { phaseAt } from './logic/daylight';
 import type { Player, PlayerId } from './logic/types';
-import { images } from './map/maps';
+import { itemLook, itemName } from './windmill/items';
 import { CROP_FRAME, POSES, sprites } from './sprites';
 
 export interface HudView {
@@ -78,10 +78,9 @@ function slot(item?: [string, number]): string {
   if (!item) return '<span class="slot"></span>';
   const [crop, count] = item;
   const size = CROP_FRAME * ICON;
-  const fish = images[`${crop}.png` as keyof typeof images];
-  if (crop.startsWith('fish_') && fish) {
-    const look = `background-image:url(${fish});background-size:contain;background-repeat:no-repeat;background-position:center`;
-    return `<span class="slot" title="${cropName(crop)}"><span class="icon fish" style="${look}"></span><span class="num">${count}</span></span>`;
+  // fish, tools and wood are single pictures rather than crop strips
+  if (!sprites[crop]) {
+    return `<span class="slot" title="${itemName(crop)}"><span class="icon fish" style="${itemLook(crop, 46)}"></span><span class="num">${count}</span></span>`;
   }
   const style = `background-image:url(${sprites[crop]});background-size:${size * 4}px ${size}px;background-position:-${size * 3}px 0`;
   return `<span class="slot" title="${cropName(crop)}"><span class="icon" style="${style}"></span><span class="num">${count}</span></span>`;
