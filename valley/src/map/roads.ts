@@ -32,6 +32,11 @@ const DIRT: Cell[] = [
   [20, 12],
 ];
 const STONE: Cell[] = [
+  // from the restaurant door along the field's east side to the road
+  [8, 4],
+  [9, 4],
+  [9, 5],
+  [9, 6],
   [3, 4], // the tent door
   [19, 3], // the windmill door
   [21, 10], // the shop door
@@ -44,13 +49,14 @@ export const OPEN: Record<string, string> = {
   '17,7': 'W', // the bridge's far end
   '11,15': 'S', // the valley's south edge
   '3,4': 'N', // tent door
+  '8,4': 'N', // restaurant door
   '19,3': 'N', // windmill door
   '21,10': 'N', // shop door
   '19,12': 'W', // the pond's stepping stones
 };
 
 // door pieces sit under their door rather than on the grid (x of the piece's left edge)
-const NUDGE: Record<string, number> = { '3,4': 112, '19,3': 602, '21,10': 657 };
+const NUDGE: Record<string, number> = { '8,4': 248, '9,4': 282, '3,4': 112, '19,3': 602, '21,10': 657 };
 
 export interface RoadPiece {
   key: string;

@@ -54,3 +54,7 @@ document.body.appendChild(turn);
 const refresh = () => game.events.emit('refresh');
 window.addEventListener('focus', refresh);
 window.addEventListener('storage', refresh);
+// the mini-games say when they've paid into the wallet
+window.addEventListener('message', (e) => {
+  if (e.data?.type === 'deposit') refresh();
+});

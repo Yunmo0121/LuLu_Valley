@@ -18,7 +18,7 @@ import { CROP_FRAME, POSES, sprites } from '../sprites';
 export const players = playerData as Player[];
 // tiles/sec
 const WALK = 3.4;
-const TRIGGERS = ['door', 'exit', 'stairs', 'farm_gate', 'shop_door', 'windmill_door'];
+const TRIGGERS = ['door', 'exit', 'stairs', 'farm_gate', 'shop_door', 'windmill_door', 'kitchen_door'];
 const pads = new Map<string, number>();
 
 export abstract class WalkScene extends Phaser.Scene {

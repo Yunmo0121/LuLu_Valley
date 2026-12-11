@@ -14,6 +14,8 @@ import { NEW_TREES, TREE_AREAS, TREE_SCALE } from '../map/trees';
 import { CELL, layRoads, ROADSIDE } from '../map/roads';
 import { roadPieces } from '../map/maps';
 import { RIVER, RIVER_AREAS, RIVER_FLOW, RIVER_RAILS, WATERFALL } from '../map/river';
+import { DOOR_PROMPT, RESTAURANT_AREAS, RESTAURANT_PICTURE, RESTAURANT_REPLACES } from '../map/restaurant';
+import { openKitchen } from '../kitchen';
 import { WINDMILL_AREAS, WINDMILL_PICTURE, WINDMILL_REPLACES } from '../map/windmill';
 import { DUCKS_AT, FISHING, HIDDEN_AREAS, HIDDEN_OBJECTS, POND, POND_AREAS, type FishId } from '../map/pond';
 import { Fishing, loadBobber } from './fishing';
@@ -40,6 +42,8 @@ export class ValleyScene extends WalkScene {
   private entry = 'start';
   private fishing!: Fishing;
   private fishPrompt!: Phaser.GameObjects.Text;
+  private kitchenPrompt!: Phaser.GameObjects.Text;
+  private inKitchen = false;
   private castFrom = { x: 0, y: 0 };
 
   constructor(...args: [number, Store, Look]) {
@@ -63,12 +67,12 @@ export class ValleyScene extends WalkScene {
   create() {
     this.map = forHome(valleyMap, this.home);
     // the way into Lulu Farm, at the east side of the shared field
-    this.map = withPond({ ...this.map, areas: [...this.map.areas, ...FARM_GATE, ...SHOP_AREAS, ...WINDMILL_AREAS, ...TREE_AREAS, ...RIVER_AREAS] });
+    this.map = withPond({ ...this.map, areas: [...this.map.areas, ...FARM_GATE, ...SHOP_AREAS, ...WINDMILL_AREAS, ...TREE_AREAS, ...RIVER_AREAS, ...RESTAURANT_AREAS] });
     this.farm = loadFarm(this.store, saveKey(this.speed));
     this.plots.clear();
     this.drawTiles();
     this.drawPlots();
-    const from = { door: 'door_out', farm: 'from_farm', shop: 'from_shop', windmill: 'from_windmill' }[this.entry] ?? `spawn_${this.active}`;
+    const from = { door: 'door_out', farm: 'from_farm', shop: 'from_shop', windmill: 'from_windmill', kitchen: 'from_kitchen' }[this.entry] ?? `spawn_${this.active}`;
     this.startWorld(this.spot(from), NO_SHADOW);
     this.gateSign();
     this.drawShop();
@@ -93,6 +97,7 @@ export class ValleyScene extends WalkScene {
   protected onArea(area: Area) {
     if (area.type === 'farm_gate') this.leave('farm', {});
     if (area.type === 'shop_door') this.leave('shop', {});
+    if (area.type === 'kitchen_door') this.toKitchen();
     if (area.type === 'windmill_door') this.leave('windmill', { floor: '1f', from: 'outside' });
     if (area.type === 'door') this.leave('house', { floor: this.home === 'tent' ? 'tent' : '1f', from: 'outside' });
   }
@@ -148,6 +153,21 @@ export class ValleyScene extends WalkScene {
       if (plot) sprite.setTexture(plot.crop, cropStage(crops[plot.crop], plot, now));
     }
     super.refresh();
+  }
+
+  // ---- the restaurant: through the door is Lulu Kitchen, the mini-game ----
+
+  private toKitchen() {
+    if (this.inKitchen) return;
+    this.inKitchen = true;
+    play('door');
+    this.input.enabled = false;
+    openKitchen(() => {
+      // back out at the door, with whatever coins the kitchen paid in
+      this.inKitchen = false;
+      this.input.enabled = true;
+      this.scene.restart({ entry: 'kitchen' });
+    });
   }
 
   // ---- roads ----
@@ -246,12 +266,25 @@ export class ValleyScene extends WalkScene {
     const p = toScreen(this.map, this.leadAt);
     if (this.fishing.busy && Math.hypot(p.x - this.castFrom.x, p.y - this.castFrom.y) > 2) this.fishing.stop();
     this.fishPrompt.setVisible(dock && !this.fishing.busy);
+    const near = Math.hypot(p.x - DOOR_PROMPT.x, p.y - DOOR_PROMPT.y) < DOOR_PROMPT.reach;
+    this.kitchenPrompt.setVisible(near && !this.inKitchen);
   }
 
   private drawShop() {
     for (const s of [SHOP_PICTURE, WINDMILL_PICTURE]) {
       this.add.image(s.x, s.y, s.key).setOrigin(0).setDisplaySize(s.width, s.height).setDepth(s.sortY);
     }
+    const r = RESTAURANT_PICTURE;
+    this.add.image(r.x, r.y, r.key).setOrigin(0).setScale(r.scale).setDepth(r.sortY);
+    this.kitchenPrompt = this.add
+      .text(DOOR_PROMPT.x, DOOR_PROMPT.y + 6, t('kitchen.prompt'), {
+        fontFamily: 'ZCOOL KuaiLe', fontSize: '20px', color: '#fff7e6', stroke: '#5a3a1e', strokeThickness: 5,
+      })
+      .setOrigin(0.5, 0)
+      .setScale(0.25)
+      .setResolution(4)
+      .setDepth(10_000)
+      .setVisible(false);
     for (const t of NEW_TREES) {
       const img = this.add.image(t.x, t.y, t.key).setOrigin(0.5, 1).setScale(TREE_SCALE).setDepth(t.y);
       this.shadow(t.x, t.y - 3, img.displayWidth * 0.55);
@@ -319,10 +352,12 @@ function withPond(map: ValleyMap): ValleyMap {
   return {
     ...map,
     decor: map.decor.filter((o) => !under(o)),
-    objects: map.objects.filter((o) => ![...HIDDEN_OBJECTS, WINDMILL_REPLACES.object].some((h) => o.name === h.name && near(o, h.near))),
+    objects: map.objects.filter(
+      (o) => ![...HIDDEN_OBJECTS, WINDMILL_REPLACES.object, RESTAURANT_REPLACES.object].some((h) => o.name === h.name && near(o, h.near)),
+    ),
     areas: [
       ...map.areas
-        .filter((a) => ![...HIDDEN_AREAS, WINDMILL_REPLACES.area].some((h) => a.name === h.name && near(a, h.near)))
+        .filter((a) => ![...HIDDEN_AREAS, WINDMILL_REPLACES.area, RESTAURANT_REPLACES.area].some((h) => a.name === h.name && near(a, h.near)))
         .map((a) => (a.type === 'ducks' ? { ...a, ...DUCKS_AT } : a)),
       ...POND_AREAS,
     ],

@@ -127,5 +127,8 @@
   "store.empty": "背包和这里都还没有能放的东西",
   "store.hintBench": "点工作台取放农具 · 右边楼梯上二楼",
   "store.hintStorage": "点货架和箱子存放东西 · 走到下面的楼梯口下楼",
-  "store.door": "风车房"
+  "store.door": "风车房",
+  "kitchen.prompt": "噜噜餐厅 · 进门玩噜闹厨房",
+  "kitchen.title": "噜闹厨房",
+  "kitchen.back": "← 回山谷"
 }
