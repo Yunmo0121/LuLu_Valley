@@ -102,7 +102,8 @@ def top_art(h):
         tone -= np.clip(1 - np.hypot(xx - cx * s, yy - cz * s) / (r * s), 0, 1) * 0.3
     lvl = np.clip(tone * 3.4, 0, 2.999)
     i = np.floor(lvl).astype(int)
-    i = np.clip(i + (lvl - i > by), 0, 3)
+    # tones meet along soft wobbly edges, not a checkerboard dither
+    i = np.clip(i + (lvl - i > 0.5 + (noise(shape, 3, 17) - 0.5) * 0.3), 0, 3)
     img = grass[i].copy()
 
     r = np.random.default_rng(5)
@@ -112,7 +113,7 @@ def top_art(h):
         path = np.maximum(path, stroke(shape, pts, 1.6 if name == "main" else 1.2, len(name), s))
     path = organic(path, 8, 2, 0.4)
     bed = hh < WATER_Y + 0.05
-    for _ in range(9000):
+    for _ in range(2200):
         x, y = r.integers(2, shape[1] - 2), r.integers(3, shape[0] - 1)
         if not path[y, x] and not bed[y, x]:
             img[y, x], img[y - 1, x - 1], img[y - 1, x + 1] = blade, blade, blade
@@ -124,7 +125,7 @@ def top_art(h):
     img[path] = pcol[pi[path]]
     rim = path & (blur(path.astype(float), 1) < 0.99)
     img[rim] = rgb(PAL["pathEdge"])
-    fringe = (blur(path.astype(float), 2) > 0.2) & ~path & (r.random(shape) < 0.14)
+    fringe = (blur(path.astype(float), 2) > 0.2) & ~path & (r.random(shape) < 0.06)
     img[fringe] = blade
 
     # stream bed: sand and pebbles, seen through the water; wet band along the banks
@@ -138,13 +139,13 @@ def top_art(h):
     # wildflowers in drifts
     flowers = [rgb(c) for c in PAL["flowers"]]
     drift = noise(shape, 40, 71)
-    for _ in range(1600):
+    for _ in range(260):
         cx, cy = r.integers(8, shape[1] - 8), r.integers(8, shape[0] - 8)
         if drift[cy, cx] < 0.56 or path[cy, cx] or bed[cy, cx]:
             continue
         a, b = r.choice(len(flowers), 2, replace=False)
-        for _ in range(r.integers(3, 8)):
-            x, y = cx + r.integers(-6, 7), cy + r.integers(-4, 5)
+        for _ in range(r.integers(4, 9)):
+            x, y = cx + r.integers(-3, 4), cy + r.integers(-2, 3)
             if path[y, x] or bed[y, x]:
                 continue
             img[y, x] = flowers[a if r.random() < 0.7 else b]
