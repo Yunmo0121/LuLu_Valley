@@ -1,0 +1,49 @@
+{
+  "source_size": [
+    1536,
+    1024
+  ],
+  "logical_tile": [
+    16,
+    16
+  ],
+  "suggested_display_size": [
+    192,
+    128
+  ],
+  "anchor": "bottom_center",
+  "demo_position": [
+    192,
+    176
+  ],
+  "collision_polygon": [
+    [
+      132,
+      139
+    ],
+    [
+      252,
+      139
+    ],
+    [
+      252,
+      160
+    ],
+    [
+      132,
+      160
+    ]
+  ],
+  "entrance_rect": [
+    162,
+    161,
+    32,
+    22
+  ],
+  "return_spawn": [
+    178,
+    191
+  ],
+  "coordinate_space": "demo map pixels",
+  "target_scene": "resolve existing kitchen game route"
+}

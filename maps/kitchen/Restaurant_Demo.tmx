@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='utf-8'?>
+<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="24" height="16" tilewidth="16" tileheight="16" infinite="0" nextlayerid="4" nextobjectid="5" backgroundcolor="#cbd9a0">
+  <tileset firstgid="1" source="Restaurant.tsx" />
+  <objectgroup id="1" name="Buildings" draworder="topdown">
+    <object id="1" name="LuluKitchen" gid="1" x="192" y="176" width="192" height="128">
+      <properties>
+        <property name="y_sort_anchor" value="bottom_center" />
+        <property name="target_scene" value="existing_kitchen_game" />
+      </properties>
+    </object>
+  </objectgroup>
+  <objectgroup id="2" name="Collision" visible="0">
+    <object id="2" name="BuildingFootprint" x="132" y="139">
+      <polygon points="0,0 120,0 120,21 0,21" />
+      <properties>
+        <property name="purpose" value="blocking" />
+      </properties>
+    </object>
+  </objectgroup>
+  <objectgroup id="3" name="Interaction">
+    <object id="3" name="KitchenEntrance" x="162" y="161" width="32" height="22">
+      <properties>
+        <property name="action" value="enter" />
+        <property name="target_scene" value="existing_kitchen_game" />
+      </properties>
+    </object>
+    <object id="4" name="ReturnSpawn" x="178" y="191">
+      <point />
+      <properties>
+        <property name="action" value="return_from_kitchen" />
+      </properties>
+    </object>
+  </objectgroup>
+</map>
