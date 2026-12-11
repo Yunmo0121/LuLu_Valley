@@ -1,0 +1,847 @@
+{
+  "tile_size": 176,
+  "logical_tile_size_suggested": 16,
+  "assets": [
+    {
+      "id": 0,
+      "name": "dirt_ew",
+      "source_rect": [
+        0,
+        21,
+        160,
+        175
+      ],
+      "walkable": true
+    },
+    {
+      "id": 1,
+      "name": "dirt_ns",
+      "source_rect": [
+        160,
+        21,
+        314,
+        175
+      ],
+      "walkable": true
+    },
+    {
+      "id": 2,
+      "name": "dirt_corner_es",
+      "source_rect": [
+        314,
+        21,
+        483,
+        175
+      ],
+      "walkable": true
+    },
+    {
+      "id": 3,
+      "name": "dirt_t_esw",
+      "source_rect": [
+        483,
+        21,
+        643,
+        175
+      ],
+      "walkable": true
+    },
+    {
+      "id": 4,
+      "name": "dirt_cross",
+      "source_rect": [
+        643,
+        21,
+        807,
+        175
+      ],
+      "walkable": true
+    },
+    {
+      "id": 5,
+      "name": "dirt_t_nes",
+      "source_rect": [
+        807,
+        21,
+        971,
+        175
+      ],
+      "walkable": true
+    },
+    {
+      "id": 6,
+      "name": "dirt_end_s",
+      "source_rect": [
+        971,
+        21,
+        1125,
+        175
+      ],
+      "walkable": true
+    },
+    {
+      "id": 7,
+      "name": "dirt_patch",
+      "source_rect": [
+        1125,
+        21,
+        1281,
+        175
+      ],
+      "walkable": true
+    },
+    {
+      "id": 8,
+      "name": "dirt_patches",
+      "source_rect": [
+        1281,
+        21,
+        1448,
+        175
+      ],
+      "walkable": true
+    },
+    {
+      "id": 9,
+      "name": "stone_ew",
+      "source_rect": [
+        0,
+        185,
+        160,
+        342
+      ],
+      "walkable": true
+    },
+    {
+      "id": 10,
+      "name": "stone_ns",
+      "source_rect": [
+        160,
+        185,
+        314,
+        342
+      ],
+      "walkable": true
+    },
+    {
+      "id": 11,
+      "name": "stone_corner_es",
+      "source_rect": [
+        314,
+        185,
+        483,
+        342
+      ],
+      "walkable": true
+    },
+    {
+      "id": 12,
+      "name": "stone_t_esw",
+      "source_rect": [
+        483,
+        185,
+        643,
+        342
+      ],
+      "walkable": true
+    },
+    {
+      "id": 13,
+      "name": "stone_cross",
+      "source_rect": [
+        643,
+        185,
+        807,
+        342
+      ],
+      "walkable": true
+    },
+    {
+      "id": 14,
+      "name": "stone_t_nes",
+      "source_rect": [
+        807,
+        185,
+        971,
+        342
+      ],
+      "walkable": true
+    },
+    {
+      "id": 15,
+      "name": "stone_end_s",
+      "source_rect": [
+        971,
+        185,
+        1125,
+        342
+      ],
+      "walkable": true
+    },
+    {
+      "id": 16,
+      "name": "stone_patch",
+      "source_rect": [
+        1125,
+        185,
+        1281,
+        342
+      ],
+      "walkable": true
+    },
+    {
+      "id": 17,
+      "name": "stone_patches",
+      "source_rect": [
+        1281,
+        185,
+        1448,
+        342
+      ],
+      "walkable": true
+    },
+    {
+      "id": 18,
+      "name": "wood_ew",
+      "source_rect": [
+        0,
+        355,
+        161,
+        507
+      ],
+      "walkable": true
+    },
+    {
+      "id": 19,
+      "name": "wood_ns",
+      "source_rect": [
+        161,
+        355,
+        319,
+        507
+      ],
+      "walkable": true
+    },
+    {
+      "id": 20,
+      "name": "wood_variant_1",
+      "source_rect": [
+        319,
+        355,
+        483,
+        507
+      ],
+      "walkable": true
+    },
+    {
+      "id": 21,
+      "name": "wood_t",
+      "source_rect": [
+        483,
+        355,
+        648,
+        507
+      ],
+      "walkable": true
+    },
+    {
+      "id": 22,
+      "name": "wood_cross",
+      "source_rect": [
+        648,
+        355,
+        812,
+        507
+      ],
+      "walkable": true
+    },
+    {
+      "id": 23,
+      "name": "wood_variant_2",
+      "source_rect": [
+        812,
+        355,
+        977,
+        507
+      ],
+      "walkable": true
+    },
+    {
+      "id": 24,
+      "name": "wood_end",
+      "source_rect": [
+        977,
+        355,
+        1131,
+        507
+      ],
+      "walkable": true
+    },
+    {
+      "id": 25,
+      "name": "wood_steps",
+      "source_rect": [
+        1131,
+        355,
+        1286,
+        507
+      ],
+      "walkable": true
+    },
+    {
+      "id": 26,
+      "name": "wood_broken",
+      "source_rect": [
+        1286,
+        355,
+        1448,
+        507
+      ],
+      "walkable": true
+    },
+    {
+      "id": 27,
+      "name": "grass_plain",
+      "source_rect": [
+        0,
+        519,
+        162,
+        666
+      ],
+      "walkable": true
+    },
+    {
+      "id": 28,
+      "name": "grass_flowers",
+      "source_rect": [
+        162,
+        519,
+        324,
+        666
+      ],
+      "walkable": true
+    },
+    {
+      "id": 29,
+      "name": "grass_flowers_2",
+      "source_rect": [
+        324,
+        519,
+        485,
+        666
+      ],
+      "walkable": true
+    },
+    {
+      "id": 30,
+      "name": "grass_dirt_corner",
+      "source_rect": [
+        485,
+        519,
+        648,
+        666
+      ],
+      "walkable": true
+    },
+    {
+      "id": 31,
+      "name": "grass_dirt_diagonal",
+      "source_rect": [
+        648,
+        519,
+        812,
+        666
+      ],
+      "walkable": true
+    },
+    {
+      "id": 32,
+      "name": "grass_dirt_diagonal_2",
+      "source_rect": [
+        812,
+        519,
+        975,
+        666
+      ],
+      "walkable": true
+    },
+    {
+      "id": 33,
+      "name": "grass_dirt_t",
+      "source_rect": [
+        975,
+        519,
+        1131,
+        666
+      ],
+      "walkable": true
+    },
+    {
+      "id": 34,
+      "name": "grass_dirt_corner_2",
+      "source_rect": [
+        1131,
+        519,
+        1288,
+        666
+      ],
+      "walkable": true
+    },
+    {
+      "id": 35,
+      "name": "grass_dirt_cross",
+      "source_rect": [
+        1288,
+        519,
+        1448,
+        666
+      ],
+      "walkable": true
+    },
+    {
+      "id": 36,
+      "name": "edge_corner_1",
+      "source_rect": [
+        0,
+        674,
+        159,
+        801
+      ],
+      "walkable": true
+    },
+    {
+      "id": 37,
+      "name": "edge_corner_2",
+      "source_rect": [
+        159,
+        674,
+        324,
+        801
+      ],
+      "walkable": true
+    },
+    {
+      "id": 38,
+      "name": "edge_straight",
+      "source_rect": [
+        324,
+        674,
+        487,
+        801
+      ],
+      "walkable": true
+    },
+    {
+      "id": 39,
+      "name": "dirt_edge_corner",
+      "source_rect": [
+        487,
+        674,
+        646,
+        801
+      ],
+      "walkable": true
+    },
+    {
+      "id": 40,
+      "name": "rock_single",
+      "source_rect": [
+        646,
+        674,
+        802,
+        801
+      ],
+      "walkable": false
+    },
+    {
+      "id": 41,
+      "name": "rock_cluster",
+      "source_rect": [
+        802,
+        674,
+        975,
+        801
+      ],
+      "walkable": false
+    },
+    {
+      "id": 42,
+      "name": "rock_small",
+      "source_rect": [
+        975,
+        674,
+        1121,
+        801
+      ],
+      "walkable": false
+    },
+    {
+      "id": 43,
+      "name": "stone_curve_steps",
+      "source_rect": [
+        1121,
+        674,
+        1280,
+        801
+      ],
+      "walkable": true
+    },
+    {
+      "id": 44,
+      "name": "stone_round",
+      "source_rect": [
+        1280,
+        674,
+        1448,
+        801
+      ],
+      "walkable": true
+    },
+    {
+      "id": 45,
+      "name": "stone_single",
+      "source_rect": [
+        0,
+        803,
+        152,
+        928
+      ],
+      "walkable": true
+    },
+    {
+      "id": 46,
+      "name": "stone_pair",
+      "source_rect": [
+        152,
+        803,
+        319,
+        928
+      ],
+      "walkable": true
+    },
+    {
+      "id": 47,
+      "name": "stone_triple",
+      "source_rect": [
+        319,
+        803,
+        485,
+        928
+      ],
+      "walkable": true
+    },
+    {
+      "id": 48,
+      "name": "stone_cluster",
+      "source_rect": [
+        485,
+        803,
+        643,
+        928
+      ],
+      "walkable": true
+    },
+    {
+      "id": 49,
+      "name": "stone_pair_flowers",
+      "source_rect": [
+        643,
+        803,
+        800,
+        928
+      ],
+      "walkable": true
+    },
+    {
+      "id": 50,
+      "name": "rock_cluster_2",
+      "source_rect": [
+        800,
+        803,
+        956,
+        928
+      ],
+      "walkable": false
+    },
+    {
+      "id": 51,
+      "name": "rock_large",
+      "source_rect": [
+        956,
+        803,
+        1121,
+        928
+      ],
+      "walkable": false
+    },
+    {
+      "id": 52,
+      "name": "rock_medium",
+      "source_rect": [
+        1121,
+        803,
+        1286,
+        928
+      ],
+      "walkable": false
+    },
+    {
+      "id": 53,
+      "name": "rock_flowers",
+      "source_rect": [
+        1286,
+        803,
+        1448,
+        928
+      ],
+      "walkable": false
+    },
+    {
+      "id": 54,
+      "name": "grass_edge_1",
+      "source_rect": [
+        0,
+        935,
+        144,
+        1059
+      ],
+      "walkable": true
+    },
+    {
+      "id": 55,
+      "name": "grass_edge_2",
+      "source_rect": [
+        144,
+        935,
+        288,
+        1059
+      ],
+      "walkable": true
+    },
+    {
+      "id": 56,
+      "name": "grass_edge_3",
+      "source_rect": [
+        288,
+        935,
+        432,
+        1059
+      ],
+      "walkable": true
+    },
+    {
+      "id": 57,
+      "name": "grass_corner_1",
+      "source_rect": [
+        432,
+        935,
+        560,
+        1059
+      ],
+      "walkable": true
+    },
+    {
+      "id": 58,
+      "name": "grass_corner_2",
+      "source_rect": [
+        560,
+        935,
+        694,
+        1059
+      ],
+      "walkable": true
+    },
+    {
+      "id": 59,
+      "name": "grass_t_1",
+      "source_rect": [
+        694,
+        935,
+        823,
+        1059
+      ],
+      "walkable": true
+    },
+    {
+      "id": 60,
+      "name": "grass_t_2",
+      "source_rect": [
+        823,
+        935,
+        951,
+        1059
+      ],
+      "walkable": true
+    },
+    {
+      "id": 61,
+      "name": "grass_vertical",
+      "source_rect": [
+        951,
+        935,
+        1059,
+        1059
+      ],
+      "walkable": true
+    },
+    {
+      "id": 62,
+      "name": "grass_tuft_1",
+      "source_rect": [
+        1059,
+        935,
+        1178,
+        1059
+      ],
+      "walkable": true
+    },
+    {
+      "id": 63,
+      "name": "grass_tuft_2",
+      "source_rect": [
+        1178,
+        935,
+        1286,
+        1059
+      ],
+      "walkable": true
+    },
+    {
+      "id": 64,
+      "name": "grass_tuft_3",
+      "source_rect": [
+        1286,
+        935,
+        1448,
+        1059
+      ],
+      "walkable": true
+    },
+    {
+      "id": 65,
+      "name": "dirt_corner_ne",
+      "derived_from": 2,
+      "rotation_ccw": 90,
+      "walkable": true
+    },
+    {
+      "id": 66,
+      "name": "dirt_corner_nw",
+      "derived_from": 2,
+      "rotation_ccw": 180,
+      "walkable": true
+    },
+    {
+      "id": 67,
+      "name": "dirt_corner_sw",
+      "derived_from": 2,
+      "rotation_ccw": 270,
+      "walkable": true
+    },
+    {
+      "id": 68,
+      "name": "dirt_t_nes_rotated",
+      "derived_from": 3,
+      "rotation_ccw": 90,
+      "walkable": true
+    },
+    {
+      "id": 69,
+      "name": "dirt_t_new",
+      "derived_from": 3,
+      "rotation_ccw": 180,
+      "walkable": true
+    },
+    {
+      "id": 70,
+      "name": "dirt_t_nsw",
+      "derived_from": 3,
+      "rotation_ccw": 270,
+      "walkable": true
+    },
+    {
+      "id": 71,
+      "name": "dirt_end_e",
+      "derived_from": 6,
+      "rotation_ccw": 90,
+      "walkable": true
+    },
+    {
+      "id": 72,
+      "name": "dirt_end_n",
+      "derived_from": 6,
+      "rotation_ccw": 180,
+      "walkable": true
+    },
+    {
+      "id": 73,
+      "name": "dirt_end_w",
+      "derived_from": 6,
+      "rotation_ccw": 270,
+      "walkable": true
+    },
+    {
+      "id": 74,
+      "name": "stone_corner_ne",
+      "derived_from": 11,
+      "rotation_ccw": 90,
+      "walkable": true
+    },
+    {
+      "id": 75,
+      "name": "stone_corner_nw",
+      "derived_from": 11,
+      "rotation_ccw": 180,
+      "walkable": true
+    },
+    {
+      "id": 76,
+      "name": "stone_corner_sw",
+      "derived_from": 11,
+      "rotation_ccw": 270,
+      "walkable": true
+    },
+    {
+      "id": 77,
+      "name": "stone_t_nes_rotated",
+      "derived_from": 12,
+      "rotation_ccw": 90,
+      "walkable": true
+    },
+    {
+      "id": 78,
+      "name": "stone_t_new",
+      "derived_from": 12,
+      "rotation_ccw": 180,
+      "walkable": true
+    },
+    {
+      "id": 79,
+      "name": "stone_t_nsw",
+      "derived_from": 12,
+      "rotation_ccw": 270,
+      "walkable": true
+    },
+    {
+      "id": 80,
+      "name": "stone_end_e",
+      "derived_from": 15,
+      "rotation_ccw": 90,
+      "walkable": true
+    },
+    {
+      "id": 81,
+      "name": "stone_end_n",
+      "derived_from": 15,
+      "rotation_ccw": 180,
+      "walkable": true
+    },
+    {
+      "id": 82,
+      "name": "stone_end_w",
+      "derived_from": 15,
+      "rotation_ccw": 270,
+      "walkable": true
+    }
+  ]
+}
