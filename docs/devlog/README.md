@@ -20,3 +20,5 @@
 | 杂货铺 | 小麦杂货铺：山谷东边的店，原画外观和室内，和小麦说话、买种子、卖农产品 | [stage-shop.md](stage-shop.md) |
 | 池塘 | 池塘钓鱼：原画池塘换进山谷，走上码头抛竿、等待、咬钩、收竿，鱼放进背包 | [stage-pond.md](stage-pond.md) |
 | 风车房 | 风车房：原画外观和两层室内，一层工作台存取农具，二层仓库存东西，楼梯上下；Farm 换成低饱和新版美术 | [stage-windmill.md](stage-windmill.md) |
+| 道路和河流 | 河流和小桥原画换掉中间的小溪；泥巴路、石头路、木板路铺满山谷 | [stage-roads-river.md](stage-roads-river.md) |
+| 噜噜餐厅 | 易拉罐餐厅放进山谷，进门直接玩噜闹厨房，出来回到门口 | [stage-kitchen.md](stage-kitchen.md) |

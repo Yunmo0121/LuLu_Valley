@@ -22,6 +22,9 @@
 | `maps/wheat_shop/` | 小麦杂货铺：整张外观、室内原画和拆好的家具小图、Tiled 示例地图、原图 | 你们给的 Lulu_Valley_Wheat_Shop_Tiled 包，原样放进来 | `WheatShop.tmx` 是我们按游戏写的室内地图（可走区域、出口、柜台） |
 | `maps/pond/` | 池塘：完整原画、水面、浮标动画、鱼、码头和植物小图、Tiled 示例地图 | 你们给的 Lulu_Valley_Pond_Tiled 包，原样放进来 | `pond_base.png` 是 `valley/scripts/make_pond_base.py` 去掉画上鱼线和浮标的底图，其余像素没动 |
 | `maps/trees/` | 绿树和海棠树 | 你们给的图（`trees_original.webp`，原样保存） | `tree_green.png`、`tree_haitang.png` 是 `valley/scripts/make_trees.py` 按原图 8 像素的格子缩回原本像素大小切出来的，没有重画 |
+| `maps/river/` | 河流和小桥：整张原画、桥的切图草稿、原图细节 | 你们给的 Lulu_Valley_River_Bridge_Tiled 包，原样放进来 | `river_valley.png` 是 `valley/scripts/make_river.py` 左右翻转、缩小、四边网点渐隐后的版本，`rail_*.png` 是从中切出的桥前栏杆 |
+| `maps/roads/` | 道路：泥巴路、石头路、木板路图块，草丛、小石头 | 你们给的 Valley_Roads_Tiled 包，原样放进来 | `valley/` 下是 `valley/scripts/make_roads.py` 裁掉留白、缩成两格大小的图块 |
+| `maps/kitchen/` | 噜噜餐厅：易拉罐餐厅外观、原图、Tiled 示例 | 你们给的 LuluKitchen_Tiled 包，原样放进来 | `restaurant_valley.png` 是 `valley/scripts/make_restaurant.py` 裁边缩小的版本 |
 | `minigames/*` | 三个小游戏，角色精灵内嵌在文件里 | 项目内生成，角色画像来自 Kristie | |
 
 所有原画只用于本项目，请勿另作他用。
