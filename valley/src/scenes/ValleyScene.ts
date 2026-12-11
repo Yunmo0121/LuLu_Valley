@@ -10,6 +10,7 @@ import { toScreen, type Tile } from '../map/grid';
 import { forHome } from '../map/home';
 import { FARM_GATE } from '../map/farmGate';
 import { SHOP_AREAS, SHOP_PICTURE } from '../map/wheatShop';
+import { WINDMILL_AREAS, WINDMILL_PICTURE, WINDMILL_REPLACES } from '../map/windmill';
 import { DUCKS_AT, FISHING, HIDDEN_AREAS, HIDDEN_OBJECTS, POND, POND_AREAS, type FishId } from '../map/pond';
 import { Fishing, loadBobber } from './fishing';
 import { valleyMap } from '../map/maps';
@@ -57,12 +58,12 @@ export class ValleyScene extends WalkScene {
   create() {
     this.map = forHome(valleyMap, this.home);
     // the way into Lulu Farm, at the east side of the shared field
-    this.map = withPond({ ...this.map, areas: [...this.map.areas, ...FARM_GATE, ...SHOP_AREAS] });
+    this.map = withPond({ ...this.map, areas: [...this.map.areas, ...FARM_GATE, ...SHOP_AREAS, ...WINDMILL_AREAS] });
     this.farm = loadFarm(this.store, saveKey(this.speed));
     this.plots.clear();
     this.drawTiles();
     this.drawPlots();
-    const from = { door: 'door_out', farm: 'from_farm', shop: 'from_shop' }[this.entry] ?? `spawn_${this.active}`;
+    const from = { door: 'door_out', farm: 'from_farm', shop: 'from_shop', windmill: 'from_windmill' }[this.entry] ?? `spawn_${this.active}`;
     this.startWorld(this.spot(from), NO_SHADOW);
     this.gateSign();
     this.drawShop();
@@ -85,6 +86,7 @@ export class ValleyScene extends WalkScene {
   protected onArea(area: Area) {
     if (area.type === 'farm_gate') this.leave('farm', {});
     if (area.type === 'shop_door') this.leave('shop', {});
+    if (area.type === 'windmill_door') this.leave('windmill', { floor: '1f', from: 'outside' });
     if (area.type === 'door') this.leave('house', { floor: this.home === 'tent' ? 'tent' : '1f', from: 'outside' });
   }
 
@@ -206,8 +208,9 @@ export class ValleyScene extends WalkScene {
   }
 
   private drawShop() {
-    const s = SHOP_PICTURE;
-    this.add.image(s.x, s.y, s.key).setOrigin(0).setDisplaySize(s.width, s.height).setDepth(s.sortY);
+    for (const s of [SHOP_PICTURE, WINDMILL_PICTURE]) {
+      this.add.image(s.x, s.y, s.key).setOrigin(0).setDisplaySize(s.width, s.height).setDepth(s.sortY);
+    }
   }
 
   private gateSign() {
@@ -265,10 +268,10 @@ function withPond(map: ValleyMap): ValleyMap {
   const near = (o: { x: number; y: number }, p: { x: number; y: number }) => Math.hypot(o.x - p.x, o.y - p.y) < 4;
   return {
     ...map,
-    objects: map.objects.filter((o) => !HIDDEN_OBJECTS.some((h) => o.name === h.name && near(o, h.near))),
+    objects: map.objects.filter((o) => ![...HIDDEN_OBJECTS, WINDMILL_REPLACES.object].some((h) => o.name === h.name && near(o, h.near))),
     areas: [
       ...map.areas
-        .filter((a) => !HIDDEN_AREAS.some((h) => a.name === h.name && near(a, h.near)))
+        .filter((a) => ![...HIDDEN_AREAS, WINDMILL_REPLACES.area].some((h) => a.name === h.name && near(a, h.near)))
         .map((a) => (a.type === 'ducks' ? { ...a, ...DUCKS_AT } : a)),
       ...POND_AREAS,
     ],

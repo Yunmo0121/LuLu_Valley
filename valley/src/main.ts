@@ -14,6 +14,7 @@ import { TitleScene } from './scenes/TitleScene';
 import { ValleyScene } from './scenes/ValleyScene';
 import { FarmScene } from './scenes/FarmScene';
 import { ShopScene } from './scenes/ShopScene';
+import { WindmillScene } from './scenes/WindmillScene';
 import { t } from './i18n/t';
 
 const args = [speedFrom(location.search), localStorage, look] as const;
@@ -29,8 +30,8 @@ const game = new Phaser.Game({
   pipeline: { Grade } as unknown as Phaser.Types.Core.PipelineConfig,
   // ?farm opens straight into Lulu Farm, which is also how phones get there
   scene: farmFirst
-    ? [new FarmScene(args[0], args[1]), new TitleScene(), new ValleyScene(...args), new HouseScene(...args), new ShopScene(...args)]
-    : [new TitleScene(), new ValleyScene(...args), new HouseScene(...args), new FarmScene(args[0], args[1]), new ShopScene(...args)],
+    ? [new FarmScene(args[0], args[1]), new TitleScene(), new ValleyScene(...args), new HouseScene(...args), new ShopScene(...args), new WindmillScene(...args)]
+    : [new TitleScene(), new ValleyScene(...args), new HouseScene(...args), new FarmScene(args[0], args[1]), new ShopScene(...args), new WindmillScene(...args)],
 });
 
 // ?home=cottage|house previews a later home without touching the save
