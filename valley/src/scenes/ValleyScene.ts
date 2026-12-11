@@ -9,6 +9,7 @@ import type { Crop, FarmState, PlayerId } from '../logic/types';
 import { toScreen, type Tile } from '../map/grid';
 import { forHome } from '../map/home';
 import { FARM_GATE } from '../map/farmGate';
+import { SHOP_AREAS, SHOP_PICTURE } from '../map/wheatShop';
 import { valleyMap } from '../map/maps';
 import type { Area } from '../map/tmx';
 import type { Store } from '../logic/storage';
@@ -46,14 +47,15 @@ export class ValleyScene extends WalkScene {
   create() {
     this.map = forHome(valleyMap, this.home);
     // the way into Lulu Farm, at the east side of the shared field
-    this.map = { ...this.map, areas: [...this.map.areas, ...FARM_GATE] };
+    this.map = { ...this.map, areas: [...this.map.areas, ...FARM_GATE, ...SHOP_AREAS] };
     this.farm = loadFarm(this.store, saveKey(this.speed));
     this.plots.clear();
     this.drawTiles();
     this.drawPlots();
-    const from = { door: 'door_out', farm: 'from_farm' }[this.entry] ?? `spawn_${this.active}`;
+    const from = { door: 'door_out', farm: 'from_farm', shop: 'from_shop' }[this.entry] ?? `spawn_${this.active}`;
     this.startWorld(this.spot(from), NO_SHADOW);
     this.gateSign();
+    this.drawShop();
     addOutdoor(this, this.map, this.look);
     const pinned: number | undefined = this.registry.get('hour');
     const hour = () => pinned ?? hourOf(new Date());
@@ -71,6 +73,7 @@ export class ValleyScene extends WalkScene {
 
   protected onArea(area: Area) {
     if (area.type === 'farm_gate') this.leave('farm', {});
+    if (area.type === 'shop_door') this.leave('shop', {});
     if (area.type === 'door') this.leave('house', { floor: this.home === 'tent' ? 'tent' : '1f', from: 'outside' });
   }
 
@@ -122,6 +125,11 @@ export class ValleyScene extends WalkScene {
       if (plot) sprite.setTexture(plot.crop, cropStage(crops[plot.crop], plot, now));
     }
     super.refresh();
+  }
+
+  private drawShop() {
+    const s = SHOP_PICTURE;
+    this.add.image(s.x, s.y, s.key).setOrigin(0).setDisplaySize(s.width, s.height).setDepth(s.sortY);
   }
 
   private gateSign() {
