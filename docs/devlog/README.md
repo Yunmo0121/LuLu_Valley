@@ -15,3 +15,4 @@
 | 1.11 | 标志画面：湖边开始画面、入口页、山谷调色、雨和雾 | [stage-1.11.md](stage-1.11.md) |
 | G1 | Godot 实验 Demo：读同一份地图，三种视角，灯光、倒影、天气、转场，网页导出 | [stage-g1.md](stage-g1.md) |
 | G2 | 第三方素材：OpenGameArt 的 CC0 包，筛选、调成柔和画风、记来源 | [stage-g2.md](stage-g2.md) |
+| G3 | HD-2D 春天山谷原型：3D 地形、像素角色、卡通光影，小溪木桥樱花树，网页版 | [stage-g3.md](stage-g3.md) |
