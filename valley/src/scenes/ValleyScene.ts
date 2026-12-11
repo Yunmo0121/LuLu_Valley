@@ -11,6 +11,7 @@ import { forHome } from '../map/home';
 import { FARM_GATE } from '../map/farmGate';
 import { SHOP_AREAS, SHOP_PICTURE } from '../map/wheatShop';
 import { NEW_TREES, TREE_AREAS, TREE_SCALE } from '../map/trees';
+import { RIVER, RIVER_AREAS, RIVER_FLOW, RIVER_RAILS, WATERFALL } from '../map/river';
 import { WINDMILL_AREAS, WINDMILL_PICTURE, WINDMILL_REPLACES } from '../map/windmill';
 import { DUCKS_AT, FISHING, HIDDEN_AREAS, HIDDEN_OBJECTS, POND, POND_AREAS, type FishId } from '../map/pond';
 import { Fishing, loadBobber } from './fishing';
@@ -59,7 +60,7 @@ export class ValleyScene extends WalkScene {
   create() {
     this.map = forHome(valleyMap, this.home);
     // the way into Lulu Farm, at the east side of the shared field
-    this.map = withPond({ ...this.map, areas: [...this.map.areas, ...FARM_GATE, ...SHOP_AREAS, ...WINDMILL_AREAS, ...TREE_AREAS] });
+    this.map = withPond({ ...this.map, areas: [...this.map.areas, ...FARM_GATE, ...SHOP_AREAS, ...WINDMILL_AREAS, ...TREE_AREAS, ...RIVER_AREAS] });
     this.farm = loadFarm(this.store, saveKey(this.speed));
     this.plots.clear();
     this.drawTiles();
@@ -68,6 +69,7 @@ export class ValleyScene extends WalkScene {
     this.startWorld(this.spot(from), NO_SHADOW);
     this.gateSign();
     this.drawShop();
+    this.drawRiver();
     this.drawPond();
     addOutdoor(this, this.map, this.look);
     const pinned: number | undefined = this.registry.get('hour');
@@ -142,6 +144,31 @@ export class ValleyScene extends WalkScene {
       if (plot) sprite.setTexture(plot.crop, cropStage(crops[plot.crop], plot, now));
     }
     super.refresh();
+  }
+
+  // ---- the river ----
+
+  private drawRiver() {
+    const r = RIVER;
+    // between the tiles (-3) and the pond picture (-2), which hides where the river ends
+    this.add.image(r.x, r.y, r.key).setOrigin(0).setScale(r.scale).setDepth(-2.5);
+    for (const rail of RIVER_RAILS) this.add.image(rail.x, rail.y, rail.key).setOrigin(0).setScale(r.scale).setDepth(rail.sortY);
+    // the waterfall: its own pixels sliding down a touch and back, over and over
+    const w = WATERFALL;
+    // one texture pixel lower, so it lands on whole screen pixels; only its fade moves
+    const fall = this.add
+      .image(r.x, r.y + 0.5, r.key)
+      .setOrigin(0)
+      .setScale(r.scale)
+      .setCrop(w.sx * 2, w.sy * 2, w.sw * 2, w.sh * 2)
+      .setDepth(-2.4)
+      .setAlpha(0);
+    this.tweens.add({ targets: fall, alpha: 0.6, duration: 420, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    // the river: two stretches of its own surface drifting a pixel downstream and back
+    for (const c of RIVER_FLOW) {
+      const flow = this.add.image(r.x + c.dx, r.y + c.dy, r.key).setOrigin(0).setScale(r.scale).setCrop(c.sx * 2, c.sy * 2, c.sw * 2, c.sh * 2).setDepth(-2.4).setAlpha(0);
+      this.tweens.add({ targets: flow, alpha: 0.5, duration: 1300, delay: c.delay, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    }
   }
 
   // ---- the pond ----
@@ -271,8 +298,14 @@ export class ValleyScene extends WalkScene {
 // the painted pond stands where the tiled one was
 function withPond(map: ValleyMap): ValleyMap {
   const near = (o: { x: number; y: number }, p: { x: number; y: number }) => Math.hypot(o.x - p.x, o.y - p.y) < 4;
+  // the little ground specks of the old grass stay off the painted river and pond
+  const under = (o: { x: number; y: number }) =>
+    [RIVER, { x: POND.x, y: POND.y, width: POND.width * POND.scale, height: POND.height * POND.scale }].some(
+      (r) => o.x >= r.x && o.x < r.x + r.width && o.y >= r.y && o.y < r.y + r.height,
+    );
   return {
     ...map,
+    decor: map.decor.filter((o) => !under(o)),
     objects: map.objects.filter((o) => ![...HIDDEN_OBJECTS, WINDMILL_REPLACES.object].some((h) => o.name === h.name && near(o, h.near))),
     areas: [
       ...map.areas
