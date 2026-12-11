@@ -1,0 +1,432 @@
+{
+  "width": 1672,
+  "height": 941,
+  "plots": [
+    {
+      "id": 1,
+      "initial": "sprout",
+      "x": 659,
+      "y": 449,
+      "width": 77,
+      "height": 44,
+      "original": "assets/plot_01_original.png",
+      "empty": "assets/plot_01_empty.png",
+      "polygon": [
+        [
+          654,
+          444
+        ],
+        [
+          765,
+          444
+        ],
+        [
+          743,
+          506
+        ],
+        [
+          613,
+          506
+        ]
+      ]
+    },
+    {
+      "id": 2,
+      "initial": "carrot",
+      "x": 775,
+      "y": 386,
+      "width": 138,
+      "height": 107,
+      "original": "assets/plot_02_original.png",
+      "empty": "assets/plot_02_empty.png",
+      "polygon": [
+        [
+          776,
+          444
+        ],
+        [
+          916,
+          444
+        ],
+        [
+          917,
+          508
+        ],
+        [
+          761,
+          508
+        ]
+      ]
+    },
+    {
+      "id": 3,
+      "initial": "sprout",
+      "x": 972,
+      "y": 379,
+      "width": 93,
+      "height": 114,
+      "original": "assets/plot_03_original.png",
+      "empty": "assets/plot_03_empty.png",
+      "polygon": [
+        [
+          931,
+          444
+        ],
+        [
+          1067,
+          444
+        ],
+        [
+          1079,
+          508
+        ],
+        [
+          931,
+          508
+        ]
+      ]
+    },
+    {
+      "id": 4,
+      "initial": "strawberry",
+      "x": 1112,
+      "y": 420,
+      "width": 103,
+      "height": 77,
+      "original": "assets/plot_04_original.png",
+      "empty": "assets/plot_04_empty.png",
+      "polygon": [
+        [
+          1084,
+          444
+        ],
+        [
+          1225,
+          444
+        ],
+        [
+          1258,
+          508
+        ],
+        [
+          1098,
+          508
+        ]
+      ]
+    },
+    {
+      "id": 5,
+      "initial": "carrot_young",
+      "x": 590,
+      "y": 482,
+      "width": 134,
+      "height": 87,
+      "original": "assets/plot_05_original.png",
+      "empty": "assets/plot_05_empty.png",
+      "polygon": [
+        [
+          612,
+          516
+        ],
+        [
+          744,
+          516
+        ],
+        [
+          719,
+          585
+        ],
+        [
+          567,
+          585
+        ]
+      ]
+    },
+    {
+      "id": 6,
+      "initial": "sprout",
+      "x": 798,
+      "y": 518,
+      "width": 68,
+      "height": 45,
+      "original": "assets/plot_06_original.png",
+      "empty": "assets/plot_06_empty.png",
+      "polygon": [
+        [
+          762,
+          516
+        ],
+        [
+          915,
+          516
+        ],
+        [
+          914,
+          585
+        ],
+        [
+          742,
+          585
+        ]
+      ]
+    },
+    {
+      "id": 7,
+      "initial": "sprout",
+      "x": 927,
+      "y": 506,
+      "width": 167,
+      "height": 68,
+      "original": "assets/plot_07_original.png",
+      "empty": "assets/plot_07_empty.png",
+      "polygon": [
+        [
+          931,
+          516
+        ],
+        [
+          1084,
+          516
+        ],
+        [
+          1097,
+          585
+        ],
+        [
+          929,
+          585
+        ]
+      ]
+    },
+    {
+      "id": 8,
+      "initial": "lettuce",
+      "x": 1118,
+      "y": 503,
+      "width": 126,
+      "height": 68,
+      "original": "assets/plot_08_original.png",
+      "empty": "assets/plot_08_empty.png",
+      "polygon": [
+        [
+          1102,
+          516
+        ],
+        [
+          1259,
+          516
+        ],
+        [
+          1288,
+          585
+        ],
+        [
+          1117,
+          585
+        ]
+      ]
+    },
+    {
+      "id": 9,
+      "initial": "lettuce",
+      "x": 569,
+      "y": 585,
+      "width": 124,
+      "height": 75,
+      "original": "assets/plot_09_original.png",
+      "empty": "assets/plot_09_empty.png",
+      "polygon": [
+        [
+          559,
+          598
+        ],
+        [
+          720,
+          598
+        ],
+        [
+          692,
+          683
+        ],
+        [
+          516,
+          683
+        ]
+      ]
+    },
+    {
+      "id": 10,
+      "initial": "sprout",
+      "x": 775,
+      "y": 607,
+      "width": 97,
+      "height": 52,
+      "original": "assets/plot_10_original.png",
+      "empty": "assets/plot_10_empty.png",
+      "polygon": [
+        [
+          741,
+          598
+        ],
+        [
+          913,
+          598
+        ],
+        [
+          914,
+          683
+        ],
+        [
+          718,
+          683
+        ]
+      ]
+    },
+    {
+      "id": 11,
+      "initial": "carrot",
+      "x": 949,
+      "y": 574,
+      "width": 135,
+      "height": 93,
+      "original": "assets/plot_11_original.png",
+      "empty": "assets/plot_11_empty.png",
+      "polygon": [
+        [
+          930,
+          598
+        ],
+        [
+          1100,
+          598
+        ],
+        [
+          1110,
+          683
+        ],
+        [
+          930,
+          683
+        ]
+      ]
+    },
+    {
+      "id": 12,
+      "initial": "empty",
+      "x": 1126,
+      "y": 603,
+      "width": 156,
+      "height": 68,
+      "original": "assets/plot_12_original.png",
+      "empty": "assets/plot_12_empty.png",
+      "polygon": [
+        [
+          1119,
+          598
+        ],
+        [
+          1292,
+          598
+        ],
+        [
+          1329,
+          683
+        ],
+        [
+          1135,
+          683
+        ]
+      ]
+    }
+  ],
+  "ui": [
+    {
+      "name": "title",
+      "x": 0,
+      "y": 0,
+      "width": 413,
+      "height": 193,
+      "image": "assets/ui_title.png"
+    },
+    {
+      "name": "seeds",
+      "x": 0,
+      "y": 227,
+      "width": 152,
+      "height": 133,
+      "image": "assets/ui_seeds.png"
+    },
+    {
+      "name": "bag",
+      "x": 0,
+      "y": 360,
+      "width": 152,
+      "height": 137,
+      "image": "assets/ui_bag.png"
+    },
+    {
+      "name": "tasks",
+      "x": 0,
+      "y": 497,
+      "width": 156,
+      "height": 137,
+      "image": "assets/ui_tasks.png"
+    },
+    {
+      "name": "shop",
+      "x": 0,
+      "y": 634,
+      "width": 152,
+      "height": 137,
+      "image": "assets/ui_shop.png"
+    },
+    {
+      "name": "currency",
+      "x": 1121,
+      "y": 0,
+      "width": 436,
+      "height": 92,
+      "image": "assets/ui_currency.png"
+    },
+    {
+      "name": "settings",
+      "x": 1568,
+      "y": 0,
+      "width": 104,
+      "height": 97,
+      "image": "assets/ui_settings.png"
+    },
+    {
+      "name": "harvest",
+      "x": 1502,
+      "y": 380,
+      "width": 170,
+      "height": 152,
+      "image": "assets/ui_harvest.png"
+    },
+    {
+      "name": "till",
+      "x": 1502,
+      "y": 532,
+      "width": 170,
+      "height": 145,
+      "image": "assets/ui_till.png"
+    },
+    {
+      "name": "water",
+      "x": 1441,
+      "y": 718,
+      "width": 231,
+      "height": 223,
+      "image": "assets/ui_water.png"
+    },
+    {
+      "name": "seedbar",
+      "x": 429,
+      "y": 790,
+      "width": 816,
+      "height": 131,
+      "image": "assets/ui_seedbar.png"
+    }
+  ]
+}

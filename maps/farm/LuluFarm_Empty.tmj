@@ -1,0 +1,1094 @@
+{
+  "type": "map",
+  "version": "1.10",
+  "tiledversion": "1.11.0",
+  "orientation": "orthogonal",
+  "renderorder": "right-down",
+  "width": 105,
+  "height": 59,
+  "tilewidth": 16,
+  "tileheight": 16,
+  "infinite": false,
+  "nextlayerid": 28,
+  "nextobjectid": 24,
+  "layers": [
+    {
+      "type": "imagelayer",
+      "name": "Farm background - fixed scenery",
+      "image": "assets/farm_base.png",
+      "x": 0,
+      "y": 0,
+      "offsetx": 0,
+      "offsety": 0,
+      "opacity": 1,
+      "visible": true,
+      "id": 1
+    },
+    {
+      "type": "imagelayer",
+      "name": "Plot 01 - original state",
+      "image": "assets/plot_01_original.png",
+      "x": 0,
+      "y": 0,
+      "offsetx": 659,
+      "offsety": 449,
+      "opacity": 1,
+      "visible": false,
+      "id": 2
+    },
+    {
+      "type": "imagelayer",
+      "name": "Plot 02 - original state",
+      "image": "assets/plot_02_original.png",
+      "x": 0,
+      "y": 0,
+      "offsetx": 775,
+      "offsety": 386,
+      "opacity": 1,
+      "visible": false,
+      "id": 3
+    },
+    {
+      "type": "imagelayer",
+      "name": "Plot 03 - original state",
+      "image": "assets/plot_03_original.png",
+      "x": 0,
+      "y": 0,
+      "offsetx": 972,
+      "offsety": 379,
+      "opacity": 1,
+      "visible": false,
+      "id": 4
+    },
+    {
+      "type": "imagelayer",
+      "name": "Plot 04 - original state",
+      "image": "assets/plot_04_original.png",
+      "x": 0,
+      "y": 0,
+      "offsetx": 1112,
+      "offsety": 420,
+      "opacity": 1,
+      "visible": false,
+      "id": 5
+    },
+    {
+      "type": "imagelayer",
+      "name": "Plot 05 - original state",
+      "image": "assets/plot_05_original.png",
+      "x": 0,
+      "y": 0,
+      "offsetx": 590,
+      "offsety": 482,
+      "opacity": 1,
+      "visible": false,
+      "id": 6
+    },
+    {
+      "type": "imagelayer",
+      "name": "Plot 06 - original state",
+      "image": "assets/plot_06_original.png",
+      "x": 0,
+      "y": 0,
+      "offsetx": 798,
+      "offsety": 518,
+      "opacity": 1,
+      "visible": false,
+      "id": 7
+    },
+    {
+      "type": "imagelayer",
+      "name": "Plot 07 - original state",
+      "image": "assets/plot_07_original.png",
+      "x": 0,
+      "y": 0,
+      "offsetx": 927,
+      "offsety": 506,
+      "opacity": 1,
+      "visible": false,
+      "id": 8
+    },
+    {
+      "type": "imagelayer",
+      "name": "Plot 08 - original state",
+      "image": "assets/plot_08_original.png",
+      "x": 0,
+      "y": 0,
+      "offsetx": 1118,
+      "offsety": 503,
+      "opacity": 1,
+      "visible": false,
+      "id": 9
+    },
+    {
+      "type": "imagelayer",
+      "name": "Plot 09 - original state",
+      "image": "assets/plot_09_original.png",
+      "x": 0,
+      "y": 0,
+      "offsetx": 569,
+      "offsety": 585,
+      "opacity": 1,
+      "visible": false,
+      "id": 10
+    },
+    {
+      "type": "imagelayer",
+      "name": "Plot 10 - original state",
+      "image": "assets/plot_10_original.png",
+      "x": 0,
+      "y": 0,
+      "offsetx": 775,
+      "offsety": 607,
+      "opacity": 1,
+      "visible": false,
+      "id": 11
+    },
+    {
+      "type": "imagelayer",
+      "name": "Plot 11 - original state",
+      "image": "assets/plot_11_original.png",
+      "x": 0,
+      "y": 0,
+      "offsetx": 949,
+      "offsety": 574,
+      "opacity": 1,
+      "visible": false,
+      "id": 12
+    },
+    {
+      "type": "imagelayer",
+      "name": "Plot 12 - original state",
+      "image": "assets/plot_12_original.png",
+      "x": 0,
+      "y": 0,
+      "offsetx": 1126,
+      "offsety": 603,
+      "opacity": 1,
+      "visible": false,
+      "id": 13
+    },
+    {
+      "type": "imagelayer",
+      "name": "HUD - title",
+      "image": "assets/ui_title.png",
+      "x": 0,
+      "y": 0,
+      "offsetx": 0,
+      "offsety": 0,
+      "opacity": 1,
+      "visible": true,
+      "id": 14
+    },
+    {
+      "type": "imagelayer",
+      "name": "HUD - seeds",
+      "image": "assets/ui_seeds.png",
+      "x": 0,
+      "y": 0,
+      "offsetx": 0,
+      "offsety": 227,
+      "opacity": 1,
+      "visible": true,
+      "id": 15
+    },
+    {
+      "type": "imagelayer",
+      "name": "HUD - bag",
+      "image": "assets/ui_bag.png",
+      "x": 0,
+      "y": 0,
+      "offsetx": 0,
+      "offsety": 360,
+      "opacity": 1,
+      "visible": true,
+      "id": 16
+    },
+    {
+      "type": "imagelayer",
+      "name": "HUD - tasks",
+      "image": "assets/ui_tasks.png",
+      "x": 0,
+      "y": 0,
+      "offsetx": 0,
+      "offsety": 497,
+      "opacity": 1,
+      "visible": true,
+      "id": 17
+    },
+    {
+      "type": "imagelayer",
+      "name": "HUD - shop",
+      "image": "assets/ui_shop.png",
+      "x": 0,
+      "y": 0,
+      "offsetx": 0,
+      "offsety": 634,
+      "opacity": 1,
+      "visible": true,
+      "id": 18
+    },
+    {
+      "type": "imagelayer",
+      "name": "HUD - currency",
+      "image": "assets/ui_currency.png",
+      "x": 0,
+      "y": 0,
+      "offsetx": 1121,
+      "offsety": 0,
+      "opacity": 1,
+      "visible": true,
+      "id": 19
+    },
+    {
+      "type": "imagelayer",
+      "name": "HUD - settings",
+      "image": "assets/ui_settings.png",
+      "x": 0,
+      "y": 0,
+      "offsetx": 1568,
+      "offsety": 0,
+      "opacity": 1,
+      "visible": true,
+      "id": 20
+    },
+    {
+      "type": "imagelayer",
+      "name": "HUD - harvest",
+      "image": "assets/ui_harvest.png",
+      "x": 0,
+      "y": 0,
+      "offsetx": 1502,
+      "offsety": 380,
+      "opacity": 1,
+      "visible": true,
+      "id": 21
+    },
+    {
+      "type": "imagelayer",
+      "name": "HUD - till",
+      "image": "assets/ui_till.png",
+      "x": 0,
+      "y": 0,
+      "offsetx": 1502,
+      "offsety": 532,
+      "opacity": 1,
+      "visible": true,
+      "id": 22
+    },
+    {
+      "type": "imagelayer",
+      "name": "HUD - water",
+      "image": "assets/ui_water.png",
+      "x": 0,
+      "y": 0,
+      "offsetx": 1441,
+      "offsety": 718,
+      "opacity": 1,
+      "visible": true,
+      "id": 23
+    },
+    {
+      "type": "imagelayer",
+      "name": "HUD - seedbar",
+      "image": "assets/ui_seedbar.png",
+      "x": 0,
+      "y": 0,
+      "offsetx": 429,
+      "offsety": 790,
+      "opacity": 1,
+      "visible": true,
+      "id": 24
+    },
+    {
+      "type": "objectgroup",
+      "name": "Farm plots - click polygons",
+      "objects": [
+        {
+          "id": 1,
+          "name": "plot_01",
+          "type": "FarmPlot",
+          "x": 654,
+          "y": 444,
+          "polygon": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 111,
+              "y": 0
+            },
+            {
+              "x": 89,
+              "y": 62
+            },
+            {
+              "x": -41,
+              "y": 62
+            }
+          ],
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "plotId",
+              "type": "int",
+              "value": 1
+            },
+            {
+              "name": "initial",
+              "type": "string",
+              "value": "sprout"
+            },
+            {
+              "name": "plantable",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "name": "plot_02",
+          "type": "FarmPlot",
+          "x": 776,
+          "y": 444,
+          "polygon": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 140,
+              "y": 0
+            },
+            {
+              "x": 141,
+              "y": 64
+            },
+            {
+              "x": -15,
+              "y": 64
+            }
+          ],
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "plotId",
+              "type": "int",
+              "value": 2
+            },
+            {
+              "name": "initial",
+              "type": "string",
+              "value": "carrot"
+            },
+            {
+              "name": "plantable",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "name": "plot_03",
+          "type": "FarmPlot",
+          "x": 931,
+          "y": 444,
+          "polygon": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 136,
+              "y": 0
+            },
+            {
+              "x": 148,
+              "y": 64
+            },
+            {
+              "x": 0,
+              "y": 64
+            }
+          ],
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "plotId",
+              "type": "int",
+              "value": 3
+            },
+            {
+              "name": "initial",
+              "type": "string",
+              "value": "sprout"
+            },
+            {
+              "name": "plantable",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "name": "plot_04",
+          "type": "FarmPlot",
+          "x": 1084,
+          "y": 444,
+          "polygon": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 141,
+              "y": 0
+            },
+            {
+              "x": 174,
+              "y": 64
+            },
+            {
+              "x": 14,
+              "y": 64
+            }
+          ],
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "plotId",
+              "type": "int",
+              "value": 4
+            },
+            {
+              "name": "initial",
+              "type": "string",
+              "value": "strawberry"
+            },
+            {
+              "name": "plantable",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "name": "plot_05",
+          "type": "FarmPlot",
+          "x": 612,
+          "y": 516,
+          "polygon": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 132,
+              "y": 0
+            },
+            {
+              "x": 107,
+              "y": 69
+            },
+            {
+              "x": -45,
+              "y": 69
+            }
+          ],
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "plotId",
+              "type": "int",
+              "value": 5
+            },
+            {
+              "name": "initial",
+              "type": "string",
+              "value": "carrot_young"
+            },
+            {
+              "name": "plantable",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "name": "plot_06",
+          "type": "FarmPlot",
+          "x": 762,
+          "y": 516,
+          "polygon": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 153,
+              "y": 0
+            },
+            {
+              "x": 152,
+              "y": 69
+            },
+            {
+              "x": -20,
+              "y": 69
+            }
+          ],
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "plotId",
+              "type": "int",
+              "value": 6
+            },
+            {
+              "name": "initial",
+              "type": "string",
+              "value": "sprout"
+            },
+            {
+              "name": "plantable",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "name": "plot_07",
+          "type": "FarmPlot",
+          "x": 931,
+          "y": 516,
+          "polygon": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 153,
+              "y": 0
+            },
+            {
+              "x": 166,
+              "y": 69
+            },
+            {
+              "x": -2,
+              "y": 69
+            }
+          ],
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "plotId",
+              "type": "int",
+              "value": 7
+            },
+            {
+              "name": "initial",
+              "type": "string",
+              "value": "sprout"
+            },
+            {
+              "name": "plantable",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "name": "plot_08",
+          "type": "FarmPlot",
+          "x": 1102,
+          "y": 516,
+          "polygon": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 157,
+              "y": 0
+            },
+            {
+              "x": 186,
+              "y": 69
+            },
+            {
+              "x": 15,
+              "y": 69
+            }
+          ],
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "plotId",
+              "type": "int",
+              "value": 8
+            },
+            {
+              "name": "initial",
+              "type": "string",
+              "value": "lettuce"
+            },
+            {
+              "name": "plantable",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "name": "plot_09",
+          "type": "FarmPlot",
+          "x": 559,
+          "y": 598,
+          "polygon": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 161,
+              "y": 0
+            },
+            {
+              "x": 133,
+              "y": 85
+            },
+            {
+              "x": -43,
+              "y": 85
+            }
+          ],
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "plotId",
+              "type": "int",
+              "value": 9
+            },
+            {
+              "name": "initial",
+              "type": "string",
+              "value": "lettuce"
+            },
+            {
+              "name": "plantable",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "name": "plot_10",
+          "type": "FarmPlot",
+          "x": 741,
+          "y": 598,
+          "polygon": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 172,
+              "y": 0
+            },
+            {
+              "x": 173,
+              "y": 85
+            },
+            {
+              "x": -23,
+              "y": 85
+            }
+          ],
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "plotId",
+              "type": "int",
+              "value": 10
+            },
+            {
+              "name": "initial",
+              "type": "string",
+              "value": "sprout"
+            },
+            {
+              "name": "plantable",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "name": "plot_11",
+          "type": "FarmPlot",
+          "x": 930,
+          "y": 598,
+          "polygon": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 170,
+              "y": 0
+            },
+            {
+              "x": 180,
+              "y": 85
+            },
+            {
+              "x": 0,
+              "y": 85
+            }
+          ],
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "plotId",
+              "type": "int",
+              "value": 11
+            },
+            {
+              "name": "initial",
+              "type": "string",
+              "value": "carrot"
+            },
+            {
+              "name": "plantable",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "name": "plot_12",
+          "type": "FarmPlot",
+          "x": 1119,
+          "y": 598,
+          "polygon": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 173,
+              "y": 0
+            },
+            {
+              "x": 210,
+              "y": 85
+            },
+            {
+              "x": 16,
+              "y": 85
+            }
+          ],
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "plotId",
+              "type": "int",
+              "value": 12
+            },
+            {
+              "name": "initial",
+              "type": "string",
+              "value": "empty"
+            },
+            {
+              "name": "plantable",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "draworder": "topdown",
+      "opacity": 1,
+      "visible": false,
+      "x": 0,
+      "y": 0,
+      "id": 25
+    },
+    {
+      "type": "objectgroup",
+      "name": "HUD hit areas",
+      "objects": [
+        {
+          "id": 13,
+          "name": "seeds",
+          "type": "",
+          "x": 0,
+          "y": 227,
+          "width": 152,
+          "height": 133,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "action",
+              "type": "string",
+              "value": "seeds"
+            }
+          ]
+        },
+        {
+          "id": 14,
+          "name": "bag",
+          "type": "",
+          "x": 0,
+          "y": 360,
+          "width": 152,
+          "height": 137,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "action",
+              "type": "string",
+              "value": "bag"
+            }
+          ]
+        },
+        {
+          "id": 15,
+          "name": "tasks",
+          "type": "",
+          "x": 0,
+          "y": 497,
+          "width": 156,
+          "height": 137,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "action",
+              "type": "string",
+              "value": "tasks"
+            }
+          ]
+        },
+        {
+          "id": 16,
+          "name": "shop",
+          "type": "",
+          "x": 0,
+          "y": 634,
+          "width": 152,
+          "height": 137,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "action",
+              "type": "string",
+              "value": "shop"
+            }
+          ]
+        },
+        {
+          "id": 17,
+          "name": "currency",
+          "type": "",
+          "x": 1121,
+          "y": 0,
+          "width": 436,
+          "height": 92,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "action",
+              "type": "string",
+              "value": "currency"
+            }
+          ]
+        },
+        {
+          "id": 18,
+          "name": "settings",
+          "type": "",
+          "x": 1568,
+          "y": 0,
+          "width": 104,
+          "height": 97,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "action",
+              "type": "string",
+              "value": "settings"
+            }
+          ]
+        },
+        {
+          "id": 19,
+          "name": "harvest",
+          "type": "",
+          "x": 1502,
+          "y": 380,
+          "width": 170,
+          "height": 152,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "action",
+              "type": "string",
+              "value": "harvest"
+            }
+          ]
+        },
+        {
+          "id": 20,
+          "name": "till",
+          "type": "",
+          "x": 1502,
+          "y": 532,
+          "width": 170,
+          "height": 145,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "action",
+              "type": "string",
+              "value": "till"
+            }
+          ]
+        },
+        {
+          "id": 21,
+          "name": "water",
+          "type": "",
+          "x": 1441,
+          "y": 718,
+          "width": 231,
+          "height": 223,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "action",
+              "type": "string",
+              "value": "water"
+            }
+          ]
+        },
+        {
+          "id": 22,
+          "name": "seedbar",
+          "type": "",
+          "x": 429,
+          "y": 790,
+          "width": 816,
+          "height": 131,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "action",
+              "type": "string",
+              "value": "seedbar"
+            }
+          ]
+        }
+      ],
+      "draworder": "topdown",
+      "opacity": 1,
+      "visible": false,
+      "x": 0,
+      "y": 0,
+      "id": 26
+    },
+    {
+      "type": "objectgroup",
+      "name": "Scene links",
+      "objects": [
+        {
+          "id": 23,
+          "name": "return_to_valley",
+          "type": "",
+          "x": 781,
+          "y": 756,
+          "width": 163,
+          "height": 34,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "target",
+              "type": "string",
+              "value": "Valley"
+            },
+            {
+              "name": "action",
+              "type": "string",
+              "value": "exit"
+            }
+          ]
+        }
+      ],
+      "draworder": "topdown",
+      "opacity": 1,
+      "visible": false,
+      "x": 0,
+      "y": 0,
+      "id": 27
+    }
+  ],
+  "tilesets": [],
+  "properties": [
+    {
+      "name": "scene",
+      "type": "string",
+      "value": "LuluFarm"
+    },
+    {
+      "name": "artWidth",
+      "type": "int",
+      "value": 1672
+    },
+    {
+      "name": "artHeight",
+      "type": "int",
+      "value": 941
+    },
+    {
+      "name": "interactionMode",
+      "type": "string",
+      "value": "point_and_click"
+    }
+  ]
+}

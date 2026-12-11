@@ -1,0 +1,239 @@
+<?xml version='1.0' encoding='utf-8'?>
+<map version="1.10" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="105" height="59" tilewidth="16" tileheight="16" infinite="0" nextlayerid="28" nextobjectid="24">
+  <properties>
+    <property name="scene" type="string" value="LuluFarm" />
+    <property name="artWidth" type="int" value="1672" />
+    <property name="artHeight" type="int" value="941" />
+    <property name="interactionMode" type="string" value="point_and_click" />
+  </properties>
+  <imagelayer id="1" name="Farm background - fixed scenery" visible="1" offsetx="0" offsety="0">
+    <image source="assets/farm_base.png" />
+  </imagelayer>
+  <imagelayer id="2" name="Plot 01 - original state" visible="1" offsetx="659" offsety="449">
+    <image source="assets/plot_01_original.png" />
+  </imagelayer>
+  <imagelayer id="3" name="Plot 02 - original state" visible="1" offsetx="775" offsety="386">
+    <image source="assets/plot_02_original.png" />
+  </imagelayer>
+  <imagelayer id="4" name="Plot 03 - original state" visible="1" offsetx="972" offsety="379">
+    <image source="assets/plot_03_original.png" />
+  </imagelayer>
+  <imagelayer id="5" name="Plot 04 - original state" visible="1" offsetx="1112" offsety="420">
+    <image source="assets/plot_04_original.png" />
+  </imagelayer>
+  <imagelayer id="6" name="Plot 05 - original state" visible="1" offsetx="590" offsety="482">
+    <image source="assets/plot_05_original.png" />
+  </imagelayer>
+  <imagelayer id="7" name="Plot 06 - original state" visible="1" offsetx="798" offsety="518">
+    <image source="assets/plot_06_original.png" />
+  </imagelayer>
+  <imagelayer id="8" name="Plot 07 - original state" visible="1" offsetx="927" offsety="506">
+    <image source="assets/plot_07_original.png" />
+  </imagelayer>
+  <imagelayer id="9" name="Plot 08 - original state" visible="1" offsetx="1118" offsety="503">
+    <image source="assets/plot_08_original.png" />
+  </imagelayer>
+  <imagelayer id="10" name="Plot 09 - original state" visible="1" offsetx="569" offsety="585">
+    <image source="assets/plot_09_original.png" />
+  </imagelayer>
+  <imagelayer id="11" name="Plot 10 - original state" visible="1" offsetx="775" offsety="607">
+    <image source="assets/plot_10_original.png" />
+  </imagelayer>
+  <imagelayer id="12" name="Plot 11 - original state" visible="1" offsetx="949" offsety="574">
+    <image source="assets/plot_11_original.png" />
+  </imagelayer>
+  <imagelayer id="13" name="Plot 12 - original state" visible="1" offsetx="1126" offsety="603">
+    <image source="assets/plot_12_original.png" />
+  </imagelayer>
+  <imagelayer id="14" name="HUD - title" visible="1" offsetx="0" offsety="0">
+    <image source="assets/ui_title.png" />
+  </imagelayer>
+  <imagelayer id="15" name="HUD - seeds" visible="1" offsetx="0" offsety="227">
+    <image source="assets/ui_seeds.png" />
+  </imagelayer>
+  <imagelayer id="16" name="HUD - bag" visible="1" offsetx="0" offsety="360">
+    <image source="assets/ui_bag.png" />
+  </imagelayer>
+  <imagelayer id="17" name="HUD - tasks" visible="1" offsetx="0" offsety="497">
+    <image source="assets/ui_tasks.png" />
+  </imagelayer>
+  <imagelayer id="18" name="HUD - shop" visible="1" offsetx="0" offsety="634">
+    <image source="assets/ui_shop.png" />
+  </imagelayer>
+  <imagelayer id="19" name="HUD - currency" visible="1" offsetx="1121" offsety="0">
+    <image source="assets/ui_currency.png" />
+  </imagelayer>
+  <imagelayer id="20" name="HUD - settings" visible="1" offsetx="1568" offsety="0">
+    <image source="assets/ui_settings.png" />
+  </imagelayer>
+  <imagelayer id="21" name="HUD - harvest" visible="1" offsetx="1502" offsety="380">
+    <image source="assets/ui_harvest.png" />
+  </imagelayer>
+  <imagelayer id="22" name="HUD - till" visible="1" offsetx="1502" offsety="532">
+    <image source="assets/ui_till.png" />
+  </imagelayer>
+  <imagelayer id="23" name="HUD - water" visible="1" offsetx="1441" offsety="718">
+    <image source="assets/ui_water.png" />
+  </imagelayer>
+  <imagelayer id="24" name="HUD - seedbar" visible="1" offsetx="429" offsety="790">
+    <image source="assets/ui_seedbar.png" />
+  </imagelayer>
+  <objectgroup id="25" name="Farm plots - click polygons" visible="0">
+    <object id="1" name="plot_01" type="FarmPlot" x="654" y="444" rotation="0">
+      <properties>
+        <property name="plotId" type="int" value="1" />
+        <property name="initial" type="string" value="sprout" />
+        <property name="plantable" type="bool" value="true" />
+      </properties>
+      <polygon points="0,0 111,0 89,62 -41,62" />
+    </object>
+    <object id="2" name="plot_02" type="FarmPlot" x="776" y="444" rotation="0">
+      <properties>
+        <property name="plotId" type="int" value="2" />
+        <property name="initial" type="string" value="carrot" />
+        <property name="plantable" type="bool" value="true" />
+      </properties>
+      <polygon points="0,0 140,0 141,64 -15,64" />
+    </object>
+    <object id="3" name="plot_03" type="FarmPlot" x="931" y="444" rotation="0">
+      <properties>
+        <property name="plotId" type="int" value="3" />
+        <property name="initial" type="string" value="sprout" />
+        <property name="plantable" type="bool" value="true" />
+      </properties>
+      <polygon points="0,0 136,0 148,64 0,64" />
+    </object>
+    <object id="4" name="plot_04" type="FarmPlot" x="1084" y="444" rotation="0">
+      <properties>
+        <property name="plotId" type="int" value="4" />
+        <property name="initial" type="string" value="strawberry" />
+        <property name="plantable" type="bool" value="true" />
+      </properties>
+      <polygon points="0,0 141,0 174,64 14,64" />
+    </object>
+    <object id="5" name="plot_05" type="FarmPlot" x="612" y="516" rotation="0">
+      <properties>
+        <property name="plotId" type="int" value="5" />
+        <property name="initial" type="string" value="carrot_young" />
+        <property name="plantable" type="bool" value="true" />
+      </properties>
+      <polygon points="0,0 132,0 107,69 -45,69" />
+    </object>
+    <object id="6" name="plot_06" type="FarmPlot" x="762" y="516" rotation="0">
+      <properties>
+        <property name="plotId" type="int" value="6" />
+        <property name="initial" type="string" value="sprout" />
+        <property name="plantable" type="bool" value="true" />
+      </properties>
+      <polygon points="0,0 153,0 152,69 -20,69" />
+    </object>
+    <object id="7" name="plot_07" type="FarmPlot" x="931" y="516" rotation="0">
+      <properties>
+        <property name="plotId" type="int" value="7" />
+        <property name="initial" type="string" value="sprout" />
+        <property name="plantable" type="bool" value="true" />
+      </properties>
+      <polygon points="0,0 153,0 166,69 -2,69" />
+    </object>
+    <object id="8" name="plot_08" type="FarmPlot" x="1102" y="516" rotation="0">
+      <properties>
+        <property name="plotId" type="int" value="8" />
+        <property name="initial" type="string" value="lettuce" />
+        <property name="plantable" type="bool" value="true" />
+      </properties>
+      <polygon points="0,0 157,0 186,69 15,69" />
+    </object>
+    <object id="9" name="plot_09" type="FarmPlot" x="559" y="598" rotation="0">
+      <properties>
+        <property name="plotId" type="int" value="9" />
+        <property name="initial" type="string" value="lettuce" />
+        <property name="plantable" type="bool" value="true" />
+      </properties>
+      <polygon points="0,0 161,0 133,85 -43,85" />
+    </object>
+    <object id="10" name="plot_10" type="FarmPlot" x="741" y="598" rotation="0">
+      <properties>
+        <property name="plotId" type="int" value="10" />
+        <property name="initial" type="string" value="sprout" />
+        <property name="plantable" type="bool" value="true" />
+      </properties>
+      <polygon points="0,0 172,0 173,85 -23,85" />
+    </object>
+    <object id="11" name="plot_11" type="FarmPlot" x="930" y="598" rotation="0">
+      <properties>
+        <property name="plotId" type="int" value="11" />
+        <property name="initial" type="string" value="carrot" />
+        <property name="plantable" type="bool" value="true" />
+      </properties>
+      <polygon points="0,0 170,0 180,85 0,85" />
+    </object>
+    <object id="12" name="plot_12" type="FarmPlot" x="1119" y="598" rotation="0">
+      <properties>
+        <property name="plotId" type="int" value="12" />
+        <property name="initial" type="string" value="empty" />
+        <property name="plantable" type="bool" value="true" />
+      </properties>
+      <polygon points="0,0 173,0 210,85 16,85" />
+    </object>
+  </objectgroup>
+  <objectgroup id="26" name="HUD hit areas" visible="0">
+    <object id="13" name="seeds" type="" x="0" y="227" rotation="0" width="152" height="133">
+      <properties>
+        <property name="action" type="string" value="seeds" />
+      </properties>
+    </object>
+    <object id="14" name="bag" type="" x="0" y="360" rotation="0" width="152" height="137">
+      <properties>
+        <property name="action" type="string" value="bag" />
+      </properties>
+    </object>
+    <object id="15" name="tasks" type="" x="0" y="497" rotation="0" width="156" height="137">
+      <properties>
+        <property name="action" type="string" value="tasks" />
+      </properties>
+    </object>
+    <object id="16" name="shop" type="" x="0" y="634" rotation="0" width="152" height="137">
+      <properties>
+        <property name="action" type="string" value="shop" />
+      </properties>
+    </object>
+    <object id="17" name="currency" type="" x="1121" y="0" rotation="0" width="436" height="92">
+      <properties>
+        <property name="action" type="string" value="currency" />
+      </properties>
+    </object>
+    <object id="18" name="settings" type="" x="1568" y="0" rotation="0" width="104" height="97">
+      <properties>
+        <property name="action" type="string" value="settings" />
+      </properties>
+    </object>
+    <object id="19" name="harvest" type="" x="1502" y="380" rotation="0" width="170" height="152">
+      <properties>
+        <property name="action" type="string" value="harvest" />
+      </properties>
+    </object>
+    <object id="20" name="till" type="" x="1502" y="532" rotation="0" width="170" height="145">
+      <properties>
+        <property name="action" type="string" value="till" />
+      </properties>
+    </object>
+    <object id="21" name="water" type="" x="1441" y="718" rotation="0" width="231" height="223">
+      <properties>
+        <property name="action" type="string" value="water" />
+      </properties>
+    </object>
+    <object id="22" name="seedbar" type="" x="429" y="790" rotation="0" width="816" height="131">
+      <properties>
+        <property name="action" type="string" value="seedbar" />
+      </properties>
+    </object>
+  </objectgroup>
+  <objectgroup id="27" name="Scene links" visible="0">
+    <object id="23" name="return_to_valley" type="" x="781" y="756" rotation="0" width="163" height="34">
+      <properties>
+        <property name="target" type="string" value="Valley" />
+        <property name="action" type="string" value="exit" />
+      </properties>
+    </object>
+  </objectgroup>
+</map>
