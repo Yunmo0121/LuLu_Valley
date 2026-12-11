@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.11.0" backgroundcolor="#2e1c14" orientation="orthogonal" renderorder="right-down" width="12" height="8" tilewidth="64" tileheight="64" infinite="0" nextlayerid="4" nextobjectid="6">
+  <properties>
+    <property name="artPixelsPerLogicalPixel" type="int" value="4"/>
+  </properties>
+  <imagelayer id="1" name="Original interior art" offsetx="26" offsety="23">
+    <image source="sprites/interior/wheat_shop_interior_composite.png" width="716" height="466"/>
+  </imagelayer>
+  <objectgroup id="2" name="Walkable boundary">
+    <object id="1" name="Floor in front of the counter" type="WalkableBoundary" x="0" y="0">
+      <polygon points="260,403 520,403 520,470 456,470 456,492 326,492 326,470 260,470"/>
+    </object>
+  </objectgroup>
+  <objectgroup id="3" name="Gameplay - Portals and interactions">
+    <object id="2" name="EntranceSpawn" type="spawn" x="391" y="448">
+      <properties>
+        <property name="from" value="outside"/>
+      </properties>
+      <point/>
+    </object>
+    <object id="3" name="Exit" type="exit" x="326" y="474" width="130" height="18"/>
+    <object id="4" name="Xiaomai at the counter" type="counter" x="294" y="190" width="232" height="211"/>
+    <object id="5" name="CounterFront" type="spawn" x="410" y="412">
+      <point/>
+    </object>
+  </objectgroup>
+</map>

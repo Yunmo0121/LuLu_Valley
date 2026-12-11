@@ -203,3 +203,12 @@ body.on-farm #toast { bottom: auto; top: 18%; }
 #farmPanel .bar { flex: 1 1 100px; height: 12px; border-radius: 6px; background: #ead2a8; overflow: hidden; border: 2px solid #c99d68; }
 #farmPanel .bar i { display: block; height: 100%; background: #8fc466; }
 #farmPanel .done { color: #6f8443; font: 17px/1 var(--title); }
+
+/* Xiaomai's counter talk */
+#farmPanel .talk { display: flex; gap: 12px; align-items: center; }
+#farmPanel .talk .face {
+  flex: none; width: 112px; height: 104px; border-radius: 12px; border: 3px solid var(--deep);
+  background-repeat: no-repeat; background-size: 716px 466px; background-position: -332px -186px;
+}
+#farmPanel .said { margin: 0; font: 19px/1.5 var(--text); }
+#farmPanel .choices { justify-content: center; background: none; border: 0; }

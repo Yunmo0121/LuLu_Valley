@@ -2,6 +2,7 @@
 // game so text stays sharp and buttons are big enough for a finger.
 import { t } from '../i18n/t';
 import type { Player } from '../logic/types';
+import { images } from '../map/maps';
 import { iconUrl } from './art';
 import { CROP_IDS, CROPS, TASKS, taskProgress, type CropId, type FarmSave } from './logic';
 
@@ -24,6 +25,7 @@ type Key = Parameters<typeof t>[0];
 export const cropLabel = (crop: CropId) => t(`farm.crop.${crop}` as Key);
 
 let current: { name: string; ui: FarmUi } | null = null;
+let line = 'shop.hello';
 
 function root(): HTMLElement {
   let el = document.getElementById('farmPanel');
@@ -48,6 +50,7 @@ export function closePanel(): boolean {
 }
 
 export function openPanel(name: string, ui: FarmUi): void {
+  if (name === 'xiaomai' && current?.name !== 'xiaomai') line = 'shop.hello';
   current = { name, ui };
   render();
 }
@@ -59,8 +62,9 @@ function render() {
   el.hidden = false;
   const titles: Record<string, Key> = {
     seeds: 'farm.seedsTitle', bag: 'farm.bagTitle', tasks: 'farm.tasksTitle', shop: 'farm.shopTitle', settings: 'farm.settingsTitle',
+    xiaomai: 'shop.name', sell: 'shop.sellTitle',
   };
-  const body = { seeds, bag, tasks, shop, settings }[name as 'seeds']?.(ui) ?? '';
+  const body = { seeds, bag, sell: bag, tasks, shop, settings, xiaomai }[name as 'seeds']?.(ui) ?? '';
   el.innerHTML = `<section class="board" role="dialog" aria-label="${t(titles[name])}">
     <header><h2>${t(titles[name])}</h2><button class="x" data-do="close" aria-label="${t('farm.close')}">×</button></header>
     <div class="rows">${body}</div></section>`;
@@ -82,6 +86,11 @@ function act(what: string, crop: CropId, n: number, id?: string) {
   if (what === 'swap') ui.swap();
   if (what === 'sound') ui.toggleSound();
   if (what === 'shop') return openPanel('shop', ui);
+  if (what === 'panel' && id) return openPanel(id, ui);
+  if (what === 'chat') {
+    const lines = t('shop.chat').split('\n');
+    line = `shop.chat#${(lines.indexOf(chatLine()) + 1) % lines.length}`;
+  }
   if (what === 'back') {
     closePanel();
     return ui.back();
@@ -160,4 +169,22 @@ function settings(ui: FarmUi): string {
     <div class="row"><b>${t('farm.payerLine', { name: ui.payer().name })}</b><button class="btn" data-do="swap">${t('farm.swap')}</button></div>
     <div class="row"><b>${t('farm.back')}</b><button class="btn" data-do="back">${t('farm.go')}</button></div>
     <p class="note">${t('farm.help')}</p>`;
+}
+
+function chatLine(): string {
+  if (!line.startsWith('shop.chat#')) return '';
+  return t('shop.chat').split('\n')[Number(line.slice(10))];
+}
+
+// Xiaomai behind her counter: her face is cut from the shop's painting, not redrawn
+function xiaomai(): string {
+  const said = line === 'shop.hello' ? t('shop.hello') : chatLine();
+  return `<div class="talk"><span class="face" style="background-image:url(${images['wheat_shop_interior_composite.png']})"></span>
+      <p class="said">${said}</p></div>
+    <div class="row choices">
+      <button class="btn" data-do="panel" data-id="shop">${t('shop.buy')}</button>
+      <button class="btn" data-do="panel" data-id="sell">${t('shop.sell')}</button>
+      <button class="btn" data-do="chat">${t('shop.chatBtn')}</button>
+      <button class="btn" data-do="close">${t('shop.bye')}</button>
+    </div>`;
 }

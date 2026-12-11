@@ -2,6 +2,7 @@ import valley from '../../../maps/valley/valley.tmx?raw';
 import floor1 from '../../../maps/lulu_home/house_1f.tmx?raw';
 import floor2 from '../../../maps/lulu_home/house_2f.tmx?raw';
 import luHome from '../../../maps/luhome/LuHome.tmx?raw';
+import wheatShopTmx from '../../../maps/wheat_shop/WheatShop.tmx?raw';
 import objectsTsx from '../../../maps/lulu_home/lulu_objects.tsx?raw';
 import roomTsx from '../../../maps/lulu_home/room.tsx?raw';
 import { parseMap } from './tmx';
@@ -30,6 +31,9 @@ export const rooms = {
 
 export type Floor = keyof typeof rooms;
 
+// inside Xiaomai's general store
+export const wheatShop = parseMap(wheatShopTmx, tilesets);
+
 const url = (files: Record<string, string>, cut: (path: string) => string) =>
   Object.fromEntries(Object.entries(files).map(([path, u]) => [cut(path), u]));
 
@@ -39,11 +43,15 @@ export const images = {
     p.slice(p.indexOf('objects/')),
   ),
   ...url(
-    import.meta.glob<string>(['../../../maps/valley/assets/*.png', '../../../maps/luhome/assets/*.png'], {
-      eager: true,
-      query: '?url',
-      import: 'default',
-    }),
+    import.meta.glob<string>(
+      [
+        '../../../maps/valley/assets/*.png',
+        '../../../maps/luhome/assets/*.png',
+        '../../../maps/wheat_shop/sprites/exterior/wheat_shop_exterior.png',
+        '../../../maps/wheat_shop/sprites/interior/wheat_shop_interior_composite.png',
+      ],
+      { eager: true, query: '?url', import: 'default' },
+    ),
     (p) => p.slice(p.lastIndexOf('/') + 1),
   ),
 };

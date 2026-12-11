@@ -86,5 +86,15 @@
   "farm.gate": "噜噜农场",
   "farm.openFarm": "去噜噜农场（手机也能玩）",
   "farm.turn": "横过来玩更清楚哦",
-  "farm.hoursOnly": "{h} 小时"
+  "farm.hoursOnly": "{h} 小时",
+  "shop.name": "小麦",
+  "shop.sellTitle": "卖农产品",
+  "shop.hello": "欢迎光临小麦杂货店！要买种子，还是来卖收成？",
+  "shop.chat": "种子种下以后，要浇一次水才会发芽哦。\n熟了的菜都可以拿来，我按牌子上的价钱收。\n噜噜农场就在山谷右上角那块田的东边。",
+  "shop.buy": "买种子",
+  "shop.sell": "卖农产品",
+  "shop.chatBtn": "聊聊",
+  "shop.bye": "再见",
+  "shop.enter": "小麦杂货铺",
+  "shop.hint": "点柜台后面的小麦说话"
 }
