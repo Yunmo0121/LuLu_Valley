@@ -31,3 +31,11 @@ export function readWallet(store: Store, name: string): number {
     return 0;
   }
 }
+
+export function writeWallet(store: Store, name: string, coins: number): void {
+  try {
+    store.setItem(`luluValley:wallet:${name}`, String(Math.max(0, Math.floor(coins))));
+  } catch {
+    // nowhere to keep it
+  }
+}

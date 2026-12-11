@@ -1,0 +1,18 @@
+{
+  "crops": {
+    "carrot": { "stepMinutes": 10, "seed": 10, "sell": 8, "yield": 3 },
+    "greens": { "stepMinutes": 20, "seed": 20, "sell": 18, "yield": 2 },
+    "strawberry": { "stepMinutes": 40, "seed": 40, "sell": 22, "yield": 3 },
+    "wheat": { "stepMinutes": 60, "seed": 60, "sell": 36, "yield": 3 },
+    "sunflower": { "stepMinutes": 90, "seed": 90, "sell": 48, "yield": 3 },
+    "pumpkin": { "stepMinutes": 120, "seed": 120, "sell": 130, "yield": 2 }
+  },
+  "starterSeeds": { "carrot": 3 },
+  "tasks": [
+    { "id": "carrots", "stat": "harvested.carrot", "goal": 6, "reward": 30 },
+    { "id": "water", "stat": "watered", "goal": 10, "reward": 20 },
+    { "id": "plant", "stat": "planted", "goal": 12, "reward": 40 },
+    { "id": "sell", "stat": "sold", "goal": 20, "reward": 50 },
+    { "id": "pumpkin", "stat": "harvested.pumpkin", "goal": 2, "reward": 80 }
+  ]
+}
