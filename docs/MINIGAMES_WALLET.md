@@ -32,7 +32,7 @@ function spend(p, cost){
 }
 ```
 
-> 山谷以后自己的金币（卖菜、卖动物产品）也统一存到这个 key，不要另开一套钱。噜噜农场买种子、卖菜、领任务奖励就是这样做的（`valley/src/scenes/FarmScene.ts`）。
+> 山谷以后自己的金币（卖菜、卖动物产品）也统一存到这个 key，不要另开一套钱。Farm买种子、卖菜、领任务奖励就是这样做的（`valley/src/scenes/FarmScene.ts`）。
 
 ## 3. 用 iframe 嵌入时的实时通知
 

@@ -17,7 +17,8 @@
 | 音乐和音效 | 背景音乐、脚步、种田、收获、开门 | `valley/src/sound.ts` 用 Web Audio 实时合成，没有音频文件 | |
 | `godot/art/`、`godot/data/` | Godot 版用的地图、小图、字体和数据 | 全部是从 `maps/`、`valley/src/assets/sprites/`、`valley/src/data/`、`valley/src/i18n/text.json` 和字体 npm 包复制来的（`godot/tools/sync.py`），不是新素材 | 改原件，再同步 |
 | `godot/assets/` | Godot 版用的第三方素材：食物图标、农具、动物、花丛、篝火 | OpenGameArt 上的 CC0 包，详见 `godot/assets/CREDITS.md` | 用 `godot/tools/import_assets.py` 筛选并调色（`restyle.py`），不是原样 |
-| `maps/farm/` | 噜噜农场：底图、12 块地的原状态和空田补丁、界面切片、Tiled 地图、预览图 | 你们给的 LuluFarm_Tiled 包，原样放进来 | `crops/` 是 `valley/scripts/make_farm_crops.py` 从这些原画里抠出来的生长帧 |
+| `maps/farm/` | Farm：底图（按钮和招牌画在里面）、12 块地的原状态和空田补丁、种子按钮、界面切片、Tiled 地图、预览图 | 你们给的 Farm_Pastel_Tiled 包（低饱和版），原样放进来 | `crops/` 是 `valley/scripts/make_farm_crops.py` 从这些原画里抠出来的生长帧 |
+| `maps/windmill/` | 风车房：整张外观、一层工具间和二层仓库原画、拆好的家具和农具小图、Tiled 示例地图、原图 | 你们给的 Lulu_Valley_Windmill_Tiled_V2 包，原样放进来 | `Windmill1F.tmx`、`Windmill2F.tmx` 是我们按游戏写的室内地图（可走区域、楼梯、出口、工作台和货架） |
 | `maps/wheat_shop/` | 小麦杂货铺：整张外观、室内原画和拆好的家具小图、Tiled 示例地图、原图 | 你们给的 Lulu_Valley_Wheat_Shop_Tiled 包，原样放进来 | `WheatShop.tmx` 是我们按游戏写的室内地图（可走区域、出口、柜台） |
 | `maps/pond/` | 池塘：完整原画、水面、浮标动画、鱼、码头和植物小图、Tiled 示例地图 | 你们给的 Lulu_Valley_Pond_Tiled 包，原样放进来 | `pond_base.png` 是 `valley/scripts/make_pond_base.py` 去掉画上鱼线和浮标的底图，其余像素没动 |
 | `minigames/*` | 三个小游戏，角色精灵内嵌在文件里 | 项目内生成，角色画像来自 Kristie | |
