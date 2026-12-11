@@ -1,0 +1,16 @@
+{
+  "grass": ["#a9df7c", "#92d06c", "#7cbf5e", "#64a851"],
+  "forest": ["#5fa653", "#4b8f4e", "#3b7a49"],
+  "blade": "#4f9a4c",
+  "tip": "#c9f0a0",
+  "path": ["#efdcab", "#e1c88f", "#cdb07a"],
+  "pathEdge": "#bf9f6c",
+  "wet": ["#d6c18f", "#bfa874"],
+  "water": ["#a2e4ee", "#74cde6", "#4eb0d8", "#3a93c4"],
+  "foam": "#f2fdff",
+  "rock": ["#d3cfe6", "#b5afd2", "#968fba", "#766fa0"],
+  "wood": ["#e0b184", "#c18a5a", "#9b6a42", "#6f4a2e"],
+  "shadow": "#3f6aa6",
+  "flowers": ["#fff8ec", "#ffa9c6", "#bda8f6", "#ffe27c", "#92bbff", "#ff8f7c"],
+  "cloth": ["#f7a1b8", "#ffb35c", "#fff3df", "#9ad1ee"]
+}
