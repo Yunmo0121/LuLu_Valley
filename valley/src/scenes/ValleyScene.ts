@@ -11,6 +11,8 @@ import { forHome } from '../map/home';
 import { FARM_GATE } from '../map/farmGate';
 import { SHOP_AREAS, SHOP_PICTURE } from '../map/wheatShop';
 import { NEW_TREES, TREE_AREAS, TREE_SCALE } from '../map/trees';
+import { CELL, layRoads, ROADSIDE } from '../map/roads';
+import { roadPieces } from '../map/maps';
 import { RIVER, RIVER_AREAS, RIVER_FLOW, RIVER_RAILS, WATERFALL } from '../map/river';
 import { WINDMILL_AREAS, WINDMILL_PICTURE, WINDMILL_REPLACES } from '../map/windmill';
 import { DUCKS_AT, FISHING, HIDDEN_AREAS, HIDDEN_OBJECTS, POND, POND_AREAS, type FishId } from '../map/pond';
@@ -51,6 +53,7 @@ export class ValleyScene extends WalkScene {
   preload() {
     super.preload();
     loadBobber(this);
+    for (const [key, url] of Object.entries(roadPieces)) if (!this.textures.exists(key)) this.load.image(key, url);
   }
 
   private now() {
@@ -69,6 +72,7 @@ export class ValleyScene extends WalkScene {
     this.startWorld(this.spot(from), NO_SHADOW);
     this.gateSign();
     this.drawShop();
+    this.drawRoads();
     this.drawRiver();
     this.drawPond();
     addOutdoor(this, this.map, this.look);
@@ -144,6 +148,15 @@ export class ValleyScene extends WalkScene {
       if (plot) sprite.setTexture(plot.crop, cropStage(crops[plot.crop], plot, now));
     }
     super.refresh();
+  }
+
+  // ---- roads ----
+
+  private drawRoads() {
+    // over the grass tiles, under everything painted
+    // a touch over the cell, so the pieces overlap where they meet
+    for (const p of layRoads()) this.add.image(p.x + CELL / 2, p.y + CELL / 2, p.key).setScale(0.5 * 1.08).setDepth(-2.8);
+    for (const d of ROADSIDE) this.add.image(d.x, d.y, d.key).setOrigin(0.5, 1).setScale(0.5).setDepth(d.y);
   }
 
   // ---- the river ----
@@ -265,7 +278,7 @@ export class ValleyScene extends WalkScene {
       const { width, height, tileWidth: tw, tileHeight: th } = this.map;
       const tex = this.textures.createCanvas(key, width * tw, height * th)!;
       for (const layer of this.map.layers) {
-        if (!layer.visible || layer.name.startsWith('Collision')) continue;
+        if (!layer.visible || layer.name.startsWith('Collision') || layer.name === 'Paths') continue;
         layer.data.forEach((gid, i) => {
           const sheet = this.map.sheets.find((s) => gid >= s.firstgid && gid < s.firstgid + s.count);
           if (!sheet) return;

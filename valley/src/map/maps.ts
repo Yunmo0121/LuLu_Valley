@@ -75,5 +75,11 @@ export const windmillProps = url(
   (p) => `windmill/${p.slice(p.lastIndexOf('/') + 1)}`,
 );
 
+// road pieces, scaled for the valley by make_roads.py
+export const roadPieces = url(
+  import.meta.glob<string>('../../../maps/roads/valley/*.png', { eager: true, query: '?url', import: 'default' }),
+  (p) => `road/${p.slice(p.lastIndexOf('/') + 1)}`,
+);
+
 // bobber idle, ripple, bite and splash, 112×96 each
 export { default as bobberSheet } from '../../../maps/pond/animations/fishing_feedback.png?url';
