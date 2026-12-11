@@ -17,3 +17,4 @@
 | G2 | 第三方素材：OpenGameArt 的 CC0 包，筛选、调成柔和画风、记来源 | [stage-g2.md](stage-g2.md) |
 | G3 | HD-2D 春天山谷原型：3D 地形、像素角色、卡通光影，小溪木桥樱花树，网页版 | [stage-g3.md](stage-g3.md) |
 | 农场 | 噜噜农场：独立的点击式农场，12 块地按真实时间长，种子商店、背包、任务、卖菜，金币进山谷钱包，手机能玩 | [stage-farm.md](stage-farm.md) |
+| 杂货铺 | 小麦杂货铺：山谷东边的店，原画外观和室内，和小麦说话、买种子、卖农产品 | [stage-shop.md](stage-shop.md) |
