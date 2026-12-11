@@ -477,7 +477,34 @@ def petal():
     cv.save("petal")
 
 
+def home_sign():
+    # Kristie's sign by the tent, with the writing changed to "Home"
+    img = Image.open(ROOT / "art" / "maps" / "valley" / "assets" / "lu_home.png").convert("RGBA").crop((70, 38, 94, 64))
+    board = img.getpixel((4, 4))
+    ink = img.getpixel((2, 11))
+    for y in range(10, 20):
+        for x in range(2, 22):
+            if img.getpixel((x, y)) == ink:
+                img.putpixel((x, y), board)
+    glyphs = {
+        "H": ["#.#", "#.#", "#.#", "###", "#.#", "#.#", "#.#"],
+        "o": ["...", "...", "###", "#.#", "#.#", "#.#", "###"],
+        "m": [".....", ".....", "####.", "#.#.#", "#.#.#", "#.#.#", "#.#.#"],
+        "e": ["...", "...", "###", "#.#", "###", "#..", "###"],
+    }
+    x0 = 4
+    for ch in "Home":
+        g = glyphs[ch]
+        for y, row in enumerate(g):
+            for x, c in enumerate(row):
+                if c == "#":
+                    img.putpixel((x0 + x, 11 + y), ink)
+        x0 += len(g[0]) + 1
+    img.save(OUT / "home_sign.png")
+
+
 def main():
+    home_sign()
     for i, (b, sd) in enumerate([(5, 1), (7, 2), (4, 3)]):
         tuft(f"tuft_{'abc'[i]}", b, sd)
     bush("bush")

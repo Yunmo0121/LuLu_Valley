@@ -42,6 +42,6 @@ godot --path godot res://tools/tour.tscn -- <文件夹>
 
 - 3D 地形、石墙、泥土、木板、帐篷布、树皮、石阶的贴图和帐篷正面：我们自己用脚本画的（`godot/tools/hd2d/draw_textures.py`）。
 - 草丛、灌木、野餐布、长椅、花瓣路灯、橡果信箱、路牌、农场木牌、花拱门、樱花等小物件：我们自己画的（`godot/tools/draw_props.py`，在 `godot/assets/props/`）。
-- 两只噜、山谷的树、噜家招牌：Kristie 的原画。
+- 两只噜、山谷的树：Kristie 的原画。帐篷旁的 Home 招牌是在她的噜家招牌上改了字。
 - 野花：Idylwild 的 CC0 花丛（见 `godot/assets/CREDITS.md`）。
 - 这次没有用 Quaternius、Poly Haven 的模型：这里的网络打不开这两个站，Kenney 官网也拦了脚本下载。为了风格统一，3D 部分都用脚本生成。以后要加第三方模型，同样只收 CC0 / CC-BY，记进 `CREDITS.md`。

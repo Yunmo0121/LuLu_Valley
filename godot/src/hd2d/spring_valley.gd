@@ -161,8 +161,7 @@ func _home(L: Dictionary) -> void:
 		trim.position = tent.position + Vector3(side * 0.85, 1.35, 0)
 		trim.rotation.z = side * -atan2(2.7, 1.7)
 		_world.add_child(trim)
-	var sign_img: Image = (load("res://art/maps/valley/assets/lu_home.png") as Texture2D).get_image().get_region(Rect2i(70, 38, 24, 26))
-	_stand(ImageTexture.create_from_image(sign_img), at + Vector2(2.5, 1.6))
+	_stand(load("res://assets/props/home_sign.png"), at + Vector2(2.5, 1.6))
 	ground.block_circle(at + Vector2(2.5, 1.6), 0.3)
 
 
