@@ -10,6 +10,7 @@ import { toScreen, type Tile } from '../map/grid';
 import { forHome } from '../map/home';
 import { FARM_GATE } from '../map/farmGate';
 import { SHOP_AREAS, SHOP_PICTURE } from '../map/wheatShop';
+import { NEW_TREES, TREE_AREAS, TREE_SCALE } from '../map/trees';
 import { WINDMILL_AREAS, WINDMILL_PICTURE, WINDMILL_REPLACES } from '../map/windmill';
 import { DUCKS_AT, FISHING, HIDDEN_AREAS, HIDDEN_OBJECTS, POND, POND_AREAS, type FishId } from '../map/pond';
 import { Fishing, loadBobber } from './fishing';
@@ -58,7 +59,7 @@ export class ValleyScene extends WalkScene {
   create() {
     this.map = forHome(valleyMap, this.home);
     // the way into Lulu Farm, at the east side of the shared field
-    this.map = withPond({ ...this.map, areas: [...this.map.areas, ...FARM_GATE, ...SHOP_AREAS, ...WINDMILL_AREAS] });
+    this.map = withPond({ ...this.map, areas: [...this.map.areas, ...FARM_GATE, ...SHOP_AREAS, ...WINDMILL_AREAS, ...TREE_AREAS] });
     this.farm = loadFarm(this.store, saveKey(this.speed));
     this.plots.clear();
     this.drawTiles();
@@ -210,6 +211,10 @@ export class ValleyScene extends WalkScene {
   private drawShop() {
     for (const s of [SHOP_PICTURE, WINDMILL_PICTURE]) {
       this.add.image(s.x, s.y, s.key).setOrigin(0).setDisplaySize(s.width, s.height).setDepth(s.sortY);
+    }
+    for (const t of NEW_TREES) {
+      const img = this.add.image(t.x, t.y, t.key).setOrigin(0.5, 1).setScale(TREE_SCALE).setDepth(t.y);
+      this.shadow(t.x, t.y - 3, img.displayWidth * 0.55);
     }
   }
 
