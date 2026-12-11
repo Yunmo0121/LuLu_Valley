@@ -1,0 +1,15 @@
+{
+  "type": "tileset",
+  "version": "1.10",
+  "tiledversion": "1.11.0",
+  "name": "preview_grass",
+  "tilewidth": 64,
+  "tileheight": 32,
+  "tilecount": 1,
+  "columns": 1,
+  "margin": 0,
+  "spacing": 0,
+  "image": "../sprites/grass_preview.png",
+  "imagewidth": 64,
+  "imageheight": 32
+}

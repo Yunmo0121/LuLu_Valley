@@ -1,0 +1,3154 @@
+{
+  "name": "Lulu Valley Wheat Shop",
+  "tile_grid": {
+    "width": 64,
+    "height": 32
+  },
+  "source_art": "Original generated source crops, native dimensions; alpha extracted",
+  "assets": [
+    {
+      "name": "wheat_shop_exterior",
+      "image": "sprites/exterior/wheat_shop_exterior.png",
+      "width": 578,
+      "height": 402,
+      "source": "ext",
+      "source_crop_px": [
+        72,
+        48,
+        666,
+        456
+      ],
+      "trim_px": [
+        12,
+        6,
+        590,
+        408
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 0
+    },
+    {
+      "name": "wheat_shop_interior_composite",
+      "image": "sprites/interior/wheat_shop_interior_composite.png",
+      "width": 716,
+      "height": 466,
+      "source": "int",
+      "source_crop_px": [
+        5,
+        5,
+        728,
+        479
+      ],
+      "trim_px": [
+        5,
+        6,
+        721,
+        472
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 1
+    },
+    {
+      "name": "front_view",
+      "image": "sprites/props/front_view.png",
+      "width": 213,
+      "height": 154,
+      "source": "ext",
+      "source_crop_px": [
+        615,
+        65,
+        835,
+        226
+      ],
+      "trim_px": [
+        5,
+        4,
+        218,
+        158
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 2
+    },
+    {
+      "name": "right_view",
+      "image": "sprites/props/right_view.png",
+      "width": 159,
+      "height": 152,
+      "source": "ext",
+      "source_crop_px": [
+        851,
+        67,
+        1025,
+        226
+      ],
+      "trim_px": [
+        5,
+        2,
+        164,
+        154
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 3
+    },
+    {
+      "name": "back_view",
+      "image": "sprites/props/back_view.png",
+      "width": 207,
+      "height": 147,
+      "source": "ext",
+      "source_crop_px": [
+        1035,
+        67,
+        1251,
+        226
+      ],
+      "trim_px": [
+        5,
+        6,
+        212,
+        153
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 4
+    },
+    {
+      "name": "left_view",
+      "image": "sprites/props/left_view.png",
+      "width": 159,
+      "height": 151,
+      "source": "ext",
+      "source_crop_px": [
+        1261,
+        67,
+        1432,
+        226
+      ],
+      "trim_px": [
+        8,
+        2,
+        167,
+        153
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 5
+    },
+    {
+      "name": "arched_door",
+      "image": "sprites/props/arched_door.png",
+      "width": 96,
+      "height": 118,
+      "source": "ext",
+      "source_crop_px": [
+        517,
+        478,
+        623,
+        598
+      ],
+      "trim_px": [
+        4,
+        0,
+        100,
+        118
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 6
+    },
+    {
+      "name": "flower_window",
+      "image": "sprites/props/flower_window.png",
+      "width": 109,
+      "height": 111,
+      "source": "ext",
+      "source_crop_px": [
+        639,
+        478,
+        756,
+        594
+      ],
+      "trim_px": [
+        4,
+        3,
+        113,
+        114
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 7
+    },
+    {
+      "name": "round_window",
+      "image": "sprites/props/round_window.png",
+      "width": 79,
+      "height": 80,
+      "source": "ext",
+      "source_crop_px": [
+        769,
+        488,
+        860,
+        578
+      ],
+      "trim_px": [
+        7,
+        4,
+        86,
+        84
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 8
+    },
+    {
+      "name": "small_window",
+      "image": "sprites/props/small_window.png",
+      "width": 67,
+      "height": 73,
+      "source": "ext",
+      "source_crop_px": [
+        877,
+        507,
+        956,
+        591
+      ],
+      "trim_px": [
+        6,
+        6,
+        73,
+        79
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 9
+    },
+    {
+      "name": "shutter_window",
+      "image": "sprites/props/shutter_window.png",
+      "width": 123,
+      "height": 76,
+      "source": "ext",
+      "source_crop_px": [
+        976,
+        504,
+        1114,
+        594
+      ],
+      "trim_px": [
+        6,
+        8,
+        129,
+        84
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 10
+    },
+    {
+      "name": "side_porch",
+      "image": "sprites/props/side_porch.png",
+      "width": 145,
+      "height": 119,
+      "source": "ext",
+      "source_crop_px": [
+        1127,
+        472,
+        1281,
+        597
+      ],
+      "trim_px": [
+        4,
+        3,
+        149,
+        122
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 11
+    },
+    {
+      "name": "rail",
+      "image": "sprites/props/rail.png",
+      "width": 119,
+      "height": 81,
+      "source": "ext",
+      "source_crop_px": [
+        1295,
+        505,
+        1425,
+        597
+      ],
+      "trim_px": [
+        5,
+        7,
+        124,
+        88
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 12
+    },
+    {
+      "name": "awning_large",
+      "image": "sprites/props/awning_large.png",
+      "width": 237,
+      "height": 85,
+      "source": "ext",
+      "source_crop_px": [
+        26,
+        657,
+        271,
+        753
+      ],
+      "trim_px": [
+        4,
+        6,
+        241,
+        91
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 13
+    },
+    {
+      "name": "awning_medium",
+      "image": "sprites/props/awning_medium.png",
+      "width": 124,
+      "height": 52,
+      "source": "ext",
+      "source_crop_px": [
+        281,
+        669,
+        413,
+        730
+      ],
+      "trim_px": [
+        4,
+        5,
+        128,
+        57
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 14
+    },
+    {
+      "name": "awning_small",
+      "image": "sprites/props/awning_small.png",
+      "width": 108,
+      "height": 36,
+      "source": "ext",
+      "source_crop_px": [
+        424,
+        669,
+        540,
+        715
+      ],
+      "trim_px": [
+        5,
+        6,
+        113,
+        42
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 15
+    },
+    {
+      "name": "bunting",
+      "image": "sprites/props/bunting.png",
+      "width": 131,
+      "height": 34,
+      "source": "ext",
+      "source_crop_px": [
+        547,
+        712,
+        685,
+        752
+      ],
+      "trim_px": [
+        4,
+        3,
+        135,
+        37
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 16
+    },
+    {
+      "name": "wheat_hanging_sign",
+      "image": "sprites/props/wheat_hanging_sign.png",
+      "width": 105,
+      "height": 91,
+      "source": "ext",
+      "source_crop_px": [
+        752,
+        657,
+        866,
+        753
+      ],
+      "trim_px": [
+        6,
+        2,
+        111,
+        93
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 17
+    },
+    {
+      "name": "shop_name_sign",
+      "image": "sprites/props/shop_name_sign.png",
+      "width": 196,
+      "height": 75,
+      "source": "ext",
+      "source_crop_px": [
+        866,
+        665,
+        1070,
+        750
+      ],
+      "trim_px": [
+        4,
+        3,
+        200,
+        78
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 18
+    },
+    {
+      "name": "chalkboard",
+      "image": "sprites/props/chalkboard.png",
+      "width": 86,
+      "height": 85,
+      "source": "ext",
+      "source_crop_px": [
+        1076,
+        663,
+        1171,
+        754
+      ],
+      "trim_px": [
+        6,
+        4,
+        92,
+        89
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 19
+    },
+    {
+      "name": "lantern",
+      "image": "sprites/props/lantern.png",
+      "width": 46,
+      "height": 84,
+      "source": "ext",
+      "source_crop_px": [
+        1187,
+        652,
+        1242,
+        752
+      ],
+      "trim_px": [
+        5,
+        5,
+        51,
+        89
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 20
+    },
+    {
+      "name": "wheat_banner",
+      "image": "sprites/props/wheat_banner.png",
+      "width": 74,
+      "height": 92,
+      "source": "ext",
+      "source_crop_px": [
+        1251,
+        652,
+        1331,
+        753
+      ],
+      "trim_px": [
+        6,
+        4,
+        80,
+        96
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 21
+    },
+    {
+      "name": "direction_sign",
+      "image": "sprites/props/direction_sign.png",
+      "width": 75,
+      "height": 92,
+      "source": "ext",
+      "source_crop_px": [
+        1347,
+        653,
+        1432,
+        752
+      ],
+      "trim_px": [
+        5,
+        3,
+        80,
+        95
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 22
+    },
+    {
+      "name": "crate_apples",
+      "image": "sprites/props/crate_apples.png",
+      "width": 78,
+      "height": 72,
+      "source": "ext",
+      "source_crop_px": [
+        20,
+        809,
+        106,
+        891
+      ],
+      "trim_px": [
+        5,
+        7,
+        83,
+        79
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 23
+    },
+    {
+      "name": "crate_yellow_fruit",
+      "image": "sprites/props/crate_yellow_fruit.png",
+      "width": 74,
+      "height": 67,
+      "source": "ext",
+      "source_crop_px": [
+        106,
+        811,
+        187,
+        891
+      ],
+      "trim_px": [
+        3,
+        8,
+        77,
+        75
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 24
+    },
+    {
+      "name": "crate_greens",
+      "image": "sprites/props/crate_greens.png",
+      "width": 75,
+      "height": 67,
+      "source": "ext",
+      "source_crop_px": [
+        187,
+        811,
+        268,
+        891
+      ],
+      "trim_px": [
+        2,
+        8,
+        77,
+        75
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 25
+    },
+    {
+      "name": "crate_carrots",
+      "image": "sprites/props/crate_carrots.png",
+      "width": 77,
+      "height": 77,
+      "source": "ext",
+      "source_crop_px": [
+        268,
+        805,
+        350,
+        891
+      ],
+      "trim_px": [
+        3,
+        4,
+        80,
+        81
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 26
+    },
+    {
+      "name": "crate_potatoes",
+      "image": "sprites/props/crate_potatoes.png",
+      "width": 77,
+      "height": 70,
+      "source": "ext",
+      "source_crop_px": [
+        350,
+        811,
+        439,
+        891
+      ],
+      "trim_px": [
+        4,
+        5,
+        81,
+        75
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 27
+    },
+    {
+      "name": "sack_large",
+      "image": "sprites/props/sack_large.png",
+      "width": 87,
+      "height": 86,
+      "source": "ext",
+      "source_crop_px": [
+        440,
+        795,
+        531,
+        891
+      ],
+      "trim_px": [
+        4,
+        4,
+        91,
+        90
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 28
+    },
+    {
+      "name": "sack_small",
+      "image": "sprites/props/sack_small.png",
+      "width": 68,
+      "height": 81,
+      "source": "ext",
+      "source_crop_px": [
+        529,
+        802,
+        601,
+        891
+      ],
+      "trim_px": [
+        0,
+        2,
+        68,
+        83
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 29
+    },
+    {
+      "name": "barrel_large",
+      "image": "sprites/props/barrel_large.png",
+      "width": 73,
+      "height": 84,
+      "source": "ext",
+      "source_crop_px": [
+        601,
+        798,
+        681,
+        891
+      ],
+      "trim_px": [
+        4,
+        4,
+        77,
+        88
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 30
+    },
+    {
+      "name": "barrel_small",
+      "image": "sprites/props/barrel_small.png",
+      "width": 47,
+      "height": 60,
+      "source": "ext",
+      "source_crop_px": [
+        681,
+        824,
+        736,
+        891
+      ],
+      "trim_px": [
+        5,
+        3,
+        52,
+        63
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 31
+    },
+    {
+      "name": "parcel_pink",
+      "image": "sprites/props/parcel_pink.png",
+      "width": 64,
+      "height": 64,
+      "source": "ext",
+      "source_crop_px": [
+        737,
+        814,
+        811,
+        891
+      ],
+      "trim_px": [
+        4,
+        6,
+        68,
+        70
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 32
+    },
+    {
+      "name": "parcel_yellow",
+      "image": "sprites/props/parcel_yellow.png",
+      "width": 72,
+      "height": 67,
+      "source": "ext",
+      "source_crop_px": [
+        812,
+        815,
+        891,
+        891
+      ],
+      "trim_px": [
+        2,
+        5,
+        74,
+        72
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 33
+    },
+    {
+      "name": "basket",
+      "image": "sprites/props/basket.png",
+      "width": 75,
+      "height": 83,
+      "source": "ext",
+      "source_crop_px": [
+        892,
+        801,
+        975,
+        892
+      ],
+      "trim_px": [
+        2,
+        3,
+        77,
+        86
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 34
+    },
+    {
+      "name": "seed_display",
+      "image": "sprites/props/seed_display.png",
+      "width": 132,
+      "height": 106,
+      "source": "ext",
+      "source_crop_px": [
+        979,
+        786,
+        1115,
+        898
+      ],
+      "trim_px": [
+        0,
+        4,
+        132,
+        110
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 35
+    },
+    {
+      "name": "bench",
+      "image": "sprites/props/bench.png",
+      "width": 123,
+      "height": 51,
+      "source": "ext",
+      "source_crop_px": [
+        1121,
+        825,
+        1254,
+        888
+      ],
+      "trim_px": [
+        4,
+        5,
+        127,
+        56
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 36
+    },
+    {
+      "name": "stool",
+      "image": "sprites/props/stool.png",
+      "width": 52,
+      "height": 51,
+      "source": "ext",
+      "source_crop_px": [
+        1255,
+        825,
+        1315,
+        888
+      ],
+      "trim_px": [
+        4,
+        5,
+        56,
+        56
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 37
+    },
+    {
+      "name": "table",
+      "image": "sprites/props/table.png",
+      "width": 106,
+      "height": 73,
+      "source": "ext",
+      "source_crop_px": [
+        1316,
+        808,
+        1431,
+        888
+      ],
+      "trim_px": [
+        4,
+        3,
+        110,
+        76
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 38
+    },
+    {
+      "name": "flowerbox_white",
+      "image": "sprites/props/flowerbox_white.png",
+      "width": 77,
+      "height": 66,
+      "source": "ext",
+      "source_crop_px": [
+        19,
+        960,
+        100,
+        1037
+      ],
+      "trim_px": [
+        2,
+        7,
+        79,
+        73
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 39
+    },
+    {
+      "name": "flowerbox_lavender",
+      "image": "sprites/props/flowerbox_lavender.png",
+      "width": 68,
+      "height": 76,
+      "source": "ext",
+      "source_crop_px": [
+        103,
+        957,
+        178,
+        1037
+      ],
+      "trim_px": [
+        0,
+        0,
+        68,
+        76
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 40
+    },
+    {
+      "name": "flowerbox_purple",
+      "image": "sprites/props/flowerbox_purple.png",
+      "width": 67,
+      "height": 76,
+      "source": "ext",
+      "source_crop_px": [
+        178,
+        953,
+        252,
+        1035
+      ],
+      "trim_px": [
+        0,
+        4,
+        67,
+        80
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 41
+    },
+    {
+      "name": "flowerbox_pink",
+      "image": "sprites/props/flowerbox_pink.png",
+      "width": 66,
+      "height": 63,
+      "source": "ext",
+      "source_crop_px": [
+        251,
+        967,
+        317,
+        1037
+      ],
+      "trim_px": [
+        0,
+        3,
+        66,
+        66
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 42
+    },
+    {
+      "name": "vine_a",
+      "image": "sprites/props/vine_a.png",
+      "width": 51,
+      "height": 118,
+      "source": "ext",
+      "source_crop_px": [
+        310,
+        934,
+        361,
+        1056
+      ],
+      "trim_px": [
+        0,
+        0,
+        51,
+        118
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 43
+    },
+    {
+      "name": "vine_b",
+      "image": "sprites/props/vine_b.png",
+      "width": 58,
+      "height": 100,
+      "source": "ext",
+      "source_crop_px": [
+        359,
+        934,
+        420,
+        1044
+      ],
+      "trim_px": [
+        0,
+        0,
+        58,
+        100
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 44
+    },
+    {
+      "name": "potted_lavender",
+      "image": "sprites/props/potted_lavender.png",
+      "width": 58,
+      "height": 69,
+      "source": "ext",
+      "source_crop_px": [
+        420,
+        938,
+        481,
+        1016
+      ],
+      "trim_px": [
+        3,
+        2,
+        61,
+        71
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 45
+    },
+    {
+      "name": "potted_purple",
+      "image": "sprites/props/potted_purple.png",
+      "width": 59,
+      "height": 63,
+      "source": "ext",
+      "source_crop_px": [
+        484,
+        938,
+        550,
+        1015
+      ],
+      "trim_px": [
+        4,
+        7,
+        63,
+        70
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 46
+    },
+    {
+      "name": "potted_white",
+      "image": "sprites/props/potted_white.png",
+      "width": 55,
+      "height": 59,
+      "source": "ext",
+      "source_crop_px": [
+        553,
+        941,
+        613,
+        1016
+      ],
+      "trim_px": [
+        0,
+        6,
+        55,
+        65
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 47
+    },
+    {
+      "name": "fence_a",
+      "image": "sprites/props/fence_a.png",
+      "width": 107,
+      "height": 49,
+      "source": "ext",
+      "source_crop_px": [
+        647,
+        1006,
+        760,
+        1064
+      ],
+      "trim_px": [
+        3,
+        4,
+        110,
+        53
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 48
+    },
+    {
+      "name": "fence_b",
+      "image": "sprites/props/fence_b.png",
+      "width": 118,
+      "height": 52,
+      "source": "ext",
+      "source_crop_px": [
+        779,
+        1006,
+        902,
+        1064
+      ],
+      "trim_px": [
+        0,
+        2,
+        118,
+        54
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 49
+    },
+    {
+      "name": "wagon_wheel",
+      "image": "sprites/props/wagon_wheel.png",
+      "width": 72,
+      "height": 72,
+      "source": "ext",
+      "source_crop_px": [
+        938,
+        964,
+        1019,
+        1045
+      ],
+      "trim_px": [
+        5,
+        5,
+        77,
+        77
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 50
+    },
+    {
+      "name": "stacked_crates",
+      "image": "sprites/props/stacked_crates.png",
+      "width": 82,
+      "height": 72,
+      "source": "ext",
+      "source_crop_px": [
+        1018,
+        969,
+        1108,
+        1050
+      ],
+      "trim_px": [
+        4,
+        5,
+        86,
+        77
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 51
+    },
+    {
+      "name": "wheat_bundle",
+      "image": "sprites/props/wheat_bundle.png",
+      "width": 61,
+      "height": 91,
+      "source": "ext",
+      "source_crop_px": [
+        1111,
+        950,
+        1177,
+        1047
+      ],
+      "trim_px": [
+        0,
+        2,
+        61,
+        93
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 52
+    },
+    {
+      "name": "jar_gold",
+      "image": "sprites/props/jar_gold.png",
+      "width": 38,
+      "height": 57,
+      "source": "ext",
+      "source_crop_px": [
+        1182,
+        969,
+        1228,
+        1032
+      ],
+      "trim_px": [
+        4,
+        2,
+        42,
+        59
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 53
+    },
+    {
+      "name": "jar_purple",
+      "image": "sprites/props/jar_purple.png",
+      "width": 38,
+      "height": 57,
+      "source": "ext",
+      "source_crop_px": [
+        1231,
+        969,
+        1276,
+        1032
+      ],
+      "trim_px": [
+        2,
+        2,
+        40,
+        59
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 54
+    },
+    {
+      "name": "seed_scoop",
+      "image": "sprites/props/seed_scoop.png",
+      "width": 51,
+      "height": 68,
+      "source": "ext",
+      "source_crop_px": [
+        1279,
+        969,
+        1334,
+        1044
+      ],
+      "trim_px": [
+        0,
+        2,
+        51,
+        70
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 55
+    },
+    {
+      "name": "wheat_planter",
+      "image": "sprites/props/wheat_planter.png",
+      "width": 86,
+      "height": 95,
+      "source": "ext",
+      "source_crop_px": [
+        1337,
+        948,
+        1435,
+        1048
+      ],
+      "trim_px": [
+        6,
+        0,
+        92,
+        95
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 56
+    },
+    {
+      "name": "wall_plain",
+      "image": "sprites/interior/wall_plain.png",
+      "width": 201,
+      "height": 154,
+      "source": "int",
+      "source_crop_px": [
+        734,
+        18,
+        943,
+        180
+      ],
+      "trim_px": [
+        4,
+        5,
+        205,
+        159
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 57
+    },
+    {
+      "name": "wall_window",
+      "image": "sprites/interior/wall_window.png",
+      "width": 138,
+      "height": 154,
+      "source": "int",
+      "source_crop_px": [
+        954,
+        18,
+        1097,
+        180
+      ],
+      "trim_px": [
+        0,
+        5,
+        138,
+        159
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 58
+    },
+    {
+      "name": "window_green",
+      "image": "sprites/interior/window_green.png",
+      "width": 70,
+      "height": 64,
+      "source": "int",
+      "source_crop_px": [
+        1146,
+        97,
+        1230,
+        172
+      ],
+      "trim_px": [
+        7,
+        5,
+        77,
+        69
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 59
+    },
+    {
+      "name": "window_shutters",
+      "image": "sprites/interior/window_shutters.png",
+      "width": 116,
+      "height": 60,
+      "source": "int",
+      "source_crop_px": [
+        746,
+        190,
+        868,
+        258
+      ],
+      "trim_px": [
+        4,
+        5,
+        120,
+        65
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 60
+    },
+    {
+      "name": "window_small",
+      "image": "sprites/interior/window_small.png",
+      "width": 61,
+      "height": 52,
+      "source": "int",
+      "source_crop_px": [
+        882,
+        190,
+        952,
+        258
+      ],
+      "trim_px": [
+        4,
+        5,
+        65,
+        57
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 61
+    },
+    {
+      "name": "window_flowers",
+      "image": "sprites/interior/window_flowers.png",
+      "width": 127,
+      "height": 78,
+      "source": "int",
+      "source_crop_px": [
+        965,
+        192,
+        1097,
+        275
+      ],
+      "trim_px": [
+        2,
+        5,
+        129,
+        83
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 62
+    },
+    {
+      "name": "shop_sign_interior",
+      "image": "sprites/interior/shop_sign_interior.png",
+      "width": 90,
+      "height": 77,
+      "source": "int",
+      "source_crop_px": [
+        1174,
+        192,
+        1264,
+        276
+      ],
+      "trim_px": [
+        0,
+        3,
+        90,
+        80
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 63
+    },
+    {
+      "name": "seed_shelf",
+      "image": "sprites/interior/seed_shelf.png",
+      "width": 137,
+      "height": 205,
+      "source": "int",
+      "source_crop_px": [
+        742,
+        267,
+        888,
+        478
+      ],
+      "trim_px": [
+        4,
+        2,
+        141,
+        207
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 64
+    },
+    {
+      "name": "jar_shelf",
+      "image": "sprites/interior/jar_shelf.png",
+      "width": 116,
+      "height": 202,
+      "source": "int",
+      "source_crop_px": [
+        892,
+        267,
+        1015,
+        478
+      ],
+      "trim_px": [
+        4,
+        5,
+        120,
+        207
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 65
+    },
+    {
+      "name": "basket_shelf",
+      "image": "sprites/interior/basket_shelf.png",
+      "width": 123,
+      "height": 179,
+      "source": "int",
+      "source_crop_px": [
+        1020,
+        290,
+        1149,
+        478
+      ],
+      "trim_px": [
+        4,
+        5,
+        127,
+        184
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 66
+    },
+    {
+      "name": "drawer_green",
+      "image": "sprites/interior/drawer_green.png",
+      "width": 86,
+      "height": 174,
+      "source": "int",
+      "source_crop_px": [
+        1154,
+        293,
+        1249,
+        478
+      ],
+      "trim_px": [
+        4,
+        6,
+        90,
+        180
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 67
+    },
+    {
+      "name": "bookcase",
+      "image": "sprites/interior/bookcase.png",
+      "width": 79,
+      "height": 177,
+      "source": "int",
+      "source_crop_px": [
+        1250,
+        292,
+        1336,
+        478
+      ],
+      "trim_px": [
+        3,
+        0,
+        82,
+        177
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 68
+    },
+    {
+      "name": "jam_shelf",
+      "image": "sprites/interior/jam_shelf.png",
+      "width": 105,
+      "height": 155,
+      "source": "int",
+      "source_crop_px": [
+        1341,
+        312,
+        1455,
+        478
+      ],
+      "trim_px": [
+        4,
+        0,
+        109,
+        155
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 69
+    },
+    {
+      "name": "flower_pedestal",
+      "image": "sprites/interior/flower_pedestal.png",
+      "width": 66,
+      "height": 202,
+      "source": "int",
+      "source_crop_px": [
+        1453,
+        263,
+        1522,
+        475
+      ],
+      "trim_px": [
+        0,
+        2,
+        66,
+        204
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 70
+    },
+    {
+      "name": "counter_decorated",
+      "image": "sprites/interior/counter_decorated.png",
+      "width": 244,
+      "height": 86,
+      "source": "int",
+      "source_crop_px": [
+        15,
+        496,
+        267,
+        588
+      ],
+      "trim_px": [
+        4,
+        4,
+        248,
+        90
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 71
+    },
+    {
+      "name": "counter_plain",
+      "image": "sprites/interior/counter_plain.png",
+      "width": 174,
+      "height": 85,
+      "source": "int",
+      "source_crop_px": [
+        276,
+        496,
+        458,
+        590
+      ],
+      "trim_px": [
+        4,
+        5,
+        178,
+        90
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 72
+    },
+    {
+      "name": "cash_register",
+      "image": "sprites/interior/cash_register.png",
+      "width": 87,
+      "height": 86,
+      "source": "int",
+      "source_crop_px": [
+        481,
+        496,
+        574,
+        588
+      ],
+      "trim_px": [
+        2,
+        3,
+        89,
+        89
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 73
+    },
+    {
+      "name": "scale",
+      "image": "sprites/interior/scale.png",
+      "width": 62,
+      "height": 88,
+      "source": "int",
+      "source_crop_px": [
+        599,
+        496,
+        668,
+        588
+      ],
+      "trim_px": [
+        3,
+        2,
+        65,
+        90
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 74
+    },
+    {
+      "name": "chalkboard_interior",
+      "image": "sprites/interior/chalkboard_interior.png",
+      "width": 85,
+      "height": 85,
+      "source": "int",
+      "source_crop_px": [
+        694,
+        496,
+        779,
+        588
+      ],
+      "trim_px": [
+        0,
+        5,
+        85,
+        90
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 75
+    },
+    {
+      "name": "pendant_light",
+      "image": "sprites/interior/pendant_light.png",
+      "width": 58,
+      "height": 77,
+      "source": "int",
+      "source_crop_px": [
+        797,
+        492,
+        866,
+        588
+      ],
+      "trim_px": [
+        6,
+        4,
+        64,
+        81
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 76
+    },
+    {
+      "name": "wall_lantern",
+      "image": "sprites/interior/wall_lantern.png",
+      "width": 44,
+      "height": 75,
+      "source": "int",
+      "source_crop_px": [
+        879,
+        504,
+        935,
+        588
+      ],
+      "trim_px": [
+        5,
+        4,
+        49,
+        79
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 77
+    },
+    {
+      "name": "bunting_interior",
+      "image": "sprites/interior/bunting_interior.png",
+      "width": 160,
+      "height": 47,
+      "source": "int",
+      "source_crop_px": [
+        948,
+        501,
+        1118,
+        556
+      ],
+      "trim_px": [
+        6,
+        8,
+        166,
+        55
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 78
+    },
+    {
+      "name": "wheat_flag",
+      "image": "sprites/interior/wheat_flag.png",
+      "width": 66,
+      "height": 87,
+      "source": "int",
+      "source_crop_px": [
+        1141,
+        492,
+        1212,
+        588
+      ],
+      "trim_px": [
+        5,
+        4,
+        71,
+        91
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 79
+    },
+    {
+      "name": "flower_flag",
+      "image": "sprites/interior/flower_flag.png",
+      "width": 77,
+      "height": 88,
+      "source": "int",
+      "source_crop_px": [
+        1230,
+        493,
+        1307,
+        588
+      ],
+      "trim_px": [
+        0,
+        2,
+        77,
+        90
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 80
+    },
+    {
+      "name": "awning_green",
+      "image": "sprites/interior/awning_green.png",
+      "width": 192,
+      "height": 87,
+      "source": "int",
+      "source_crop_px": [
+        1324,
+        492,
+        1527,
+        588
+      ],
+      "trim_px": [
+        5,
+        4,
+        197,
+        91
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 81
+    },
+    {
+      "name": "flower_table",
+      "image": "sprites/interior/flower_table.png",
+      "width": 163,
+      "height": 114,
+      "source": "int",
+      "source_crop_px": [
+        15,
+        590,
+        184,
+        710
+      ],
+      "trim_px": [
+        3,
+        0,
+        166,
+        114
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 82
+    },
+    {
+      "name": "round_table",
+      "image": "sprites/interior/round_table.png",
+      "width": 118,
+      "height": 99,
+      "source": "int",
+      "source_crop_px": [
+        195,
+        605,
+        321,
+        710
+      ],
+      "trim_px": [
+        4,
+        0,
+        122,
+        99
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 83
+    },
+    {
+      "name": "low_bench",
+      "image": "sprites/interior/low_bench.png",
+      "width": 144,
+      "height": 56,
+      "source": "int",
+      "source_crop_px": [
+        330,
+        628,
+        482,
+        697
+      ],
+      "trim_px": [
+        6,
+        9,
+        150,
+        65
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 84
+    },
+    {
+      "name": "green_stool",
+      "image": "sprites/interior/green_stool.png",
+      "width": 64,
+      "height": 64,
+      "source": "int",
+      "source_crop_px": [
+        507,
+        617,
+        579,
+        694
+      ],
+      "trim_px": [
+        3,
+        6,
+        67,
+        70
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 85
+    },
+    {
+      "name": "cream_stool",
+      "image": "sprites/interior/cream_stool.png",
+      "width": 63,
+      "height": 64,
+      "source": "int",
+      "source_crop_px": [
+        594,
+        617,
+        667,
+        694
+      ],
+      "trim_px": [
+        4,
+        7,
+        67,
+        71
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 86
+    },
+    {
+      "name": "crate_closed",
+      "image": "sprites/interior/crate_closed.png",
+      "width": 79,
+      "height": 64,
+      "source": "int",
+      "source_crop_px": [
+        687,
+        613,
+        774,
+        688
+      ],
+      "trim_px": [
+        4,
+        5,
+        83,
+        69
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 87
+    },
+    {
+      "name": "crate_closed_tall",
+      "image": "sprites/interior/crate_closed_tall.png",
+      "width": 75,
+      "height": 72,
+      "source": "int",
+      "source_crop_px": [
+        783,
+        605,
+        866,
+        688
+      ],
+      "trim_px": [
+        3,
+        5,
+        78,
+        77
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 88
+    },
+    {
+      "name": "crate_open",
+      "image": "sprites/interior/crate_open.png",
+      "width": 82,
+      "height": 56,
+      "source": "int",
+      "source_crop_px": [
+        872,
+        617,
+        963,
+        687
+      ],
+      "trim_px": [
+        4,
+        8,
+        86,
+        64
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 89
+    },
+    {
+      "name": "crate_carrots_int",
+      "image": "sprites/interior/crate_carrots_int.png",
+      "width": 79,
+      "height": 72,
+      "source": "int",
+      "source_crop_px": [
+        971,
+        608,
+        1061,
+        688
+      ],
+      "trim_px": [
+        6,
+        4,
+        85,
+        76
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 90
+    },
+    {
+      "name": "crate_greens_int",
+      "image": "sprites/interior/crate_greens_int.png",
+      "width": 74,
+      "height": 67,
+      "source": "int",
+      "source_crop_px": [
+        1061,
+        610,
+        1146,
+        688
+      ],
+      "trim_px": [
+        4,
+        6,
+        78,
+        73
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 91
+    },
+    {
+      "name": "crate_tomatoes",
+      "image": "sprites/interior/crate_tomatoes.png",
+      "width": 72,
+      "height": 64,
+      "source": "int",
+      "source_crop_px": [
+        1154,
+        610,
+        1230,
+        688
+      ],
+      "trim_px": [
+        0,
+        10,
+        72,
+        74
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 92
+    },
+    {
+      "name": "crate_fish",
+      "image": "sprites/interior/crate_fish.png",
+      "width": 83,
+      "height": 72,
+      "source": "int",
+      "source_crop_px": [
+        1238,
+        605,
+        1333,
+        688
+      ],
+      "trim_px": [
+        6,
+        7,
+        89,
+        79
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 93
+    },
+    {
+      "name": "sack_wheat_int",
+      "image": "sprites/interior/sack_wheat_int.png",
+      "width": 69,
+      "height": 75,
+      "source": "int",
+      "source_crop_px": [
+        1341,
+        605,
+        1424,
+        688
+      ],
+      "trim_px": [
+        8,
+        5,
+        77,
+        80
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 94
+    },
+    {
+      "name": "sack_flour_int",
+      "image": "sprites/interior/sack_flour_int.png",
+      "width": 81,
+      "height": 80,
+      "source": "int",
+      "source_crop_px": [
+        1427,
+        605,
+        1511,
+        688
+      ],
+      "trim_px": [
+        3,
+        0,
+        84,
+        80
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 95
+    },
+    {
+      "name": "rug_green",
+      "image": "sprites/interior/rug_green.png",
+      "width": 164,
+      "height": 74,
+      "source": "int",
+      "source_crop_px": [
+        25,
+        719,
+        197,
+        802
+      ],
+      "trim_px": [
+        5,
+        5,
+        169,
+        79
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 96
+    },
+    {
+      "name": "rug_pink",
+      "image": "sprites/interior/rug_pink.png",
+      "width": 164,
+      "height": 71,
+      "source": "int",
+      "source_crop_px": [
+        212,
+        719,
+        381,
+        802
+      ],
+      "trim_px": [
+        2,
+        6,
+        166,
+        77
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 97
+    },
+    {
+      "name": "rug_round",
+      "image": "sprites/interior/rug_round.png",
+      "width": 119,
+      "height": 85,
+      "source": "int",
+      "source_crop_px": [
+        392,
+        711,
+        522,
+        802
+      ],
+      "trim_px": [
+        5,
+        3,
+        124,
+        88
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 98
+    },
+    {
+      "name": "rug_flower",
+      "image": "sprites/interior/rug_flower.png",
+      "width": 116,
+      "height": 80,
+      "source": "int",
+      "source_crop_px": [
+        531,
+        711,
+        654,
+        803
+      ],
+      "trim_px": [
+        2,
+        2,
+        118,
+        82
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 99
+    },
+    {
+      "name": "basket_open",
+      "image": "sprites/interior/basket_open.png",
+      "width": 74,
+      "height": 77,
+      "source": "int",
+      "source_crop_px": [
+        670,
+        710,
+        754,
+        794
+      ],
+      "trim_px": [
+        3,
+        3,
+        77,
+        80
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 100
+    },
+    {
+      "name": "basket_cloth",
+      "image": "sprites/interior/basket_cloth.png",
+      "width": 69,
+      "height": 74,
+      "source": "int",
+      "source_crop_px": [
+        760,
+        710,
+        834,
+        796
+      ],
+      "trim_px": [
+        2,
+        3,
+        71,
+        77
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 101
+    },
+    {
+      "name": "wicker_bin",
+      "image": "sprites/interior/wicker_bin.png",
+      "width": 68,
+      "height": 67,
+      "source": "int",
+      "source_crop_px": [
+        840,
+        713,
+        917,
+        793
+      ],
+      "trim_px": [
+        5,
+        6,
+        73,
+        73
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 102
+    },
+    {
+      "name": "barrel_int",
+      "image": "sprites/interior/barrel_int.png",
+      "width": 69,
+      "height": 79,
+      "source": "int",
+      "source_crop_px": [
+        926,
+        707,
+        1005,
+        793
+      ],
+      "trim_px": [
+        4,
+        2,
+        73,
+        81
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 103
+    },
+    {
+      "name": "bucket_wood",
+      "image": "sprites/interior/bucket_wood.png",
+      "width": 61,
+      "height": 67,
+      "source": "int",
+      "source_crop_px": [
+        1012,
+        713,
+        1080,
+        793
+      ],
+      "trim_px": [
+        4,
+        4,
+        65,
+        71
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 104
+    },
+    {
+      "name": "milk_can",
+      "image": "sprites/interior/milk_can.png",
+      "width": 54,
+      "height": 67,
+      "source": "int",
+      "source_crop_px": [
+        1092,
+        713,
+        1152,
+        788
+      ],
+      "trim_px": [
+        0,
+        0,
+        54,
+        67
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 105
+    },
+    {
+      "name": "watering_can",
+      "image": "sprites/interior/watering_can.png",
+      "width": 91,
+      "height": 66,
+      "source": "int",
+      "source_crop_px": [
+        1155,
+        713,
+        1255,
+        785
+      ],
+      "trim_px": [
+        5,
+        0,
+        96,
+        66
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 106
+    },
+    {
+      "name": "glass_jar",
+      "image": "sprites/interior/glass_jar.png",
+      "width": 38,
+      "height": 55,
+      "source": "int",
+      "source_crop_px": [
+        1261,
+        710,
+        1310,
+        788
+      ],
+      "trim_px": [
+        7,
+        10,
+        45,
+        65
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 107
+    },
+    {
+      "name": "dried_flowers",
+      "image": "sprites/interior/dried_flowers.png",
+      "width": 80,
+      "height": 81,
+      "source": "int",
+      "source_crop_px": [
+        1324,
+        699,
+        1412,
+        788
+      ],
+      "trim_px": [
+        4,
+        3,
+        84,
+        84
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 108
+    },
+    {
+      "name": "potted_plant_int",
+      "image": "sprites/interior/potted_plant_int.png",
+      "width": 91,
+      "height": 76,
+      "source": "int",
+      "source_crop_px": [
+        1419,
+        700,
+        1518,
+        788
+      ],
+      "trim_px": [
+        5,
+        3,
+        96,
+        79
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 109
+    },
+    {
+      "name": "seed_carrot",
+      "image": "sprites/interior/seed_carrot.png",
+      "width": 44,
+      "height": 47,
+      "source": "int",
+      "source_crop_px": [
+        29,
+        825,
+        77,
+        880
+      ],
+      "trim_px": [
+        2,
+        2,
+        46,
+        49
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 110
+    },
+    {
+      "name": "seed_tomato",
+      "image": "sprites/interior/seed_tomato.png",
+      "width": 43,
+      "height": 47,
+      "source": "int",
+      "source_crop_px": [
+        78,
+        825,
+        126,
+        880
+      ],
+      "trim_px": [
+        3,
+        2,
+        46,
+        49
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 111
+    },
+    {
+      "name": "seed_leaf",
+      "image": "sprites/interior/seed_leaf.png",
+      "width": 43,
+      "height": 47,
+      "source": "int",
+      "source_crop_px": [
+        129,
+        825,
+        174,
+        880
+      ],
+      "trim_px": [
+        2,
+        2,
+        45,
+        49
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 112
+    },
+    {
+      "name": "seed_flower",
+      "image": "sprites/interior/seed_flower.png",
+      "width": 43,
+      "height": 47,
+      "source": "int",
+      "source_crop_px": [
+        180,
+        825,
+        223,
+        880
+      ],
+      "trim_px": [
+        0,
+        2,
+        43,
+        49
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 113
+    },
+    {
+      "name": "seed_sunflower",
+      "image": "sprites/interior/seed_sunflower.png",
+      "width": 43,
+      "height": 47,
+      "source": "int",
+      "source_crop_px": [
+        229,
+        825,
+        272,
+        880
+      ],
+      "trim_px": [
+        0,
+        2,
+        43,
+        49
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 114
+    },
+    {
+      "name": "jar_honey",
+      "image": "sprites/interior/jar_honey.png",
+      "width": 46,
+      "height": 46,
+      "source": "int",
+      "source_crop_px": [
+        289,
+        825,
+        338,
+        882
+      ],
+      "trim_px": [
+        0,
+        3,
+        46,
+        49
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 115
+    },
+    {
+      "name": "jar_pink",
+      "image": "sprites/interior/jar_pink.png",
+      "width": 41,
+      "height": 46,
+      "source": "int",
+      "source_crop_px": [
+        338,
+        825,
+        386,
+        882
+      ],
+      "trim_px": [
+        5,
+        3,
+        46,
+        49
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 116
+    },
+    {
+      "name": "jar_blue",
+      "image": "sprites/interior/jar_blue.png",
+      "width": 46,
+      "height": 46,
+      "source": "int",
+      "source_crop_px": [
+        387,
+        825,
+        436,
+        882
+      ],
+      "trim_px": [
+        3,
+        3,
+        49,
+        49
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 117
+    },
+    {
+      "name": "jar_yellow",
+      "image": "sprites/interior/jar_yellow.png",
+      "width": 47,
+      "height": 47,
+      "source": "int",
+      "source_crop_px": [
+        438,
+        825,
+        485,
+        882
+      ],
+      "trim_px": [
+        0,
+        5,
+        47,
+        52
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 118
+    },
+    {
+      "name": "gift_green",
+      "image": "sprites/interior/gift_green.png",
+      "width": 60,
+      "height": 54,
+      "source": "int",
+      "source_crop_px": [
+        559,
+        817,
+        628,
+        883
+      ],
+      "trim_px": [
+        4,
+        6,
+        64,
+        60
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 119
+    },
+    {
+      "name": "letter",
+      "image": "sprites/interior/letter.png",
+      "width": 55,
+      "height": 50,
+      "source": "int",
+      "source_crop_px": [
+        637,
+        820,
+        703,
+        880
+      ],
+      "trim_px": [
+        5,
+        3,
+        60,
+        53
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 120
+    },
+    {
+      "name": "clipboard",
+      "image": "sprites/interior/clipboard.png",
+      "width": 50,
+      "height": 63,
+      "source": "int",
+      "source_crop_px": [
+        717,
+        814,
+        776,
+        883
+      ],
+      "trim_px": [
+        5,
+        0,
+        55,
+        63
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 121
+    },
+    {
+      "name": "plant_book",
+      "image": "sprites/interior/plant_book.png",
+      "width": 82,
+      "height": 56,
+      "source": "int",
+      "source_crop_px": [
+        780,
+        814,
+        883,
+        882
+      ],
+      "trim_px": [
+        17,
+        8,
+        99,
+        64
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 122
+    },
+    {
+      "name": "books",
+      "image": "sprites/interior/books.png",
+      "width": 64,
+      "height": 57,
+      "source": "int",
+      "source_crop_px": [
+        895,
+        813,
+        971,
+        883
+      ],
+      "trim_px": [
+        6,
+        7,
+        70,
+        64
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 123
+    },
+    {
+      "name": "ink_quill",
+      "image": "sprites/interior/ink_quill.png",
+      "width": 46,
+      "height": 64,
+      "source": "int",
+      "source_crop_px": [
+        978,
+        813,
+        1040,
+        882
+      ],
+      "trim_px": [
+        4,
+        0,
+        50,
+        64
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 124
+    },
+    {
+      "name": "pink_sack",
+      "image": "sprites/interior/pink_sack.png",
+      "width": 59,
+      "height": 69,
+      "source": "int",
+      "source_crop_px": [
+        1043,
+        811,
+        1115,
+        885
+      ],
+      "trim_px": [
+        0,
+        0,
+        59,
+        69
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 125
+    },
+    {
+      "name": "flower_jar",
+      "image": "sprites/interior/flower_jar.png",
+      "width": 55,
+      "height": 73,
+      "source": "int",
+      "source_crop_px": [
+        1120,
+        806,
+        1175,
+        885
+      ],
+      "trim_px": [
+        0,
+        0,
+        55,
+        73
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 126
+    },
+    {
+      "name": "flower_vase",
+      "image": "sprites/interior/flower_vase.png",
+      "width": 72,
+      "height": 82,
+      "source": "int",
+      "source_crop_px": [
+        1178,
+        794,
+        1267,
+        886
+      ],
+      "trim_px": [
+        14,
+        4,
+        86,
+        86
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 127
+    },
+    {
+      "name": "hydrangea",
+      "image": "sprites/interior/hydrangea.png",
+      "width": 76,
+      "height": 84,
+      "source": "int",
+      "source_crop_px": [
+        1270,
+        794,
+        1361,
+        888
+      ],
+      "trim_px": [
+        9,
+        5,
+        85,
+        89
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 128
+    },
+    {
+      "name": "potted_green",
+      "image": "sprites/interior/potted_green.png",
+      "width": 64,
+      "height": 85,
+      "source": "int",
+      "source_crop_px": [
+        1366,
+        794,
+        1442,
+        888
+      ],
+      "trim_px": [
+        3,
+        4,
+        67,
+        89
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 129
+    },
+    {
+      "name": "hanging_plant",
+      "image": "sprites/interior/hanging_plant.png",
+      "width": 67,
+      "height": 94,
+      "source": "int",
+      "source_crop_px": [
+        1447,
+        794,
+        1524,
+        892
+      ],
+      "trim_px": [
+        0,
+        4,
+        67,
+        98
+      ],
+      "origin": {
+        "x": 0.5,
+        "y": 1
+      },
+      "tile_id": 130
+    }
+  ]
+}

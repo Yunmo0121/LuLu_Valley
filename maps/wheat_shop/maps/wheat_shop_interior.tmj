@@ -1,0 +1,140 @@
+{
+  "type": "map",
+  "version": "1.10",
+  "tiledversion": "1.11.0",
+  "orientation": "orthogonal",
+  "renderorder": "right-down",
+  "infinite": false,
+  "width": 23,
+  "height": 15,
+  "tilewidth": 32,
+  "tileheight": 32,
+  "backgroundcolor": "#F9F5EB",
+  "layers": [
+    {
+      "type": "imagelayer",
+      "id": 1,
+      "name": "Original interior artwork",
+      "image": "../sprites/interior/wheat_shop_interior_composite.png",
+      "x": 0,
+      "y": 0,
+      "offsetx": 0,
+      "offsety": 0,
+      "opacity": 1,
+      "visible": true
+    },
+    {
+      "type": "objectgroup",
+      "id": 2,
+      "name": "Interaction markers (draft)",
+      "draworder": "topdown",
+      "opacity": 1,
+      "visible": false,
+      "x": 0,
+      "y": 0,
+      "objects": [
+        {
+          "id": 1,
+          "name": "shop_counter",
+          "type": "",
+          "x": 336.52,
+          "y": 358.82,
+          "width": 32,
+          "height": 24,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "action",
+              "type": "string",
+              "value": "open_shop"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "name": "exit",
+          "type": "",
+          "x": 358.0,
+          "y": 442.7,
+          "width": 36,
+          "height": 18,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "action",
+              "type": "string",
+              "value": "return_valley"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "name": "player_spawn",
+          "type": "",
+          "x": 358.0,
+          "y": 419.40000000000003,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        }
+      ]
+    },
+    {
+      "type": "objectgroup",
+      "id": 3,
+      "name": "Collision draft",
+      "draworder": "topdown",
+      "opacity": 1,
+      "visible": false,
+      "x": 0,
+      "y": 0,
+      "objects": [
+        {
+          "id": 4,
+          "name": "counter",
+          "type": "",
+          "x": 250.6,
+          "y": 279.59999999999997,
+          "width": 243.44000000000003,
+          "height": 93.2,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 5,
+          "name": "left_display",
+          "type": "",
+          "x": 35.800000000000004,
+          "y": 279.59999999999997,
+          "width": 157.52,
+          "height": 139.79999999999998,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 6,
+          "name": "right_display",
+          "type": "",
+          "x": 558.48,
+          "y": 237.66,
+          "width": 114.56,
+          "height": 186.4,
+          "rotation": 0,
+          "visible": true
+        }
+      ]
+    }
+  ],
+  "tilesets": [
+    {
+      "firstgid": 1,
+      "source": "../tilesets/wheat_shop.tsj"
+    }
+  ],
+  "nextlayerid": 5,
+  "nextobjectid": 20
+}
