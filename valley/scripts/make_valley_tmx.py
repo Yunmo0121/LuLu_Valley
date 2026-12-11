@@ -38,14 +38,14 @@ FIELDS = [
 # keep clear of trees: buildings, river, bridge, pond, gardens, the glasshouse lawn
 CLEAR = [
     (36, 30, 170, 150), (176, 90, 350, 270), (590, 16, 700, 122), (590, 250, 748, 380), (326, 326, 590, 486),
-    (336, 120, 448, 190), (40, 296, 330, 376), (552, 136, 696, 232), (56, 384, 156, 462), (700, 110, 750, 190),
+    (336, 120, 448, 190), (452, 30, 604, 138), (176, 360, 330, 560), (40, 296, 330, 376), (552, 136, 696, 232), (56, 384, 156, 462), (700, 110, 750, 190),
 ]
 GID = {'tree': 931, 'tree_round': 932, 'pink_tree': 933, 'rock': 934, 'sign': 935, 'fence': 936, 'scarecrow': 989}
 SIZE = {'tree': (49, 52), 'tree_round': (58, 61), 'pink_tree': (69, 71), 'rock': (29, 24), 'sign': (27, 23), 'fence': (48, 16), 'scarecrow': (19, 32)}
 # hand-placed: alone or in twos and threes inside the valley (x is the trunk, y the ground)
 ACCENTS = [
-    ('tree_haitang.png', 318, 150), ('tree_green.png', 352, 306), ('tree_round', 500, 312), ('tree', 486, 106),
-    ('pink_tree', 150, 176), ('tree_green.png', 700, 452), ('tree_round', 280, 420), ('tree', 304, 432),  ('scarecrow', 702, 214),
+    ('tree_haitang.png', 318, 150), ('tree_green.png', 352, 306), ('tree_round', 500, 312),
+    ('pink_tree', 150, 176), ('tree_green.png', 700, 452),  ('scarecrow', 702, 214),
 ]
 
 

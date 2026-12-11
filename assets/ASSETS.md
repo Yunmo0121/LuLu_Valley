@@ -29,3 +29,4 @@
 
 所有原画只用于本项目，请勿另作他用。
 | `maps/valley/v2/` | 山谷第二版的地面图：路、菜地、小溪和池塘、小桥 | 由 `valley/scripts/make_valley.py` 从上面几个包和 Kristie 的翻土图块生成，没有新画的东西 | 不要手改，改脚本里的形状再生成 |
+| `maps/entrances/` | 橘子热气球旅行站、黄金矿洞两张入口原画 | 你们给的 Lulu_Adventure_Entrances_Godot 包（原画、去残影版、说明和预览） | `*_valley.png` 由 `valley/scripts/make_entrances.py` 裁边、缩小生成 |

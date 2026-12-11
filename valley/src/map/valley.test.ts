@@ -36,13 +36,13 @@ describe('the second valley', () => {
     for (const home of ['tent', 'cottage', 'house'] as const) {
       const m = buildValley(home);
       const from = toTile(m, m.areas.find((a) => a.name === 'door_out')!);
-      for (const name of ['to_kitchen', 'to_shop', 'to_windmill', 'to_farm', 'from_kitchen', 'from_shop', 'from_windmill', 'from_farm']) {
+      for (const name of ['to_kitchen', 'to_shop', 'to_windmill', 'to_farm', 'to_adventure', 'to_goldmine', 'from_kitchen', 'from_shop', 'from_windmill', 'from_farm', 'from_adventure', 'from_goldmine']) {
         const a = m.areas.find((x) => x.name === name)!;
         const to = toTile(m, { x: a.x + a.width / 2, y: a.y + a.height / 2 });
         expect(findPath(m, from, to).length, `${home} to ${name}`).toBeGreaterThan(0);
       }
     }
-  });
+  }, 30_000);
 
   it('can walk to every garden plot', () => {
     for (const f of map.areas.filter((a) => a.type === 'farm')) {
@@ -64,5 +64,18 @@ describe('the second valley', () => {
     const moved = movePlots(old, map.areas, 16);
     expect(moved.plots).toEqual({ '3,19': plot, '36,10': plot });
     expect(movePlots(moved, map.areas, 16).plots).toEqual(moved.plots);
+  });
+});
+
+describe('the adventure entrances', () => {
+  it('have solid walls, an open door, and bring you back below it', () => {
+    for (const [door, back] of [['to_adventure', 'from_adventure'], ['to_goldmine', 'from_goldmine']]) {
+      const d = map.areas.find((a) => a.name === door)!;
+      const b = map.areas.find((a) => a.name === back)!;
+      expect(blocked(map, at(d.x + d.width / 2, d.y + d.height / 2))).toBe(false);
+      expect(blocked(map, at(d.x + d.width / 2, d.y - 4))).toBe(true);
+      expect(blocked(map, at(b.x, b.y))).toBe(false);
+      expect(b.y).toBeGreaterThan(d.y + d.height);
+    }
   });
 });

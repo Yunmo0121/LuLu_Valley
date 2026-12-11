@@ -129,6 +129,10 @@
   "store.hintStorage": "点货架和箱子存放东西 · 走到下面的楼梯口下楼",
   "store.door": "风车房",
   "kitchen.prompt": "噜噜餐厅 · 进门玩噜闹厨房",
-  "kitchen.title": "噜闹厨房",
+  "minigame.kitchen": "噜闹厨房",
+  "minigame.adventure": "橘子炮大冒险",
+  "minigame.goldRush": "捞金子",
+  "adventure.prompt": "橘子热气球旅行站 · 上去玩橘子炮大冒险",
+  "goldRush.prompt": "黄金矿洞 · 进洞玩捞金子",
   "kitchen.back": "← 回山谷"
 }

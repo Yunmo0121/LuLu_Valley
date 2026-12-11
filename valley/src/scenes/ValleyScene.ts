@@ -13,7 +13,8 @@ import { BRIDGE, GROUND_LAYERS, PAINTED_TREES, TREE_SCALE } from '../map/ground'
 import { groundPictures } from '../map/maps';
 import { buildValley } from '../map/valley';
 import { DOOR_PROMPT, RESTAURANT_PICTURE } from '../map/restaurant';
-import { openKitchen } from '../kitchen';
+import { openMiniGame, type MiniGame } from '../kitchen';
+import { ENTRANCE_PICTURES, ENTRANCE_PROMPTS } from '../map/entrances';
 import { WINDMILL_PICTURE } from '../map/windmill';
 import { FISHING, type FishId } from '../map/pond';
 import { Fishing, loadBobber } from './fishing';
@@ -41,6 +42,7 @@ export class ValleyScene extends WalkScene {
   private fishing!: Fishing;
   private fishPrompt!: Phaser.GameObjects.Text;
   private kitchenPrompt!: Phaser.GameObjects.Text;
+  private gamePrompts: Phaser.GameObjects.Text[] = [];
   private inKitchen = false;
   private castFrom = { x: 0, y: 0 };
 
@@ -69,7 +71,7 @@ export class ValleyScene extends WalkScene {
     this.plots.clear();
     this.drawTiles();
     this.drawPlots();
-    const from = { door: 'door_out', farm: 'from_farm', shop: 'from_shop', windmill: 'from_windmill', kitchen: 'from_kitchen' }[this.entry] ?? `spawn_${this.active}`;
+    const from = { door: 'door_out', farm: 'from_farm', shop: 'from_shop', windmill: 'from_windmill', kitchen: 'from_kitchen', adventure: 'from_adventure', goldRush: 'from_goldmine' }[this.entry] ?? `spawn_${this.active}`;
     this.startWorld(this.spot(from), NO_SHADOW);
     this.gateSign();
     this.drawShop();
@@ -93,7 +95,9 @@ export class ValleyScene extends WalkScene {
   protected onArea(area: Area) {
     if (area.type === 'farm_gate') this.leave('farm', {});
     if (area.type === 'shop_door') this.leave('shop', {});
-    if (area.type === 'kitchen_door') this.toKitchen();
+    if (area.type === 'kitchen_door') this.toMiniGame('kitchen');
+    if (area.type === 'adventure_door') this.toMiniGame('adventure');
+    if (area.type === 'goldmine_door') this.toMiniGame('goldRush');
     if (area.type === 'windmill_door') this.leave('windmill', { floor: '1f', from: 'outside' });
     if (area.type === 'door') this.leave('house', { floor: this.home === 'tent' ? 'tent' : '1f', from: 'outside' });
   }
@@ -151,18 +155,18 @@ export class ValleyScene extends WalkScene {
     super.refresh();
   }
 
-  // ---- the restaurant: through the door is Lulu Kitchen, the mini-game ----
+  // ---- through the restaurant, balloon and mine doors are the mini-games ----
 
-  private toKitchen() {
+  private toMiniGame(game: MiniGame) {
     if (this.inKitchen) return;
     this.inKitchen = true;
     play('door');
     this.input.enabled = false;
-    openKitchen(() => {
-      // back out at the door, with whatever coins the kitchen paid in
+    openMiniGame(game, () => {
+      // back out at the same door, with whatever coins the game paid in
       this.inKitchen = false;
       this.input.enabled = true;
-      this.scene.restart({ entry: 'kitchen' });
+      this.scene.restart({ entry: game });
     });
   }
 
@@ -239,12 +243,15 @@ export class ValleyScene extends WalkScene {
     this.fishPrompt.setVisible(dock && !this.fishing.busy);
     const near = Math.hypot(p.x - DOOR_PROMPT.x, p.y - DOOR_PROMPT.y) < DOOR_PROMPT.reach;
     this.kitchenPrompt.setVisible(near && !this.inKitchen);
+    ENTRANCE_PROMPTS.forEach((e, i) => this.gamePrompts[i].setVisible(Math.hypot(p.x - e.x, p.y - e.y) < e.reach && !this.inKitchen));
   }
 
   private drawShop() {
     for (const s of [SHOP_PICTURE, WINDMILL_PICTURE]) {
       this.add.image(s.x, s.y, s.key).setOrigin(0).setDisplaySize(s.width, s.height).setDepth(s.sortY);
     }
+    for (const e of ENTRANCE_PICTURES) this.add.image(e.x, e.y, e.key).setOrigin(0).setScale(0.5).setDepth(e.sortY);
+    this.gamePrompts = ENTRANCE_PROMPTS.map((e) => this.prompt(e.x, e.y + 6, t(e.text)));
     const r = RESTAURANT_PICTURE;
     this.add.image(r.x, r.y, r.key).setOrigin(0).setScale(r.scale).setDepth(r.sortY);
     this.kitchenPrompt = this.add
@@ -260,6 +267,16 @@ export class ValleyScene extends WalkScene {
       const img = this.add.image(t.x, t.y, t.key).setOrigin(0.5, 1).setScale(TREE_SCALE).setDepth(t.y);
       this.shadow(t.x, t.y - 3, img.displayWidth * 0.55);
     }
+  }
+
+  private prompt(x: number, y: number, text: string) {
+    return this.add
+      .text(x, y, text, { fontFamily: 'ZCOOL KuaiLe', fontSize: '20px', color: '#fff7e6', stroke: '#5a3a1e', strokeThickness: 5 })
+      .setOrigin(0.5, 0)
+      .setScale(0.25)
+      .setResolution(4)
+      .setDepth(10_000)
+      .setVisible(false);
   }
 
   private gateSign() {

@@ -61,6 +61,10 @@ PATHS = [
     (11, [(236, 252), (196, 254), (160, 236), (128, 196), (106, 160), (96, 140)]),
     # down between the two gardens to the quiet lawn in the south west
     (10, [(214, 256), (186, 280), (176, 312), (178, 352), (166, 384), (136, 404), (104, 412)]),
+    # off the windmill path to the gold mine
+    (9, [(544, 150), (536, 140), (531, 128)]),
+    # off the garden path round to the orange balloon's steps
+    (9, [(177, 356), (186, 420), (212, 468), (252, 474), (253, 466)]),
     # from the shop corner down to the pond's dock
     (10, [(594, 344), (590, 384), (582, 420)]),
 ]

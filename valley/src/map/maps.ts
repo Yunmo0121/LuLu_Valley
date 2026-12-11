@@ -61,6 +61,7 @@ export const images = {
         '../../../maps/windmill/sprites/storage_interior.png',
         '../../../maps/trees/*.png',
         '../../../maps/kitchen/restaurant_valley.png',
+        '../../../maps/entrances/*_valley.png',
       ],
       { eager: true, query: '?url', import: 'default' },
     ),
