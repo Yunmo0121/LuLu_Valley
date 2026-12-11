@@ -1,0 +1,16 @@
+# Godot
+godot/.godot/
+godot/build/
+*.translation
+# web builds and packages
+node_modules/
+valley/dist/
+# tools
+__pycache__/
+*.pyc
+# editors and systems
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

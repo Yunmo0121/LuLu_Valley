@@ -1,6 +1,6 @@
 # 噜噜山谷 ROADMAP
 
-一次只做一个阶段。每个阶段结束时，GitHub Pages 上都要有一个能玩的版本。
+一次只做一个阶段。项目结构见 [ARCHITECTURE.md](ARCHITECTURE.md)，结构整理计划见 [MIGRATION.md](MIGRATION.md)。每个阶段结束时，GitHub Pages 上都要有一个能玩的版本。
 
 ## 阶段 0：整理仓库，三个小游戏上线（完成）
 
