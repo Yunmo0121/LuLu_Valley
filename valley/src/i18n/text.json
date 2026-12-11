@@ -28,5 +28,8 @@
   "harvestFloat": "+1 {crop}",
   "leading": "领路中",
   "start": "点一下，进山谷",
-  "backToValley": "点一下，回山谷"
+  "backToValley": "点一下，回山谷",
+  "enterTent": "进屋",
+  "toFarm": "去噜噜农场",
+  "springHelp": "方向键或点地面走路 · 滚轮缩放 · 1 / 2 换人 · E 互动"
 }

@@ -7,6 +7,8 @@ const PIXEL := 4.0
 var active := "li"
 var home := "tent"
 var entry := ""
+# where the tent and the farm lead back to
+var came_from := "valley"
 var hour_override := -1.0
 var weather_override := ""
 
@@ -75,7 +77,7 @@ func _add_keys() -> void:
 	var keys := {
 		"left": [KEY_LEFT, KEY_A], "right": [KEY_RIGHT, KEY_D],
 		"up": [KEY_UP, KEY_W], "down": [KEY_DOWN, KEY_S],
-		"pick_li": [KEY_1], "pick_ye": [KEY_2], "back": [KEY_ESCAPE],
+		"pick_li": [KEY_1], "pick_ye": [KEY_2], "back": [KEY_ESCAPE], "act": [KEY_E, KEY_SPACE, KEY_ENTER],
 	}
 	for action in keys:
 		if InputMap.has_action(action):
@@ -106,3 +108,6 @@ func _read_args() -> void:
 		weather_override = args.weather
 	if args.has("home"):
 		home = args.home
+	# ?scene=spring opens the Spring Valley prototype directly
+	if args.has("scene"):
+		go_to.call_deferred(args.scene)

@@ -82,6 +82,13 @@ func _dust(feet: Vector2) -> void:
 func on_area(a: Dictionary) -> void:
 	match a.type:
 		"door":
+			Game.came_from = "valley"
 			Game.go_to("tent", "outside")
 		"lake":
 			Game.go_to("lake", "pond")
+
+
+func _unhandled_input(e: InputEvent) -> void:
+	super(e)
+	if e.is_action_pressed("back") and Game.came_from == "spring":
+		Game.go_to("spring", "farm")
