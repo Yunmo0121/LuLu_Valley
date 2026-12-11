@@ -1,5 +1,5 @@
 import type { Tile } from './grid';
-import type { ValleyMap } from './tmx';
+import type { Area, ValleyMap } from './tmx';
 
 const WALK_THROUGH = ['bridge', 'dock', 'picnic', 'lily', 'flowers', 'rug', 'door_mat', 'smoke'];
 // hand-drawn block areas instead (keeps the doorway open)
@@ -42,7 +42,10 @@ export function blocked(map: ValleyMap, { tx, ty }: Tile): boolean {
   if (x < 0 || y < 0 || x >= map.width || y >= map.height) return true;
   const px = tx * map.tileWidth;
   const py = ty * map.tileHeight;
-  if (map.areas.some((a) => a.type === 'walkable' && inside(a, px, py))) return false;
+  const over = (a: Area) => (a.points ? inPolygon(a.points, px, py) : inside(a, px, py));
+  // painted scenery laid over the tiles brings its own shapes: solid ones win over walkable ones
+  if (map.areas.some((a) => a.type === 'blockShape' && over(a))) return true;
+  if (map.areas.some((a) => a.type === 'walkable' && over(a))) return false;
   // painted rooms use a walkable polygon
   const bounds = map.areas.filter((a) => a.type === 'WalkableBoundary');
   if (bounds.length && !bounds.some((a) => inPolygon(a.points!, px, py))) return true;
