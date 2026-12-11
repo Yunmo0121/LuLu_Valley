@@ -10,8 +10,10 @@ import { toScreen, type Tile } from '../map/grid';
 import { forHome } from '../map/home';
 import { FARM_GATE } from '../map/farmGate';
 import { SHOP_AREAS, SHOP_PICTURE } from '../map/wheatShop';
+import { DUCKS_AT, FISHING, HIDDEN_AREAS, HIDDEN_OBJECTS, POND, POND_AREAS, type FishId } from '../map/pond';
+import { Fishing, loadBobber } from './fishing';
 import { valleyMap } from '../map/maps';
-import type { Area } from '../map/tmx';
+import type { Area, ValleyMap } from '../map/tmx';
 import type { Store } from '../logic/storage';
 import type { Look } from '../look/types';
 import { addOutdoor, celebrate } from './ambient';
@@ -31,6 +33,9 @@ export class ValleyScene extends WalkScene {
   private farm!: FarmState;
   private plots = new Map<string, Phaser.GameObjects.Sprite>();
   private entry = 'start';
+  private fishing!: Fishing;
+  private fishPrompt!: Phaser.GameObjects.Text;
+  private castFrom = { x: 0, y: 0 };
 
   constructor(...args: [number, Store, Look]) {
     super('valley', ...args);
@@ -40,6 +45,11 @@ export class ValleyScene extends WalkScene {
     this.entry = data.entry ?? 'start';
   }
 
+  preload() {
+    super.preload();
+    loadBobber(this);
+  }
+
   private now() {
     return gameNow(Date.now(), this.speed);
   }
@@ -47,7 +57,7 @@ export class ValleyScene extends WalkScene {
   create() {
     this.map = forHome(valleyMap, this.home);
     // the way into Lulu Farm, at the east side of the shared field
-    this.map = { ...this.map, areas: [...this.map.areas, ...FARM_GATE, ...SHOP_AREAS] };
+    this.map = withPond({ ...this.map, areas: [...this.map.areas, ...FARM_GATE, ...SHOP_AREAS] });
     this.farm = loadFarm(this.store, saveKey(this.speed));
     this.plots.clear();
     this.drawTiles();
@@ -56,6 +66,7 @@ export class ValleyScene extends WalkScene {
     this.startWorld(this.spot(from), NO_SHADOW);
     this.gateSign();
     this.drawShop();
+    this.drawPond();
     addOutdoor(this, this.map, this.look);
     const pinned: number | undefined = this.registry.get('hour');
     const hour = () => pinned ?? hourOf(new Date());
@@ -78,6 +89,9 @@ export class ValleyScene extends WalkScene {
   }
 
   protected onTap(tile: Tile) {
+    if (this.fishing.busy) return this.fishing.strike();
+    const at = { x: tile.tx * this.map.tileWidth, y: tile.ty * this.map.tileHeight };
+    if (this.pondHit(at, ['pond water', 'fishing spot'])) return this.goFish();
     const x = Math.floor(tile.tx);
     const y = Math.floor(tile.ty);
     const onPlot = plotAt(this.farms, x, y);
@@ -125,6 +139,70 @@ export class ValleyScene extends WalkScene {
       if (plot) sprite.setTexture(plot.crop, cropStage(crops[plot.crop], plot, now));
     }
     super.refresh();
+  }
+
+  // ---- the pond ----
+
+  private drawPond() {
+    this.add.image(POND.x, POND.y, POND.key).setOrigin(0).setScale(POND.scale).setDepth(-2);
+    this.fishing = new Fishing(this, (fish) => this.keepFish(fish), () => {
+      const p = toScreen(this.map, this.leadAt);
+      return { x: p.x, y: p.y };
+    });
+    this.fishPrompt = this.add
+      .text(FISHING.stand.x, FISHING.stand.y - 42, t('fish.prompt'), {
+        fontFamily: 'ZCOOL KuaiLe', fontSize: '20px', color: '#fff7e6', stroke: '#5a3a1e', strokeThickness: 5,
+      })
+      .setOrigin(0.5, 1)
+      .setScale(0.25)
+      .setResolution(4)
+      .setDepth(10_000)
+      .setVisible(false);
+    const key = () => (this.fishing.busy ? this.fishing.strike() : this.onDock() && this.cast());
+    this.input.keyboard!.on('keydown-E', key);
+    this.input.keyboard!.on('keydown-SPACE', key);
+    this.input.keyboard!.on('keydown-ESC', () => this.fishing.busy && this.fishing.stop());
+  }
+
+  private pondHit(at: { x: number; y: number }, names: string[]) {
+    return this.map.areas.some(
+      (a) => names.includes(a.name) && a.points && Phaser.Geom.Polygon.Contains(new Phaser.Geom.Polygon(a.points), at.x, at.y),
+    );
+  }
+
+  private onDock() {
+    const p = toScreen(this.map, this.leadAt);
+    return this.pondHit(p, ['fishing spot']);
+  }
+
+  private goFish() {
+    if (this.onDock()) return this.cast();
+    const stand = { tx: FISHING.stand.x / this.map.tileWidth, ty: FISHING.stand.y / this.map.tileHeight };
+    this.goTo(stand, () => this.cast());
+  }
+
+  private cast() {
+    this.face(this.active, 'left');
+    this.castFrom = toScreen(this.map, this.leadAt);
+    this.fishing.cast();
+    showToast(t('fish.cast'));
+  }
+
+  private keepFish(fish: FishId) {
+    const bag = this.farm.bag[this.active];
+    this.farm = { ...this.farm, bag: { ...this.farm.bag, [this.active]: { ...bag, [fish]: (bag[fish] ?? 0) + 1 } } };
+    saveFarm(this.store, saveKey(this.speed), this.farm);
+    this.refresh();
+  }
+
+  update(time: number, delta: number) {
+    super.update(time, delta);
+    if (!this.fishing) return;
+    const dock = this.onDock();
+    // walking away puts the rod down
+    const p = toScreen(this.map, this.leadAt);
+    if (this.fishing.busy && Math.hypot(p.x - this.castFrom.x, p.y - this.castFrom.y) > 2) this.fishing.stop();
+    this.fishPrompt.setVisible(dock && !this.fishing.busy);
   }
 
   private drawShop() {
@@ -181,6 +259,21 @@ export class ValleyScene extends WalkScene {
   }
 }
 
+
+// the painted pond stands where the tiled one was
+function withPond(map: ValleyMap): ValleyMap {
+  const near = (o: { x: number; y: number }, p: { x: number; y: number }) => Math.hypot(o.x - p.x, o.y - p.y) < 4;
+  return {
+    ...map,
+    objects: map.objects.filter((o) => !HIDDEN_OBJECTS.some((h) => o.name === h.name && near(o, h.near))),
+    areas: [
+      ...map.areas
+        .filter((a) => !HIDDEN_AREAS.some((h) => a.name === h.name && near(a, h.near)))
+        .map((a) => (a.type === 'ducks' ? { ...a, ...DUCKS_AT } : a)),
+      ...POND_AREAS,
+    ],
+  };
+}
 
 const nameOf = (id: PlayerId) => players.find((p) => p.id === id)!.name;
 

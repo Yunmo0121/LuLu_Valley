@@ -96,5 +96,14 @@
   "shop.chatBtn": "聊聊",
   "shop.bye": "再见",
   "shop.enter": "小麦杂货铺",
-  "shop.hint": "点柜台后面的小麦说话"
+  "shop.hint": "点柜台后面的小麦说话",
+  "fish.prompt": "E 或点水面 · 钓鱼",
+  "fish.cast": "抛竿啦，等浮标动",
+  "fish.bite": "咬钩了！快点一下（或按 E / 空格）",
+  "fish.tooSoon": "还没咬钩呢，收竿了",
+  "fish.gotAway": "鱼跑了……再试一次吧",
+  "fish.caught": "钓到一条{fish}！放进背包了",
+  "crop.fish_green": "青鱼",
+  "crop.fish_gold": "金鱼",
+  "crop.fish_koi": "锦鲤"
 }

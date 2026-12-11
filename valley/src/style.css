@@ -212,3 +212,4 @@ body.on-farm #toast { bottom: auto; top: 18%; }
 }
 #farmPanel .said { margin: 0; font: 19px/1.5 var(--text); }
 #farmPanel .choices { justify-content: center; background: none; border: 0; }
+.slot .icon.fish { width: 46px; height: 46px; transform: none; image-rendering: pixelated; }

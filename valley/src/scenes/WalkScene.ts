@@ -209,6 +209,14 @@ export abstract class WalkScene extends Phaser.Scene {
 
   protected onArea(_area: Area) {}
 
+  protected face(id: PlayerId, f: Facing) {
+    this.facing[id] = f;
+  }
+
+  protected get leadAt(): Tile {
+    return this.pos[this.active];
+  }
+
   protected leave(key: string, data: object) {
     this.leaving = true;
     play('door');

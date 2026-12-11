@@ -49,9 +49,14 @@ export const images = {
         '../../../maps/luhome/assets/*.png',
         '../../../maps/wheat_shop/sprites/exterior/wheat_shop_exterior.png',
         '../../../maps/wheat_shop/sprites/interior/wheat_shop_interior_composite.png',
+        '../../../maps/pond/pond_base.png',
+        '../../../maps/pond/sprites/fish/fish_*.png',
       ],
       { eager: true, query: '?url', import: 'default' },
     ),
     (p) => p.slice(p.lastIndexOf('/') + 1),
   ),
 };
+
+// bobber idle, ripple, bite and splash, 112×96 each
+export { default as bobberSheet } from '../../../maps/pond/animations/fishing_feedback.png?url';
