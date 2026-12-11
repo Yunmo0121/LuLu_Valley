@@ -17,6 +17,7 @@
 | 音乐和音效 | 背景音乐、脚步、种田、收获、开门 | `valley/src/sound.ts` 用 Web Audio 实时合成，没有音频文件 | |
 | `godot/art/`、`godot/data/` | Godot 版用的地图、小图、字体和数据 | 全部是从 `maps/`、`valley/src/assets/sprites/`、`valley/src/data/`、`valley/src/i18n/text.json` 和字体 npm 包复制来的（`godot/tools/sync.py`），不是新素材 | 改原件，再同步 |
 | `godot/assets/` | Godot 版用的第三方素材：食物图标、农具、动物、花丛、篝火 | OpenGameArt 上的 CC0 包，详见 `godot/assets/CREDITS.md` | 用 `godot/tools/import_assets.py` 筛选并调色（`restyle.py`），不是原样 |
+| `maps/farm/` | 噜噜农场：底图、12 块地的原状态和空田补丁、界面切片、Tiled 地图、预览图 | 你们给的 LuluFarm_Tiled 包，原样放进来 | `crops/` 是 `valley/scripts/make_farm_crops.py` 从这些原画里抠出来的生长帧 |
 | `minigames/*` | 三个小游戏，角色精灵内嵌在文件里 | 项目内生成，角色画像来自 Kristie | |
 
 所有原画只用于本项目，请勿另作他用。

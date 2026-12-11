@@ -16,3 +16,4 @@
 | G1 | Godot 实验 Demo：读同一份地图，三种视角，灯光、倒影、天气、转场，网页导出 | [stage-g1.md](stage-g1.md) |
 | G2 | 第三方素材：OpenGameArt 的 CC0 包，筛选、调成柔和画风、记来源 | [stage-g2.md](stage-g2.md) |
 | G3 | HD-2D 春天山谷原型：3D 地形、像素角色、卡通光影，小溪木桥樱花树，网页版 | [stage-g3.md](stage-g3.md) |
+| 农场 | 噜噜农场：独立的点击式农场，12 块地按真实时间长，种子商店、背包、任务、卖菜，金币进山谷钱包，手机能玩 | [stage-farm.md](stage-farm.md) |

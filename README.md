@@ -16,6 +16,7 @@
 - 天色跟着现实时间变：清晨、白天、黄昏、夜晚，夜里帐篷亮灯、有萤火虫。有些日子下雨，有些早上起雾，两个人看到的是同一种天气。网址加 `?hour=21` 或 `?weather=rain`（`mist`、`clear`）可以直接看。
 - 有轻轻的背景音乐和脚步、种田的声音，右上角可以关掉。
 - 网址加 `?speed=60` 时间快 60 倍，用单独的测试存档，不影响正式的田。
+- 噜噜农场：走到右上角那块田的东边，进一个点着玩的独立农场，12 块地、种子商店、背包、任务，卖菜的钱进钱包。手机也能玩，网址加 `?farm` 直接进。详见 `docs/FARM.md`。
 
 本地运行：
 
@@ -33,6 +34,7 @@ npm run build
 
 - `npm run sprites`：从 `assets/` 的原画生成角色和作物的小图。
 - `python3 scripts/grass_banks.py`：把山谷四周的坡面画成有明暗的草坡。
+- `python3 scripts/make_farm_crops.py`：从农场原画里抠出作物的生长帧（还需要 SciPy）。
 - `npm run objects`：画两层小屋、稻草人和小屋的室内家具，并同步 Tiled 图块集里的图片尺寸。
 
 推到 `main` 后，GitHub Actions 会跑测试、构建山谷，把入口页（`index.html` 和 `arcade/` 里的图）、小游戏和山谷一起发布到 GitHub Pages。字体跟着山谷一起打包（`valley/fonts.css`），入口页也用这一份，国内打得开。
