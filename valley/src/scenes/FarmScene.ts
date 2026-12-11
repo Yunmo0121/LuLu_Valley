@@ -3,18 +3,19 @@ import playerData from '../data/players.json';
 import { showToast } from '../hud';
 import { t } from '../i18n/t';
 import { gameNow } from '../logic/clock';
-import { readWallet, writeWallet, type Store } from '../logic/storage';
+import { readWallet, type Store } from '../logic/storage';
 import type { Player, PlayerId } from '../logic/types';
-import { play, toggleMute, isMuted } from '../sound';
+import { play } from '../sound';
 import {
   BACK, BUTTONS, COIN_ICON, COIN_NUMBER, DESIGN, farmImages, GEM_ICON, GEM_NUMBER, HUD, MORE, NEXT,
   PILL_COLOR, PLOTS, PLUS, PREV, SEED_ORDER, SEED_SLOTS,
 } from '../farm/art';
 import {
-  buySeeds, claim, clear, contain, harvest, inside, msToRipe, parseFarm, sell,
+  clear, contain, harvest, inside, msToRipe, parseFarm,
   showsOriginal, stageOf, tapPlot, thirsty, water, type CropId, type FarmSave, type Result,
 } from '../farm/logic';
-import { openPanel, closePanel, cropLabel, type FarmUi } from '../farm/ui';
+import { openPanel, closePanel, cropLabel } from '../farm/ui';
+import { tradeUi } from '../farm/trade';
 
 const players = playerData as Player[];
 type Tool = 'hand' | 'till';
@@ -128,11 +129,6 @@ export class FarmScene extends Phaser.Scene {
 
   private wallet(id = this.active) {
     return readWallet(this.store, this.player(id).name);
-  }
-
-  private pay(delta: number) {
-    writeWallet(this.store, this.player().name, this.wallet() + delta);
-    this.game.events.emit('refresh');
   }
 
   // ---- things drawn over the picture ----
@@ -400,54 +396,23 @@ export class FarmScene extends Phaser.Scene {
 
   private panel(name: string) {
     play('tap');
-    const ui: FarmUi = {
+    const ui = tradeUi({
+      store: this.store,
       farm: () => this.farm,
-      seed: () => this.seed,
+      keep: (next) => (this.farm = next),
       payer: () => this.player(),
-      wallet: () => this.wallet(),
-      muted: isMuted,
+      seed: () => this.seed,
       pick: (crop) => {
         closePanel();
         this.pick(crop);
       },
-      buy: (crop, n) => {
-        const done = buySeeds(this.farm, crop, n, this.wallet());
-        if (!done) {
-          play('no');
-          showToast(t('farm.tooPoor', { name: this.player().name }));
-          return false;
-        }
-        this.farm = done[0];
-        this.pay(-done[1]);
-        play('pick');
-        showToast(t('farm.bought', { crop: cropLabel(crop), n }));
-        this.afterChange();
-        return true;
-      },
-      sell: (crop, n) => {
-        const done = sell(this.farm, crop, n);
-        if (!done) return false;
-        this.farm = done[0];
-        this.pay(done[1]);
-        play('harvest');
-        showToast(t('farm.sold', { crop: cropLabel(crop), n, coins: done[1], name: this.player().name }));
-        this.afterChange();
-        return true;
-      },
-      claim: (id) => {
-        const done = claim(this.farm, id);
-        if (!done) return false;
-        this.farm = done[0];
-        this.pay(done[1]);
-        play('harvest');
-        showToast(t('farm.reward', { coins: done[1], name: this.player().name }));
-        this.afterChange();
-        return true;
-      },
       swap: () => this.swap(),
-      toggleSound: () => toggleMute(),
       back: () => this.back(),
-    };
+      changed: () => {
+        this.afterChange();
+        this.game.events.emit('refresh');
+      },
+    });
     openPanel(name, ui);
   }
 
