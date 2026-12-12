@@ -7,6 +7,10 @@ extends Node
 const SHRINK := 2  # the 3D picture is drawn this many times smaller, then scaled up crisp
 const SPEED := 3.2
 const BRIDGE_Z := -1.0
+const DECK_Z := BRIDGE_Z + 0.15  # people on the bridge walk just in front of it
+# how high the deck stands above the picture's bottom edge, from its left end to its
+# right, read off the picture (in units)
+const DECK := [[0.18, 1.06], [3.4, 1.56], [6.1, 0.9]]
 const STREAM_HALF := 1.05
 
 var world: Node3D
@@ -17,6 +21,8 @@ var _trail: Array[Vector3] = []
 var _clock := 0.0
 var _water: ShaderMaterial
 var trees: Array[Sprite3D] = []
+var plants: Array[Sprite3D] = []
+var bridge: Sprite3D
 
 
 func _ready() -> void:
@@ -107,7 +113,10 @@ static func height(x: float, z: float) -> float:
 
 
 func _on_ground(p: Vector3) -> Vector3:
-	return Vector3(p.x, height(p.x, p.z), p.z)
+	var y := height(p.x, p.z)
+	if bridge:
+		y = maxf(y, _deck(p))
+	return Vector3(p.x, y, p.z)
 
 
 func _ground() -> void:
@@ -211,8 +220,11 @@ func _things() -> void:
 	_put(M + "restaurant_valley.png", 1.0 / 32, -13.0, -9.0, false)
 	_put(M + "windmill_exterior.png", 1.0 / 64, 9.0, -19.0, false)
 	# the bridge, standing over the stream where the path crosses
-	var bridge := _put("res://art/maps/valley/v2/bridge.png", 1.0 / 32, stream_x(BRIDGE_Z) - 1.0, BRIDGE_Z, false)
+	bridge = _put("res://art/maps/valley/v2/bridge.png", 1.0 / 32, stream_x(BRIDGE_Z) - 1.0, BRIDGE_Z, false)
 	bridge.position.y = hills(stream_x(BRIDGE_Z), BRIDGE_Z) - 0.55
+	# its near rail, cut out of the same picture, stands in front of anyone on the deck
+	var rail := _put("res://art/maps/valley/v2/bridge_front.png", 1.0 / 32, bridge.position.x, BRIDGE_Z + 0.4, false)
+	rail.position.y = bridge.position.y
 	# trees: a few near home, groves up the hills, a forest along the ridges
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 5
@@ -232,6 +244,22 @@ func _things() -> void:
 			continue
 		var k: Array = kinds[0 if rng.randf() < 0.4 else 1 if rng.randf() < 0.6 else 2 if rng.randf() < 0.8 else 3]
 		trees.append(_put(k[0], k[1], x, z))
+	# grass and flowers in small clumps over the meadow and up the slopes, swaying
+	var green := ["reeds.png", "clover.png", "reeds.png"]
+	var bloom := ["daisies_small.png", "white_flowers.png", "pink_flowers.png", "yellow_flowers.png"]
+	for i in 70:
+		var cx := rng.randf_range(-24, 24)
+		var cz := rng.randf_range(-26, 9)
+		for j in rng.randi_range(2, 5):
+			var x := cx + rng.randf_range(-1.2, 1.2)
+			var z := cz + rng.randf_range(-0.8, 0.8)
+			if absf(x - stream_x(z)) < STREAM_HALF + 0.4 or Vector2(x + 4.5, z - 0.6).length() < 3.2:
+				continue
+			var name: String = bloom[rng.randi() % 4] if rng.randf() < 0.35 else green[rng.randi() % 3]
+			var p := _put(M + name, 1.0 / 120, x, z, false)
+			p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			p.set_meta("phase", x * 0.7 + z * 0.4)
+			plants.append(p)
 	# rocks, reeds and daisies on the banks
 	for i in 40:
 		var z := rng.randf_range(-14, 8)
@@ -247,7 +275,20 @@ func _things() -> void:
 
 func _blocked(p: Vector3) -> bool:
 	var in_stream := absf(p.x - stream_x(p.z)) < STREAM_HALF + 0.25
-	return in_stream and absf(p.z - BRIDGE_Z) > 0.35
+	return in_stream and absf(p.z - DECK_Z) > 0.22
+
+
+# the deck's height where someone stands, or -INF off the bridge
+func _deck(p: Vector3) -> float:
+	if absf(p.z - DECK_Z) > 0.3:
+		return -INF
+	var u := p.x - (bridge.position.x - bridge.texture.get_width() * bridge.pixel_size / 2.0)
+	if u < DECK[0][0] or u > DECK[2][0]:
+		return -INF
+	var i := 0 if u < DECK[1][0] else 1
+	var k: float = (u - DECK[i][0]) / (DECK[i + 1][0] - DECK[i][0])
+	var h: float = lerpf(DECK[i][1], DECK[i + 1][1], smoothstep(0.0, 1.0, k))
+	return bridge.position.y + h
 
 
 func _unhandled_input(e: InputEvent) -> void:
@@ -267,6 +308,9 @@ func _process(dt: float) -> void:
 	lead.moving = keys != Vector2.ZERO
 	if lead.moving:
 		var next := node.position + Vector3(keys.x, 0, keys.y) * SPEED * dt
+		# over the water, keep to the deck's line
+		if absf(next.x - stream_x(next.z)) < STREAM_HALF + 0.6 and absf(next.z - DECK_Z) < 0.5:
+			next.z = DECK_Z
 		if not _blocked(next):
 			node.position = _on_ground(next)
 			if node.position.distance_to(_trail[-1] if _trail else Vector3.INF) > 0.2:
@@ -286,6 +330,9 @@ func _process(dt: float) -> void:
 		_pose(id)
 	_water.set_shader_parameter("t", _clock)
 	_see_through(node.position)
+	# a breeze that rolls across the meadow
+	for p in plants:
+		p.rotation.z = 0.09 * sin(_clock * 1.6 + float(p.get_meta("phase"))) + 0.03 * sin(_clock * 3.7)
 	_aim(dt)
 
 
