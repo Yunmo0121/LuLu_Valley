@@ -402,8 +402,20 @@ func _process(dt: float) -> void:
 	if lead.moving:
 		var next := node.position + Vector3(keys.x, 0, keys.y) * SPEED * dt
 		# over the water, keep to the deck's line
-		if absf(next.x - stream_x(next.z)) < STREAM_HALF + 0.6 and absf(next.z - DECK_Z) < 0.5:
+		if absf(next.x - stream_x(next.z)) < STREAM_HALF + 0.6 and absf(next.z - DECK_Z) < 1.2:
 			next.z = DECK_Z
+		# stopped by the water near the bridge: slide along the bank to it instead
+		if _blocked(next) and absf(node.position.z - DECK_Z) < 7.0:
+			var toward := signf(DECK_Z - node.position.z)
+			var away := signf(node.position.x - stream_x(node.position.z))
+			# straight along the bank, or easing off it where the stream bends in
+			for d in [Vector3(0, 0, toward), Vector3(away * 0.7, 0, toward * 0.7), Vector3(away, 0, 0)]:
+				var slide: Vector3 = node.position + d * SPEED * dt
+				if absf(slide.z - DECK_Z) < 0.06:
+					slide.z = DECK_Z
+				if not _blocked(slide):
+					next = slide
+					break
 		if not _blocked(next):
 			node.position = _on_ground(next)
 			if node.position.distance_to(_trail[-1] if _trail else Vector3.INF) > 0.2:
