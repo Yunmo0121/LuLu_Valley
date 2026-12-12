@@ -14,6 +14,11 @@ const DECK := [[0.18, 1.06], [3.4, 1.56], [6.1, 0.9]]
 const TENT := Vector2(-9.6, 2.6)
 const DOOR := Vector2(-9.4, 3.6)  # where the prompt shows, in front of the flap
 const REACH := 1.1
+const RESTAURANT := Vector2(-15.5, -10.5)
+const KITCHEN_DOOR := Vector2(-16.1, -9.6)
+# Lulu Kitchen, the same single-file game as on the arcade page, next to this one on the site
+const KITCHEN_URL := "../minigames/kitchen/index.html"
+const KITCHEN_SITE := "https://yunmo0121.github.io/LuLu_Valley/minigames/kitchen/index.html"
 # dirt paths: from the tent to the bridge, on to the windmill, and a branch to the restaurant
 const PATHS := [
 	[Vector2(-9.4, 3.8), Vector2(-7.6, 3.2), Vector2(-5.9, 1.4), Vector2(-5.2, 0.2), Vector2(-4.6, -0.85)],
@@ -66,6 +71,7 @@ func _ready() -> void:
 		capys[id] = {"node": s, "facing": "down", "moving": false}
 	for sp in _all:
 		sp.modulate = Color(_tint, sp.modulate.a)
+	_lamps()
 	_ui()
 	camera = Camera3D.new()
 	camera.fov = 30
@@ -132,8 +138,8 @@ func _light(hour: float) -> void:
 	_sky.set_shader_parameter("top", mix_c.call("top"))
 	_sky.set_shader_parameter("horizon", mix_c.call("horizon"))
 	var dark: float = 1.0 - (mix_c.call("tint") as Color).v
-	_sky.set_shader_parameter("cloud", Color(0.97, 0.96, 0.94).lerp(mix_c.call("horizon"), 0.25 + dark))
-	_sky.set_shader_parameter("cloud_shade", Color(0.9, 0.9, 0.93).lerp(mix_c.call("top"), 0.15 + dark))
+	_sky.set_shader_parameter("cloud", Color(0.97, 0.96, 0.94).lerp(mix_c.call("horizon"), clampf(0.25 + dark * 2.2, 0, 1)))
+	_sky.set_shader_parameter("cloud_shade", Color(0.9, 0.9, 0.93).lerp(mix_c.call("top"), clampf(0.15 + dark * 2.2, 0, 1)))
 	_sun.light_color = mix_c.call("sun")
 	_sun.light_energy = lerpf(x.energy, y.energy, k)
 	_sun.rotation_degrees = Vector3(lerpf(x.pitch, y.pitch, k), lerpf(x.yaw, y.yaw, k), 0)
@@ -279,7 +285,7 @@ func _things() -> void:
 	var M := "res://art/meadow/"
 	# home, the restaurant up the left slope, the windmill on the hill behind
 	_put(A + "lu_home.png", 1.0 / 16, TENT.x, TENT.y, false)
-	_put(M + "restaurant_valley.png", 1.0 / 32, -15.5, -10.5, false)
+	_put(M + "restaurant_valley.png", 1.0 / 32, RESTAURANT.x, RESTAURANT.y, false)
 	_put(M + "windmill_exterior.png", 1.0 / 64, 9.0, -19.0, false)
 	# the bridge, standing over the stream where the path crosses
 	bridge = _put("res://art/maps/valley/v2/bridge.png", 1.0 / 32, stream_x(BRIDGE_Z) - 1.0, BRIDGE_Z, false)
@@ -315,7 +321,7 @@ func _things() -> void:
 		for j in rng.randi_range(2, 5):
 			var x := cx + rng.randf_range(-1.2, 1.2)
 			var z := cz + rng.randf_range(-0.8, 0.8)
-			if absf(x - stream_x(z)) < STREAM_HALF + 0.4 or Vector2(x - TENT.x, z - TENT.y).length() < 3.2 or _path_dist(Vector2(x, z)) < 0.7:
+			if absf(x - stream_x(z)) < STREAM_HALF + 0.4 or Vector2(x - TENT.x, z - TENT.y).length() < 3.2 or Vector2(x, z).distance_to(KITCHEN_DOOR) < 1.5 or _path_dist(Vector2(x, z)) < 0.7:
 				continue
 			var name: String = bloom[rng.randi() % 4] if rng.randf() < 0.35 else green[rng.randi() % 3]
 			var p := _put(M + name, 1.0 / 120, x, z, false)
@@ -362,9 +368,13 @@ func _deck(p: Vector3) -> float:
 
 
 func _unhandled_input(e: InputEvent) -> void:
-	if e.is_action_pressed("act") and _near_door():
-		Game.came_from = "meadow"
-		Game.go_to("tent", "outside")
+	if e.is_action_pressed("act"):
+		match _near():
+			"tent":
+				Game.came_from = "meadow"
+				Game.go_to("tent", "outside")
+			"kitchen":
+				_open_kitchen()
 		return
 	if e is InputEventKey and e.pressed and not e.echo:
 		if e.keycode == KEY_1:
@@ -457,7 +467,6 @@ func _ui() -> void:
 	_prompt.add_theme_color_override("font_color", Color("fff7e6"))
 	_prompt.add_theme_color_override("font_outline_color", Color("6b4a5a"))
 	_prompt.add_theme_constant_override("outline_size", 6)
-	_prompt.text = "E · " + _text.enterTent
 	_prompt.visible = false
 	layer.add_child(_prompt)
 	var help := _prompt.duplicate() as Label
@@ -468,13 +477,88 @@ func _ui() -> void:
 	layer.add_child(help)
 
 
-func _near_door() -> bool:
+func _near() -> String:
 	var p: Vector3 = capys[leader].node.position
-	return Vector2(p.x, p.z).distance_to(DOOR) < REACH
+	var at := Vector2(p.x, p.z)
+	if at.distance_to(DOOR) < REACH:
+		return "tent"
+	if at.distance_to(KITCHEN_DOOR) < REACH:
+		return "kitchen"
+	return ""
+
+
+# In the browser the game opens over this page, with a button back; coins go into the
+# shared wallet as they do on the arcade page. On a computer it opens in the browser.
+func _open_kitchen() -> void:
+	if not OS.has_feature("web"):
+		OS.shell_open(KITCHEN_SITE)
+		return
+	JavaScriptBridge.eval("""
+		(() => {
+			if (document.getElementById('kitchen')) return;
+			const box = document.createElement('div');
+			box.id = 'kitchen';
+			box.style.cssText = 'position:fixed;inset:0;z-index:10;background:#2b1d16';
+			box.innerHTML = '<iframe src="%s" style="border:0;width:100%%;height:100%%" allow="autoplay"></iframe>'
+				+ '<button style="position:fixed;top:12px;right:12px;font:18px sans-serif;padding:6px 12px;border-radius:10px;border:2px solid #5a3a1e;background:#fff7e6;color:#5a3a1e">%s</button>';
+			box.querySelector('button').onclick = () => { box.remove(); document.querySelector('canvas').focus(); };
+			document.body.appendChild(box);
+			box.querySelector('iframe').focus();
+		})()
+	""" % [KITCHEN_URL, _text["kitchen.back"]], true)
 
 
 func _update_prompt() -> void:
-	_prompt.visible = _near_door()
+	var spot := _near()
+	_prompt.visible = spot != ""
 	if _prompt.visible:
+		_prompt.text = "E · " + (_text.enterTent if spot == "tent" else _text["kitchen.prompt"])
 		var p: Vector3 = capys[leader].node.position + Vector3(0, 2.0, 0)
 		_prompt.position = camera.unproject_position(p) * SHRINK - _prompt.size / 2.0
+
+
+# ---- lamps: the lanterns and windows already painted glow, and light the ground at night ----
+
+func _lamps() -> void:
+	var night := clampf((0.97 - _tint.v) / 0.35, 0.0, 1.0)
+	if night <= 0.0:
+		return
+	var glow := GradientTexture2D.new()
+	glow.fill = GradientTexture2D.FILL_RADIAL
+	glow.fill_from = Vector2(0.5, 0.5)
+	glow.fill_to = Vector2(0.5, 0.0)
+	glow.width = 64
+	glow.height = 64
+	var g := Gradient.new()
+	g.set_color(0, Color(1.0, 0.85, 0.55, 0.85))
+	g.set_color(1, Color(1.0, 0.7, 0.4, 0.0))
+	glow.gradient = g
+	var bw := bridge.texture.get_width() * bridge.pixel_size
+	var bh := bridge.texture.get_height() * bridge.pixel_size
+	var left := bridge.position.x - bw / 2.0
+	var spots := [
+		# the two bridge lanterns
+		Vector3(left + 0.12 * bw, bridge.position.y + 0.72 * bh, BRIDGE_Z + 0.05),
+		Vector3(left + 0.93 * bw, bridge.position.y + 0.42 * bh, BRIDGE_Z + 0.05),
+		# inside the tent, through the flap
+		_on_ground(Vector3(TENT.x, 0, TENT.y + 0.1)) + Vector3(0, 1.0, 0),
+		# the restaurant's windows and the windmill's door lamps
+		_on_ground(Vector3(RESTAURANT.x - 0.5, 0, RESTAURANT.y + 0.1)) + Vector3(0, 1.6, 0),
+		_on_ground(Vector3(8.6, 0, -18.9)) + Vector3(0, 1.4, 0),
+	]
+	for p in spots:
+		var light := OmniLight3D.new()
+		light.light_color = Color(1.0, 0.78, 0.5)
+		light.omni_range = 3.4
+		light.light_energy = 1.4 * night
+		light.position = p + Vector3(0, 0.3, 0.4)
+		world.add_child(light)
+		var halo := Sprite3D.new()
+		halo.texture = glow
+		halo.pixel_size = 1.6 / 64.0
+		halo.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		halo.shaded = false
+		halo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		halo.modulate = Color(1, 1, 1, night)
+		halo.position = p + Vector3(0, 0, 0.15)
+		world.add_child(halo)
