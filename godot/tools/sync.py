@@ -22,6 +22,18 @@ FONT_FILES = [
     FONTS / "pixelify-sans" / "files" / "pixelify-sans-latin-700-normal.woff2",
     FONTS / "zcool-kuaile" / "files" / "zcool-kuaile-chinese-simplified-400-normal.woff2",
 ]
+# single pictures for the HD-2D meadow trial
+MEADOW = [
+    ROOT / "maps" / "trees" / "tree_green.png",
+    ROOT / "maps" / "trees" / "tree_haitang.png",
+    ROOT / "maps" / "windmill" / "sprites" / "windmill_exterior.png",
+    ROOT / "maps" / "kitchen" / "restaurant_valley.png",
+    ROOT / "maps" / "pond" / "pond_base.png",
+    ROOT / "maps" / "pond" / "sprites" / "plants" / "reeds.png",
+    ROOT / "maps" / "pond" / "sprites" / "plants" / "daisies_small.png",
+    ROOT / "maps" / "pond" / "sprites" / "terrain" / "rock_moss.png",
+    ROOT / "maps" / "pond" / "sprites" / "terrain" / "rock_small.png",
+]
 SKIP = shutil.ignore_patterns("*.import", "README.md", "Preview.png", "Original_Concept.png")
 
 
@@ -34,6 +46,9 @@ def main():
                     f.unlink()
         shutil.copytree(src, dst, ignore=SKIP, dirs_exist_ok=True)
         print(f"{src.relative_to(ROOT)} -> {dst.relative_to(ROOT)}")
+    (ART / "meadow").mkdir(exist_ok=True)
+    for f in MEADOW:
+        shutil.copy(f, ART / "meadow" / f.name)
     shutil.copy(TEXT, ROOT / "godot" / "data" / "text.json")
     (ART / "fonts").mkdir(exist_ok=True)
     for f in FONT_FILES:

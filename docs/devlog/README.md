@@ -25,3 +25,4 @@
 | 山谷第二版 | 树林边界、弯曲小路、小溪接池塘、单独的小桥、土埂菜地，重新排了位置 | [stage-valley-v2.md](stage-valley-v2.md) |
 | 整理项目结构 | 根目录 .gitignore，架构文档、模块索引、整理计划、维护说明 | [stage-structure.md](stage-structure.md) |
 | 橘子热气球和黄金矿洞 | 两个小游戏入口：橘子炮大冒险、捞金子，出来回到门口 | [stage-entrances.md](stage-entrances.md) |
+| HD-2D 试验：山坡上的噜家 | 3D 山坡、溪水、天空和雾，原画立在 3D 里 | [stage-meadow.md](stage-meadow.md) |
