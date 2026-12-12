@@ -12,6 +12,7 @@ COPIES = {
     ROOT / "maps" / "valley": ART / "maps" / "valley",
     ROOT / "maps" / "luhome": ART / "maps" / "luhome",
     ROOT / "maps" / "lulu_home": ART / "maps" / "lulu_home",
+    ROOT / "maps" / "windmill": ART / "maps" / "windmill",
     ROOT / "valley" / "src" / "assets" / "sprites": ART / "sprites",
     ROOT / "valley" / "src" / "data": ROOT / "godot" / "data",
 }

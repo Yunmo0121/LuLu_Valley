@@ -6,7 +6,7 @@ var passed := 0
 
 
 func _init() -> void:
-	for script in ["res://tests/test_map.gd", "res://tests/test_logic.gd", "res://tests/test_hd2d.gd"]:
+	for script in ["res://tests/test_map.gd", "res://tests/test_logic.gd", "res://tests/test_hd2d.gd", "res://tests/test_windmill.gd"]:
 		var loaded = load(script)
 		if loaded == null or not loaded.can_instantiate():
 			check(false, "%s loads" % script)

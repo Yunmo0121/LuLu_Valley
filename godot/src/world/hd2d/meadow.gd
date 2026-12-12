@@ -16,6 +16,8 @@ const DOOR := Vector2(-9.4, 3.6)  # where the prompt shows, in front of the flap
 const REACH := 1.1
 const RESTAURANT := Vector2(-15.5, -10.5)
 const KITCHEN_DOOR := Vector2(-16.1, -9.6)
+const WINDMILL := Vector2(9.0, -19.0)
+const WINDMILL_DOOR := Vector2(8.6, -18.2)
 # Lulu Kitchen, the same single-file game as on the arcade page, next to this one on the site
 const KITCHEN_URL := "../minigames/kitchen/index.html"
 const KITCHEN_SITE := "https://yunmo0121.github.io/LuLu_Valley/minigames/kitchen/index.html"
@@ -65,7 +67,11 @@ func _ready() -> void:
 	_things()
 	for id in ["li", "ye"]:
 		var s := _sprite(load("res://art/sprites/%s_front.png" % id), 1.0 / 32)
-		var from := Vector3(DOOR.x, 0, DOOR.y + 0.7) if Game.entry == "tent" else Vector3(-5.4, 0, 4.6)
+		var from := Vector3(-5.4, 0, 4.6)
+		if Game.entry == "tent":
+			from = Vector3(DOOR.x, 0, DOOR.y + 0.7)
+		elif Game.entry == "windmill":
+			from = Vector3(WINDMILL_DOOR.x, 0, WINDMILL_DOOR.y + 1.2)
 		s.position = _on_ground(from + Vector3(0.0 if id == "li" else 0.9, 0, 0.0 if id == "li" else 0.4))
 		world.add_child(s)
 		capys[id] = {"node": s, "facing": "down", "moving": false}
@@ -286,7 +292,7 @@ func _things() -> void:
 	# home, the restaurant up the left slope, the windmill on the hill behind
 	_put(A + "lu_home.png", 1.0 / 16, TENT.x, TENT.y, false)
 	_put(M + "restaurant_valley.png", 1.0 / 32, RESTAURANT.x, RESTAURANT.y, false)
-	_put(M + "windmill_exterior.png", 1.0 / 64, 9.0, -19.0, false)
+	_put(M + "windmill_exterior.png", 1.0 / 64, WINDMILL.x, WINDMILL.y, false)
 	# the bridge, standing over the stream where the path crosses
 	bridge = _put("res://art/maps/valley/v2/bridge.png", 1.0 / 32, stream_x(BRIDGE_Z) - 1.0, BRIDGE_Z, false)
 	bridge.position.y = hills(stream_x(BRIDGE_Z), BRIDGE_Z) - 0.55
@@ -321,7 +327,7 @@ func _things() -> void:
 		for j in rng.randi_range(2, 5):
 			var x := cx + rng.randf_range(-1.2, 1.2)
 			var z := cz + rng.randf_range(-0.8, 0.8)
-			if absf(x - stream_x(z)) < STREAM_HALF + 0.4 or Vector2(x - TENT.x, z - TENT.y).length() < 3.2 or Vector2(x, z).distance_to(KITCHEN_DOOR) < 1.5 or _path_dist(Vector2(x, z)) < 0.7:
+			if absf(x - stream_x(z)) < STREAM_HALF + 0.4 or Vector2(x - TENT.x, z - TENT.y).length() < 3.2 or Vector2(x, z).distance_to(KITCHEN_DOOR) < 1.5 or Vector2(x, z).distance_to(WINDMILL_DOOR) < 1.5 or _path_dist(Vector2(x, z)) < 0.7:
 				continue
 			var name: String = bloom[rng.randi() % 4] if rng.randf() < 0.35 else green[rng.randi() % 3]
 			var p := _put(M + name, 1.0 / 120, x, z, false)
@@ -375,6 +381,9 @@ func _unhandled_input(e: InputEvent) -> void:
 				Game.go_to("tent", "outside")
 			"kitchen":
 				_open_kitchen()
+			"windmill":
+				Game.came_from = "meadow"
+				Game.go_to("windmill_1f", "outside")
 		return
 	if e is InputEventKey and e.pressed and not e.echo:
 		if e.keycode == KEY_1:
@@ -484,6 +493,8 @@ func _near() -> String:
 		return "tent"
 	if at.distance_to(KITCHEN_DOOR) < REACH:
 		return "kitchen"
+	if at.distance_to(WINDMILL_DOOR) < REACH:
+		return "windmill"
 	return ""
 
 
@@ -512,7 +523,7 @@ func _update_prompt() -> void:
 	var spot := _near()
 	_prompt.visible = spot != ""
 	if _prompt.visible:
-		_prompt.text = "E · " + (_text.enterTent if spot == "tent" else _text["kitchen.prompt"])
+		_prompt.text = "E · " + {"tent": _text.enterTent, "kitchen": _text["kitchen.prompt"], "windmill": _text.enterWindmill}[spot]
 		var p: Vector3 = capys[leader].node.position + Vector3(0, 2.0, 0)
 		_prompt.position = camera.unproject_position(p) * SHRINK - _prompt.size / 2.0
 

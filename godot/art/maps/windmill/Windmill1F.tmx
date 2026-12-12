@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.11.0" backgroundcolor="#2e1c14" orientation="orthogonal" renderorder="right-down" width="10" height="10" tilewidth="32" tileheight="32" infinite="0" nextlayerid="4" nextobjectid="8">
+  <properties>
+    <property name="artPixelsPerLogicalPixel" type="int" value="2"/>
+  </properties>
+  <imagelayer id="1" name="Tool room (ground floor)" offsetx="0" offsety="0">
+    <image source="sprites/toolroom_interior.png" width="302" height="320"/>
+  </imagelayer>
+  <objectgroup id="2" name="Walkable boundary">
+    <object id="1" name="Floor" type="WalkableBoundary" x="0" y="0">
+      <polygon points="108,178 195,178 222,190 224,214 210,226 205,262 165,268 165,300 105,300 105,266 95,236 104,205"/>
+    </object>
+  </objectgroup>
+  <objectgroup id="3" name="Gameplay - Portals and interactions">
+    <object id="2" name="FromOutside" type="spawn" x="135" y="252">
+      <properties><property name="from" value="outside"/></properties>
+      <point/>
+    </object>
+    <object id="3" name="FromUpstairs" type="spawn" x="190" y="232">
+      <properties><property name="from" value="2f"/></properties>
+      <point/>
+    </object>
+    <object id="4" name="Door" type="exit" x="105" y="286" width="60" height="14"/>
+    <object id="5" name="Stairs up" type="stairs" x="200" y="187" width="24" height="22">
+      <properties><property name="to" value="2f"/></properties>
+    </object>
+    <object id="6" name="Workbench" type="workbench" x="100" y="110" width="96" height="70"/>
+    <object id="7" name="BenchFront" type="spawn" x="150" y="190">
+      <point/>
+    </object>
+  </objectgroup>
+</map>

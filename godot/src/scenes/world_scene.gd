@@ -1,7 +1,7 @@
 class_name WorldScene
 extends Node2D
 
-const TRIGGERS := ["door", "exit", "lake"]
+const TRIGGERS := ["door", "exit", "lake", "stairs"]
 
 var map: TmxMap
 var view: MapView
