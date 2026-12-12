@@ -18,16 +18,49 @@ const RESTAURANT := Vector2(-15.5, -10.5)
 const KITCHEN_DOOR := Vector2(-16.1, -9.6)
 const WINDMILL := Vector2(9.0, -19.0)
 const WINDMILL_DOOR := Vector2(8.6, -18.2)
-# Lulu Kitchen, the same single-file game as on the arcade page, next to this one on the site
-const KITCHEN_URL := "../minigames/kitchen/index.html"
-const KITCHEN_SITE := "https://yunmo0121.github.io/LuLu_Valley/minigames/kitchen/index.html"
 # dirt paths: from the tent to the bridge, on to the windmill, and a branch to the restaurant
 const PATHS := [
 	[Vector2(-9.4, 3.8), Vector2(-7.6, 3.2), Vector2(-5.9, 1.4), Vector2(-5.2, 0.2), Vector2(-4.6, -0.85)],
 	[Vector2(1.5, -0.85), Vector2(3.0, -1.8), Vector2(5.6, -5.0), Vector2(7.6, -10.0), Vector2(8.6, -16.0), Vector2(9.0, -18.4)],
 	[Vector2(-5.2, 0.2), Vector2(-7.6, -2.2), Vector2(-11.4, -6.0), Vector2(-14.6, -9.6)],
+	[Vector2(-7.6, -2.2), Vector2(-7.4, -8.0), Vector2(-6.5, -12.5), Vector2(-6.4, -15.4)],
+	[Vector2(-9.4, 3.8), Vector2(-12.4, 3.4), Vector2(-17.6, 2.6), Vector2(-23.0, 1.6)],
+	[Vector2(-7.6, 3.2), Vector2(-6.0, 4.6)],
+	[Vector2(3.0, -1.8), Vector2(7.6, -2.4), Vector2(11.0, -2.6), Vector2(14.4, -2.9)],
+	[Vector2(7.6, -2.4), Vector2(10.0, 2.0), Vector2(11.0, 7.0), Vector2(10.4, 11.0), Vector2(8.6, 12.4)],
+	[Vector2(7.6, -10.0), Vector2(9.6, -11.6)],
 ]
 const STREAM_HALF := 1.05
+const SHOP := Vector2(14.0, -4.0)
+const SHOP_DOOR := Vector2(14.5, -3.1)
+const BALLOON := Vector2(-23.0, 0.5)
+const BALLOON_DOOR := Vector2(-23.0, 1.4)
+const MINE := Vector2(-6.5, -16.5)
+const MINE_DOOR := Vector2(-6.4, -15.6)
+# the pond the stream runs into: centre and half sizes
+const POND := Vector2(5.5, 10.0)
+const POND_R := Vector2(4.2, 2.8)
+const DOCK := Vector2(9.9, 9.4)
+const FISH_SPOT := Vector2(8.4, 12.2)
+# the gardens, one unit a plot like the web valley's tiles: top-left corner here, and
+# where they are in the web valley so both share the same plots
+const GARDENS := [
+	{"owner": "li", "at": Vector2(-17.0, 5.0), "tile": Vector2i(3, 19), "cols": 7, "rows": 4, "pic": Rect2i(96, 608, 224, 128)},
+	{"owner": "ye", "at": Vector2(-9.0, 5.0), "tile": Vector2i(12, 19), "cols": 8, "rows": 4, "pic": Rect2i(384, 608, 256, 128)},
+	{"owner": "both", "at": Vector2(10.5, -15.5), "tile": Vector2i(35, 9), "cols": 8, "rows": 5, "pic": Rect2i(1120, 288, 256, 160)},
+]
+# ground levelled for the gardens and buildings (x, z, width, depth)
+const PADS := [
+	Rect2(-17.6, 4.4, 7.2, 5.2), Rect2(-9.6, 4.4, 9.2, 5.2), Rect2(9.9, -16.1, 9.2, 6.2),
+	Rect2(9.0, -6.5, 10.0, 4.0), Rect2(-27.0, -2.0, 8.0, 4.0), Rect2(-11.0, -19.0, 9.0, 4.0),
+	Rect2(0.8, 6.6, 10.2, 7.4),
+]
+# what stands where, for keeping trees off them and feet out of them
+const BUILDINGS := {
+	"tent": [Vector2(-9.6, 2.6), 6.0], "restaurant": [Vector2(-15.5, -10.5), 8.2], "windmill": [Vector2(9.0, -19.0), 6.0],
+	"shop": [Vector2(14.0, -4.0), 9.0], "balloon": [Vector2(-23.0, 0.5), 7.4], "mine": [Vector2(-6.5, -16.5), 8.6],
+}
+const SITE := "https://yunmo0121.github.io/LuLu_Valley/minigames/%s/index.html"
 
 var world: Node3D
 var camera: Camera3D
@@ -46,6 +79,13 @@ var _all: Array[Sprite3D] = []
 var trees: Array[Sprite3D] = []
 var plants: Array[Sprite3D] = []
 var bridge: Sprite3D
+var fishing: Fishing3D
+var _state: Dictionary  # the valley save: gardens and backpacks
+var _crops: Dictionary
+var _plot_sprites := {}  # plot key -> crop sprite
+var _toast: Label
+var _toast_left := 0.0
+var _pond_water: ShaderMaterial
 
 
 func _ready() -> void:
@@ -61,10 +101,13 @@ func _ready() -> void:
 	box.add_child(view)
 	world = Node3D.new()
 	view.add_child(world)
+	leader = Game.active
 	_sky_and_sun()
 	_ground()
 	_stream()
+	_pond()
 	_things()
+	_gardens()
 	for id in ["li", "ye"]:
 		var s := _sprite(load("res://art/sprites/%s_front.png" % id), 1.0 / 32)
 		var from := Vector3(-5.4, 0, 4.6)
@@ -72,6 +115,8 @@ func _ready() -> void:
 			from = Vector3(DOOR.x, 0, DOOR.y + 0.7)
 		elif Game.entry == "windmill":
 			from = Vector3(WINDMILL_DOOR.x, 0, WINDMILL_DOOR.y + 1.2)
+		elif Game.entry == "shop":
+			from = Vector3(SHOP_DOOR.x, 0, SHOP_DOOR.y + 1.0)
 		s.position = _on_ground(from + Vector3(0.0 if id == "li" else 0.9, 0, 0.0 if id == "li" else 0.4))
 		world.add_child(s)
 		capys[id] = {"node": s, "facing": "down", "moving": false}
@@ -163,6 +208,18 @@ static func stream_x(z: float) -> float:
 
 
 static func hills(x: float, z: float) -> float:
+	var h := _raw(x, z)
+	for pad in PADS:
+		var r: Rect2 = pad
+		var d := Vector2(maxf(0, maxf(r.position.x - x, x - r.end.x)), maxf(0, maxf(r.position.y - z, z - r.end.y))).length()
+		var w := 1.0 - smoothstep(0.0, 1.6, d)
+		if w > 0.0:
+			var c := r.get_center()
+			h = lerpf(h, _raw(c.x, c.y), w)
+	return h
+
+
+static func _raw(x: float, z: float) -> float:
 	var back := smoothstep(-6.0, -40.0, z) * 9.0
 	var sides := smoothstep(11.0, 30.0, absf(x)) * 4.5
 	var roll := 0.35 * sin(x * 0.31) * cos(z * 0.23) + 0.25 * sin(x * 0.11 + z * 0.17)
@@ -172,8 +229,15 @@ static func hills(x: float, z: float) -> float:
 
 static func height(x: float, z: float) -> float:
 	var d := absf(x - stream_x(z))
-	var cut := (1.0 - smoothstep(STREAM_HALF * 0.6, STREAM_HALF * 2.2, d)) * 0.75
+	# the stream runs down into the pond and stops there
+	var cut := (1.0 - smoothstep(STREAM_HALF * 0.6, STREAM_HALF * 2.2, d)) * 0.75 * (1.0 - smoothstep(POND.y - 1.5, POND.y, z))
+	cut = maxf(cut, (1.0 - smoothstep(0.75, 1.25, pond_e(x, z))) * 0.75)
 	return hills(x, z) - cut
+
+
+## inside the pond below 1, at its edge 1
+static func pond_e(x: float, z: float) -> float:
+	return Vector2((x - POND.x) / POND_R.x, (z - POND.y) / POND_R.y).length()
 
 
 func _on_ground(p: Vector3) -> Vector3:
@@ -233,11 +297,13 @@ func _stream() -> void:
 	st.begin(Mesh.PRIMITIVE_TRIANGLE_STRIP)
 	var z := -55.0
 	var v := 0.0
-	while z < 25.0:
+	while z < POND.y - 1.0:
 		var cx := stream_x(z)
 		var y := hills(cx, z) - 0.48
+		st.set_normal(Vector3.UP)
 		st.set_uv(Vector2(0, v))
 		st.add_vertex(Vector3(cx - STREAM_HALF, y, z))
+		st.set_normal(Vector3.UP)
 		st.set_uv(Vector2(1, v))
 		st.add_vertex(Vector3(cx + STREAM_HALF, y, z))
 		z += 0.4
@@ -261,6 +327,170 @@ func _stream() -> void:
 	_water.set_shader_parameter("water", ImageTexture.create_from_image(tile))
 	mesh.material_override = _water
 	world.add_child(mesh)
+
+
+# ---- the pond at the foot of the stream, with the dock to fish from ----
+
+func _pond() -> void:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var y := hills(POND.x, POND.y) - 0.48
+	var n := 48
+	for i in n:
+		var a0 := TAU * i / n
+		var a1 := TAU * (i + 1) / n
+		for p in [Vector2.ZERO, Vector2(cos(a0), sin(a0)), Vector2(cos(a1), sin(a1))]:
+			st.set_uv(p * 0.5 + Vector2(0.5, 0.5))
+			st.set_normal(Vector3.UP)
+			st.add_vertex(Vector3(POND.x + p.x * POND_R.x * 1.08, y, POND.y + p.y * POND_R.y * 1.08))
+	var mesh := MeshInstance3D.new()
+	mesh.mesh = st.commit()
+	mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_pond_water = _water.duplicate()
+	_pond_water.set_shader_parameter("round", true)
+	_pond_water.set_shader_parameter("flow", 0.03)
+	_pond_water.set_shader_parameter("scale", Vector2(5.0, 3.4))
+	mesh.material_override = _pond_water
+	world.add_child(mesh)
+	var M := "res://art/meadow/"
+	# the dock with its lantern on the east shore, a bucket by it
+	var dock := _put(M + "dock_lantern.png", 1.0 / 64, DOCK.x, DOCK.y, false)
+	dock.position.y = y - 0.15
+	_put(M + "bucket.png", 1.0 / 110, DOCK.x + 1.0, DOCK.y + 0.6, false)
+	# cattails, rocks and lilies round the edge, from the pond pack
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 11
+	for i in 22:
+		var a := rng.randf_range(0, TAU)
+		if absf(wrapf(a, -PI, PI)) < 0.5 or absf(wrapf(a + PI / 2, -PI, PI)) < 0.35 or sin(a) > 0.2:
+			continue  # keep the dock, the stream's mouth and the near shore open
+		var r := rng.randf_range(1.02, 1.18)
+		var x := POND.x + cos(a) * POND_R.x * r
+		var z := POND.y + sin(a) * POND_R.y * r
+		var pick: String = ["cattail_medium.png", "rocks_cluster.png", "reeds.png", "rock_moss.png"][rng.randi() % 4]
+		_put(M + pick, 1.0 / 110, x, z)
+	for i in 6:
+		var lily := _sprite(load(M + ["lily_single.png", "lily_pink.png"][i % 2]), 1.0 / 120, false)
+		lily.rotation.x = -PI / 2
+		lily.offset = Vector2.ZERO
+		lily.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		lily.position = Vector3(POND.x + rng.randf_range(-2.4, 1.2), y + 0.02, POND.y + rng.randf_range(-1.3, 1.4))
+		world.add_child(lily)
+	fishing = Fishing3D.new()
+	world.add_child(fishing)
+
+
+# ---- the gardens: Kristie's tilled beds laid on the ground, crops stood on them ----
+
+func _gardens() -> void:
+	_crops = Garden.crops()
+	_state = Garden.load_state()
+	var fields: Image = load("res://art/maps/valley/v2/fields.png").get_image()
+	for g in GARDENS:
+		var size := Vector2(g.cols, g.rows)
+		var plane := PlaneMesh.new()
+		plane.size = size
+		var bed := MeshInstance3D.new()
+		bed.mesh = plane
+		var m := StandardMaterial3D.new()
+		m.albedo_texture = ImageTexture.create_from_image(fields.get_region(g.pic))
+		m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+		m.roughness = 1.0
+		bed.material_override = m
+		var c: Vector2 = g.at + size / 2.0
+		bed.position = Vector3(c.x, hills(c.x, c.y) + 0.03, c.y)
+		world.add_child(bed)
+	_refresh_plots()
+
+
+func _plot_at(p: Vector3) -> Dictionary:
+	for g in GARDENS:
+		var col := floori(p.x - g.at.x)
+		var row := floori(p.z - g.at.y)
+		if col >= 0 and col < g.cols and row >= 0 and row < g.rows:
+			var t: Vector2i = g.tile
+			return {"owner": g.owner, "key": "%d,%d" % [t.x + col, t.y + row], "centre": Vector2(g.at.x + col + 0.5, g.at.y + row + 0.5)}
+	return {}
+
+
+func _refresh_plots() -> void:
+	var now := Garden.now_ms()
+	for g in GARDENS:
+		for row in g.rows:
+			for col in g.cols:
+				var t: Vector2i = g.tile
+				var key := "%d,%d" % [t.x + col, t.y + row]
+				var plot = _state.plots.get(key)
+				var s: Sprite3D = _plot_sprites.get(key)
+				if plot == null:
+					if s:
+						s.visible = false
+					continue
+				if s == null:
+					s = _sprite(load("res://art/sprites/%s.png" % plot.crop), 1.0 / 32)
+					s.region_enabled = true
+					s.offset = Vector2(0, 16)
+					s.position = _on_ground(Vector3(g.at.x + col + 0.5, 0, g.at.y + row + 0.55))
+					world.add_child(s)
+					_plot_sprites[key] = s
+				s.texture = load("res://art/sprites/%s.png" % plot.crop)
+				s.region_rect = Rect2(32 * Garden.stage(_crops[plot.crop], plot, now), 0, 32, 32)
+				s.modulate = Color(_tint, 1)
+				s.visible = true
+
+
+func _duration(ms: float) -> String:
+	var mins := maxi(1, ceili(ms / 60000.0))
+	if mins < 60:
+		return _text.minutes.replace("{m}", str(mins))
+	return _text.hours.replace("{h}", str(mins / 60)).replace("{m}", str(mins % 60))
+
+
+func _crop_name(id: String) -> String:
+	return _text.get("crop." + id, id)
+
+
+func _garden_prompt(spot: Dictionary) -> String:
+	if spot.owner != leader and spot.owner != "both":
+		return _text.notYours.replace("{owner}", Garden.player(spot.owner).name)
+	var plot = _state.plots.get(spot.key)
+	if plot == null:
+		return "E · " + _text["garden.plant"].replace("{crop}", _crop_name(Garden.player(leader).crop))
+	var crop: Dictionary = _crops[plot.crop]
+	var now := Garden.now_ms()
+	if Garden.stage(crop, plot, now) >= 3:
+		return "E · " + _text["garden.harvest"].replace("{crop}", _crop_name(plot.crop))
+	return _text["garden.cell"].replace("{crop}", _crop_name(plot.crop)).replace("{left}", _duration(Garden.ready_at(crop, plot) - now))
+
+
+func _tap_garden(spot: Dictionary) -> void:
+	_state = Garden.load_state()
+	var r := Garden.tap(_state, spot.owner, leader, spot.key, Garden.now_ms(), _crops)
+	match r.kind:
+		"notYours":
+			_say(_text.notYours.replace("{owner}", Garden.player(r.owner).name))
+		"planted":
+			Garden.save_state(_state)
+			_say(_text.planted.replace("{crop}", _crop_name(r.crop)))
+		"growing":
+			_say(_text.growing.replace("{crop}", _crop_name(r.crop)).replace("{left}", _duration(r.left)))
+		"harvested":
+			Garden.save_state(_state)
+			_say(_text.harvested.replace("{crop}", _crop_name(r.crop)).replace("{to}", Garden.player(r.to).name).replace("{count}", str(r.count)))
+	_refresh_plots()
+
+
+func _caught(fish: String) -> void:
+	_state = Garden.load_state()
+	_state.bag[leader][fish] = int(_state.bag[leader].get(fish, 0)) + 1
+	Garden.save_state(_state)
+
+
+func _say(text: String) -> void:
+	_toast.text = text
+	_toast.visible = true
+	_toast_left = 3.0
 
 
 # ---- the valley's pictures, stood up ----
@@ -293,6 +523,10 @@ func _things() -> void:
 	_put(A + "lu_home.png", 1.0 / 16, TENT.x, TENT.y, false)
 	_put(M + "restaurant_valley.png", 1.0 / 32, RESTAURANT.x, RESTAURANT.y, false)
 	_put(M + "windmill_exterior.png", 1.0 / 64, WINDMILL.x, WINDMILL.y, false)
+	# Xiaomai's shop across the stream, the orange balloon west of home, the mine up the hill
+	_put(M + "wheat_shop_exterior.png", 1.0 / 64, SHOP.x, SHOP.y, false)
+	_put(M + "orange_adventure_valley.png", 1.0 / 32, BALLOON.x, BALLOON.y, false)
+	_put(M + "gold_mining_valley.png", 1.0 / 32, MINE.x, MINE.y, false)
 	# the bridge, standing over the stream where the path crosses
 	bridge = _put("res://art/maps/valley/v2/bridge.png", 1.0 / 32, stream_x(BRIDGE_Z) - 1.0, BRIDGE_Z, false)
 	bridge.position.y = hills(stream_x(BRIDGE_Z), BRIDGE_Z) - 0.55
@@ -314,7 +548,7 @@ func _things() -> void:
 		# nothing tall on the camera's side of the meadow
 		if z > -2.0 and absf(x + 2.0) < 16.0:
 			continue
-		if Vector2(x + 15.5, z + 10.5).length() < 5 or Vector2(x - 9, z + 19).length() < 5:
+		if not _clear(x, z, 2.5):
 			continue
 		var k: Array = kinds[0 if rng.randf() < 0.4 else 1 if rng.randf() < 0.6 else 2 if rng.randf() < 0.8 else 3]
 		trees.append(_put(k[0], k[1], x, z))
@@ -336,13 +570,26 @@ func _things() -> void:
 			plants.append(p)
 	# rocks, reeds and daisies on the banks
 	for i in 40:
-		var z := rng.randf_range(-14, 8)
+		var z := rng.randf_range(-14, POND.y - 3.0)
 		var side := -1.0 if rng.randf() < 0.5 else 1.0
 		var x := stream_x(z) + side * (STREAM_HALF + rng.randf_range(0.3, 0.9))
 		if absf(z - BRIDGE_Z) < 2.2:
 			continue
 		var pick: String = ["reeds.png", "daisies_small.png", "rock_small.png", "rock_moss.png"][rng.randi() % 4]
 		_put(M + pick, 1.0 / 110, x, z)
+
+
+## nothing here: no building, garden, pond or door within the margin
+func _clear(x: float, z: float, margin: float) -> bool:
+	var p := Vector2(x, z)
+	for b in BUILDINGS.values():
+		var c: Vector2 = b[0]
+		if absf(x - c.x) < b[1] / 2.0 + margin and z > c.y - 2.5 - margin and z < c.y + 1.5 + margin:
+			return false
+	for g in GARDENS:
+		if Rect2(g.at, Vector2(g.cols, g.rows)).grow(margin).has_point(p):
+			return false
+	return pond_e(x, z) > 1.0 + margin / 2.5
 
 
 func _path_dist(p: Vector2) -> float:
@@ -356,7 +603,13 @@ func _path_dist(p: Vector2) -> float:
 # ---- walking ----
 
 func _blocked(p: Vector3) -> bool:
-	var in_stream := absf(p.x - stream_x(p.z)) < STREAM_HALF + 0.25
+	if pond_e(p.x, p.z) < 1.05:
+		return true
+	for b in BUILDINGS.values():
+		var c: Vector2 = b[0]
+		if absf(p.x - c.x) < b[1] * 0.42 and p.z > c.y - 1.2 and p.z < c.y + 0.25:
+			return true
+	var in_stream := absf(p.x - stream_x(p.z)) < STREAM_HALF + 0.25 and p.z < POND.y - 1.0
 	return in_stream and absf(p.z - DECK_Z) > 0.22
 
 
@@ -375,21 +628,48 @@ func _deck(p: Vector3) -> float:
 
 func _unhandled_input(e: InputEvent) -> void:
 	if e.is_action_pressed("act"):
-		match _near():
-			"tent":
-				Game.came_from = "meadow"
-				Game.go_to("tent", "outside")
-			"kitchen":
-				_open_kitchen()
-			"windmill":
-				Game.came_from = "meadow"
-				Game.go_to("windmill_1f", "outside")
+		_act()
 		return
 	if e is InputEventKey and e.pressed and not e.echo:
 		if e.keycode == KEY_1:
 			leader = "li"
 		elif e.keycode == KEY_2:
 			leader = "ye"
+		Game.active = leader
+
+
+## the doors in the meadow: where to stand, what it says, and where it leads
+func _doors() -> Dictionary:
+	return {
+		"tent": [DOOR, _text.enterTent],
+		"kitchen": [KITCHEN_DOOR, _text["kitchen.prompt"]],
+		"windmill": [WINDMILL_DOOR, _text.enterWindmill],
+		"shop": [SHOP_DOOR, _text["shop.enter"]],
+		"adventure": [BALLOON_DOOR, _text["adventure.prompt"]],
+		"gold-rush": [MINE_DOOR, _text["goldRush.prompt"]],
+	}
+
+
+func _act() -> void:
+	if fishing.busy():
+		fishing.act()
+		return
+	match _near():
+		"tent":
+			Game.came_from = "meadow"
+			Game.go_to("tent", "outside")
+		"windmill":
+			Game.came_from = "meadow"
+			Game.go_to("windmill_1f", "outside")
+		"shop":
+			Game.came_from = "meadow"
+			Game.go_to("shop", "outside")
+		"kitchen", "adventure", "gold-rush":
+			_open_game(_near())
+		"fish":
+			fishing.act()
+		"garden":
+			_tap_garden(_plot_at(capys[leader].node.position))
 
 
 func _process(dt: float) -> void:
@@ -436,6 +716,11 @@ func _process(dt: float) -> void:
 	_water.set_shader_parameter("t", _clock)
 	_sky.set_shader_parameter("t", _clock)
 	_update_prompt()
+	if _toast_left > 0.0:
+		_toast_left -= dt
+		_toast.visible = _toast_left > 0.0
+	if fishing.busy() and lead.moving:
+		fishing.stop()
 	_see_through(node.position)
 	# a breeze that rolls across the meadow
 	for p in plants:
@@ -496,46 +781,69 @@ func _ui() -> void:
 	help.position = Vector2(18, 14)
 	help.visible = true
 	layer.add_child(help)
+	_toast = _prompt.duplicate() as Label
+	_toast.add_theme_font_size_override("font_size", 20)
+	_toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_toast.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	_toast.offset_top = -70
+	_toast.offset_left = -400
+	_toast.offset_right = 400
+	_toast.visible = false
+	layer.add_child(_toast)
+	var water_y := hills(POND.x, POND.y) - 0.45
+	fishing.setup(Vector3(POND.x + 1.0, water_y, POND.y + 0.6), _on_ground(Vector3(FISH_SPOT.x, 0, FISH_SPOT.y)), _text)
+	fishing.said.connect(_say)
+	fishing.caught.connect(_caught)
 
 
 func _near() -> String:
 	var p: Vector3 = capys[leader].node.position
 	var at := Vector2(p.x, p.z)
-	if at.distance_to(DOOR) < REACH:
-		return "tent"
-	if at.distance_to(KITCHEN_DOOR) < REACH:
-		return "kitchen"
-	if at.distance_to(WINDMILL_DOOR) < REACH:
-		return "windmill"
+	var doors := _doors()
+	for name in doors:
+		if at.distance_to(doors[name][0]) < REACH:
+			return name
+	if at.distance_to(FISH_SPOT) < REACH:
+		return "fish"
+	if not _plot_at(p).is_empty():
+		return "garden"
 	return ""
 
 
-# In the browser the game opens over this page, with a button back; coins go into the
-# shared wallet as they do on the arcade page. On a computer it opens in the browser.
-func _open_kitchen() -> void:
+# The mini-games are the same single-file games as on the arcade page, next to this
+# one on the site. In the browser one opens over this page, with a button back; coins
+# go into the shared wallet. On a computer it opens in the browser.
+func _open_game(game: String) -> void:
 	if not OS.has_feature("web"):
-		OS.shell_open(KITCHEN_SITE)
+		OS.shell_open(SITE % game)
 		return
 	JavaScriptBridge.eval("""
 		(() => {
-			if (document.getElementById('kitchen')) return;
+			if (document.getElementById('minigame')) return;
 			const box = document.createElement('div');
-			box.id = 'kitchen';
+			box.id = 'minigame';
 			box.style.cssText = 'position:fixed;inset:0;z-index:10;background:#2b1d16';
-			box.innerHTML = '<iframe src="%s" style="border:0;width:100%%;height:100%%" allow="autoplay"></iframe>'
+			box.innerHTML = '<iframe src="../minigames/%s/index.html" style="border:0;width:100%%;height:100%%" allow="autoplay"></iframe>'
 				+ '<button style="position:fixed;top:12px;right:12px;font:18px sans-serif;padding:6px 12px;border-radius:10px;border:2px solid #5a3a1e;background:#fff7e6;color:#5a3a1e">%s</button>';
 			box.querySelector('button').onclick = () => { box.remove(); document.querySelector('canvas').focus(); };
 			document.body.appendChild(box);
 			box.querySelector('iframe').focus();
 		})()
-	""" % [KITCHEN_URL, _text["kitchen.back"]], true)
+	""" % [game, _text["kitchen.back"]], true)
 
 
 func _update_prompt() -> void:
 	var spot := _near()
 	_prompt.visible = spot != ""
+	if fishing.busy():
+		_prompt.visible = false
+	elif spot == "garden":
+		_prompt.text = _garden_prompt(_plot_at(capys[leader].node.position))
+	elif spot == "fish":
+		_prompt.text = "E · " + _text["fish.go"]
+	elif spot != "":
+		_prompt.text = "E · " + _doors()[spot][1]
 	if _prompt.visible:
-		_prompt.text = "E · " + {"tent": _text.enterTent, "kitchen": _text["kitchen.prompt"], "windmill": _text.enterWindmill}[spot]
 		var p: Vector3 = capys[leader].node.position + Vector3(0, 2.0, 0)
 		_prompt.position = camera.unproject_position(p) * SHRINK - _prompt.size / 2.0
 
