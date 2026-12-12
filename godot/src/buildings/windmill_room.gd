@@ -8,6 +8,8 @@ var _text: Dictionary
 var _font: Font
 var _prompt: Label
 var _panel: StorePanel
+# walking to the workbench or the shelves after a tap on them, to open them on arrival
+var _heading := false
 
 
 func _ready() -> void:
@@ -39,6 +41,9 @@ func _ready() -> void:
 
 func _process(_dt: float) -> void:
 	camera.global_position = map.pixel_size() / 2.0
+	if _heading and near():
+		_heading = false
+		open_store()
 
 
 func _front() -> Vector2:
@@ -53,7 +58,24 @@ func _unhandled_input(e: InputEvent) -> void:
 	if e.is_action_pressed("act") and near():
 		open_store()
 		return
+	if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+		tap(get_global_mouse_position())
+		return
 	super._unhandled_input(e)
+
+
+## a tap on the workbench or the shelves walks over and opens them; anywhere else walks
+func tap(at: Vector2) -> void:
+	var a := map.area("Workbench" if floor == "1f" else "Shelves and crates")
+	_heading = false
+	if Rect2(a.x, a.y, a.width, a.height).has_point(at):
+		if near():
+			open_store()
+		elif party.go_to(_front()):
+			_heading = true
+		return
+	if party.go_to(at):
+		_ring(at)
 
 
 func open_store() -> void:
