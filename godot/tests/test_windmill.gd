@@ -26,3 +26,12 @@ func test_rooms() -> void:
 		var m := TmxMap.open("res://art/maps/windmill/Windmill%s.tmx" % f)
 		check.call(m.areas.any(func(a): return a.type == "stairs"), "%s has stairs" % f)
 		check.call(m.areas.any(func(a): return a.type == "spawn"), "%s has a place to arrive" % f)
+
+
+func test_farm_piles() -> void:
+	var farm := {"seeds": {"carrot": 3}, "produce": {"wheat": 2}}
+	var bag := {"fish_koi": 1}
+	check.call(WindmillStore.pile_for("seed:carrot", bag, farm) == farm.seeds and WindmillStore.pile_key("seed:carrot") == "carrot", "Farm seeds sit in the Farm save")
+	check.call(WindmillStore.pile_for("produce:wheat", bag, farm) == farm.produce, "Farm harvest sits in the Farm save")
+	check.call(WindmillStore.pile_for("fish_koi", bag, farm) == bag, "fish stay in the capybara's bag")
+	check.call(WindmillStore.pile_for("seed:carrot", bag, null) == null, "no Farm save, no Farm seeds")

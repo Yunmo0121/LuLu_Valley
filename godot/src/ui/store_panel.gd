@@ -10,6 +10,7 @@ var _list: VBoxContainer
 var _valley: Dictionary
 var _bag: Dictionary
 var _windmill: Dictionary
+var _farm
 
 
 static func make(on_floor: String, leader: String, text: Dictionary, font: Font) -> StorePanel:
@@ -62,6 +63,7 @@ func _ready() -> void:
 	var both: Array = WindmillStore.load_all()
 	_valley = both[0]
 	_windmill = both[1]
+	_farm = both[2]
 	_bag = WindmillStore.load_bag(_valley, who)
 	_fill()
 	position = (get_viewport_rect().size - get_combined_minimum_size()) / 2.0
@@ -77,11 +79,23 @@ func _items() -> Array:
 	if floor == "1f":
 		return WindmillStore.TOOLS.map(func(t): return "tool_" + t)
 	var all := {"wood": true}
+	if _farm:
+		for k in _farm.seeds:
+			if int(_farm.seeds[k]) > 0:
+				all["seed:" + k] = true
+		for k in _farm.produce:
+			if int(_farm.produce[k]) > 0:
+				all["produce:" + k] = true
 	for pile in [_bag, _windmill.kept]:
 		for k in pile:
 			if int(pile[k]) > 0 and WindmillStore.kept_on_floor("2f", k):
 				all[k] = true
 	return all.keys()
+
+
+func _in_bag(item: String) -> int:
+	var pile = WindmillStore.pile_for(item, _bag, _farm)
+	return int(pile.get(WindmillStore.pile_key(item), 0)) if pile != null else 0
 
 
 func _fill() -> void:
@@ -93,7 +107,7 @@ func _fill() -> void:
 		var name_label := _label(_name(item), 18)
 		name_label.custom_minimum_size.x = 110
 		row.add_child(name_label)
-		row.add_child(_label("%s %d" % [_text["store.inBag"], int(_bag.get(item, 0))], 16))
+		row.add_child(_label("%s %d" % [_text["store.inBag"], _in_bag(item)], 16))
 		row.add_child(_label("%s %d" % [_text["store.kept"], int(_windmill.kept.get(item, 0))], 16))
 		for b in [["store.take", 1, false], ["store.takeAll", -1, false], ["store.put", 1, true], ["store.putAll", -1, true]]:
 			var btn := Button.new()
@@ -104,14 +118,28 @@ func _fill() -> void:
 
 
 func _move(item: String, n: int, put: bool) -> void:
-	var from: Dictionary = _bag if put else _windmill.kept
-	var to: Dictionary = _windmill.kept if put else _bag
-	if WindmillStore.move(from, to, item, int(from.get(item, 0)) if n < 0 else n):
-		WindmillStore.save_all(_valley, who, _bag, _windmill)
-		_fill()
+	var pile = WindmillStore.pile_for(item, _bag, _farm)
+	if pile == null:
+		return
+	var key := WindmillStore.pile_key(item)
+	var have := _in_bag(item) if put else int(_windmill.kept.get(item, 0))
+	var count := have if n < 0 else n
+	if count <= 0 or count > have:
+		return
+	var sign := -1 if put else 1
+	pile[key] = int(pile.get(key, 0)) + sign * count
+	_windmill.kept[item] = int(_windmill.kept.get(item, 0)) - sign * count
+	WindmillStore.save_all(_valley, who, _bag, _windmill, _farm)
+	_fill()
 
 
 func _name(item: String) -> String:
+	var crop := WindmillStore.pile_key(item)
+	var label: String = _text.get("farm.crop." + crop, crop)
+	if item.begins_with("seed:"):
+		return _text["store.seed"].replace("{crop}", label)
+	if item.begins_with("produce:"):
+		return label
 	for key in ["store." + item, "crop." + item]:
 		if _text.has(key):
 			return _text[key]
