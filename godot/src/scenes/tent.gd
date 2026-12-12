@@ -55,4 +55,4 @@ func _light() -> void:
 
 func on_area(a: Dictionary) -> void:
 	if a.type == "exit":
-		Game.go_to(Game.came_from, "tent" if Game.came_from == "spring" else "door_out")
+		Game.go_to(Game.came_from, "tent" if Game.came_from in ["spring", "meadow"] else "door_out")

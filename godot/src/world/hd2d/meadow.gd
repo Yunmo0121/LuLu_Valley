@@ -11,6 +11,15 @@ const DECK_Z := BRIDGE_Z + 0.15  # people on the bridge walk just in front of it
 # how high the deck stands above the picture's bottom edge, from its left end to its
 # right, read off the picture (in units)
 const DECK := [[0.18, 1.06], [3.4, 1.56], [6.1, 0.9]]
+const TENT := Vector2(-9.6, 2.6)
+const DOOR := Vector2(-9.4, 3.6)  # where the prompt shows, in front of the flap
+const REACH := 1.1
+# dirt paths: from the tent to the bridge, on to the windmill, and a branch to the restaurant
+const PATHS := [
+	[Vector2(-9.4, 3.8), Vector2(-7.6, 3.2), Vector2(-5.9, 1.4), Vector2(-5.2, 0.2), Vector2(-4.6, -0.85)],
+	[Vector2(1.5, -0.85), Vector2(3.0, -1.8), Vector2(5.6, -5.0), Vector2(7.6, -10.0), Vector2(8.6, -16.0), Vector2(9.0, -18.4)],
+	[Vector2(-5.2, 0.2), Vector2(-7.6, -2.2), Vector2(-11.4, -6.0), Vector2(-14.6, -9.6)],
+]
 const STREAM_HALF := 1.05
 
 var world: Node3D
@@ -20,6 +29,13 @@ var leader := "li"
 var _trail: Array[Vector3] = []
 var _clock := 0.0
 var _water: ShaderMaterial
+var _sky: ShaderMaterial
+var _env: Environment
+var _sun: DirectionalLight3D
+var _tint := Color.WHITE
+var _prompt: Label
+var _text: Dictionary
+var _all: Array[Sprite3D] = []
 var trees: Array[Sprite3D] = []
 var plants: Array[Sprite3D] = []
 var bridge: Sprite3D
@@ -44,9 +60,13 @@ func _ready() -> void:
 	_things()
 	for id in ["li", "ye"]:
 		var s := _sprite(load("res://art/sprites/%s_front.png" % id), 1.0 / 32)
-		s.position = _on_ground(Vector3(-3.2 + (0.0 if id == "li" else 0.9), 0, 3.4))
+		var from := Vector3(DOOR.x, 0, DOOR.y + 0.7) if Game.entry == "tent" else Vector3(-5.4, 0, 4.6)
+		s.position = _on_ground(from + Vector3(0.0 if id == "li" else 0.9, 0, 0.0 if id == "li" else 0.4))
 		world.add_child(s)
 		capys[id] = {"node": s, "facing": "down", "moving": false}
+	for sp in _all:
+		sp.modulate = Color(_tint, sp.modulate.a)
+	_ui()
 	camera = Camera3D.new()
 	camera.fov = 30
 	world.add_child(camera)
@@ -56,40 +76,72 @@ func _ready() -> void:
 # ---- sky, haze and the sun ----
 
 func _sky_and_sun() -> void:
-	var sky_mat := ProceduralSkyMaterial.new()
-	sky_mat.sky_top_color = Color(0.42, 0.6, 0.8)
-	sky_mat.sky_horizon_color = Color(0.82, 0.87, 0.88)
-	sky_mat.ground_horizon_color = Color(0.8, 0.85, 0.84)
-	sky_mat.ground_bottom_color = Color(0.55, 0.62, 0.55)
-	sky_mat.sun_angle_max = 20
+	_sky = ShaderMaterial.new()
+	_sky.shader = preload("res://src/world/hd2d/meadow_sky.gdshader")
 	var sky := Sky.new()
-	sky.sky_material = sky_mat
-	var env := Environment.new()
-	env.background_mode = Environment.BG_SKY
-	env.sky = sky
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.72, 0.78, 0.86)
-	env.ambient_light_energy = 0.44
+	sky.sky_material = _sky
+	_env = Environment.new()
+	_env.background_mode = Environment.BG_SKY
+	_env.sky = sky
+	_env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	# haze only far off, so the pictures nearby keep their own colours
-	env.fog_enabled = true
-	env.fog_mode = Environment.FOG_MODE_DEPTH
-	env.fog_depth_begin = 28.0
-	env.fog_depth_end = 95.0
-	env.fog_light_color = Color(0.78, 0.85, 0.9)
-	env.fog_density = 0.85
-	env.fog_sky_affect = 0.25
-	env.tonemap_mode = Environment.TONE_MAPPER_LINEAR
+	_env.fog_enabled = true
+	_env.fog_mode = Environment.FOG_MODE_DEPTH
+	_env.fog_depth_begin = 28.0
+	_env.fog_depth_end = 95.0
+	_env.fog_density = 0.85
+	_env.fog_sky_affect = 0.12
+	_env.tonemap_mode = Environment.TONE_MAPPER_LINEAR
 	var we := WorldEnvironment.new()
-	we.environment = env
+	we.environment = _env
 	world.add_child(we)
-	var sun := DirectionalLight3D.new()
-	sun.light_color = Color(1.0, 0.92, 0.8)
-	sun.light_energy = 0.34
-	sun.shadow_enabled = true
-	sun.shadow_blur = 1.5
-	sun.directional_shadow_max_distance = 60
-	sun.rotation_degrees = Vector3(-38, -35, 0)
-	world.add_child(sun)
+	_sun = DirectionalLight3D.new()
+	_sun.shadow_enabled = true
+	_sun.shadow_blur = 1.5
+	_sun.directional_shadow_max_distance = 60
+	world.add_child(_sun)
+	_light(Game.hour())
+
+
+# morning, midday, late afternoon, dusk and night; the hour slides between them
+const TIMES := [
+	[5.0, {"amb": 0.42, "top": Color(0.3, 0.33, 0.5), "horizon": Color(0.72, 0.6, 0.66), "sun": Color(1.0, 0.75, 0.7), "energy": 0.12, "pitch": -8.0, "yaw": 70.0, "ambient": Color(0.5, 0.52, 0.66), "tint": Color(0.82, 0.78, 0.86)}],
+	[8.0, {"amb": 0.62, "top": Color(0.5, 0.64, 0.8), "horizon": Color(0.9, 0.84, 0.8), "sun": Color(1.0, 0.86, 0.74), "energy": 0.4, "pitch": -22.0, "yaw": 60.0, "ambient": Color(0.7, 0.74, 0.82), "tint": Color(1.0, 0.97, 0.95)}],
+	[13.0, {"amb": 0.44, "top": Color(0.42, 0.6, 0.8), "horizon": Color(0.82, 0.87, 0.88), "sun": Color(1.0, 0.92, 0.8), "energy": 0.34, "pitch": -38.0, "yaw": -35.0, "ambient": Color(0.72, 0.78, 0.86), "tint": Color(1, 1, 1)}],
+	[17.5, {"amb": 0.62, "top": Color(0.45, 0.55, 0.75), "horizon": Color(0.98, 0.8, 0.66), "sun": Color(1.0, 0.72, 0.5), "energy": 0.44, "pitch": -14.0, "yaw": -70.0, "ambient": Color(0.74, 0.68, 0.72), "tint": Color(1.0, 0.92, 0.84)}],
+	[19.5, {"amb": 0.46, "top": Color(0.3, 0.3, 0.5), "horizon": Color(0.82, 0.58, 0.58), "sun": Color(0.95, 0.6, 0.55), "energy": 0.1, "pitch": -5.0, "yaw": -80.0, "ambient": Color(0.52, 0.5, 0.66), "tint": Color(0.8, 0.74, 0.82)}],
+	[22.0, {"amb": 0.42, "top": Color(0.1, 0.13, 0.26), "horizon": Color(0.22, 0.26, 0.4), "sun": Color(0.6, 0.7, 0.95), "energy": 0.06, "pitch": -40.0, "yaw": 20.0, "ambient": Color(0.3, 0.34, 0.52), "tint": Color(0.5, 0.55, 0.72)}],
+]
+
+
+func _light(hour: float) -> void:
+	var h := fposmod(hour - 5.0, 24.0) + 5.0
+	var a: Array = TIMES[-1]
+	var b: Array = TIMES[0]
+	var k := 0.0
+	for i in TIMES.size() - 1:
+		if h >= TIMES[i][0] and h < TIMES[i + 1][0]:
+			a = TIMES[i]
+			b = TIMES[i + 1]
+			k = (h - a[0]) / (b[0] - a[0])
+	if h >= TIMES[-1][0]:
+		k = 0.0
+	var x: Dictionary = a[1]
+	var y: Dictionary = b[1]
+	var mix_c := func(key: String) -> Color: return (x[key] as Color).lerp(y[key], k)
+	_sky.set_shader_parameter("top", mix_c.call("top"))
+	_sky.set_shader_parameter("horizon", mix_c.call("horizon"))
+	var dark: float = 1.0 - (mix_c.call("tint") as Color).v
+	_sky.set_shader_parameter("cloud", Color(0.97, 0.96, 0.94).lerp(mix_c.call("horizon"), 0.25 + dark))
+	_sky.set_shader_parameter("cloud_shade", Color(0.9, 0.9, 0.93).lerp(mix_c.call("top"), 0.15 + dark))
+	_sun.light_color = mix_c.call("sun")
+	_sun.light_energy = lerpf(x.energy, y.energy, k)
+	_sun.rotation_degrees = Vector3(lerpf(x.pitch, y.pitch, k), lerpf(x.yaw, y.yaw, k), 0)
+	_env.ambient_light_color = mix_c.call("ambient")
+	_env.ambient_light_energy = lerpf(x.amb, y.amb, k)
+	_env.fog_light_color = (mix_c.call("horizon") as Color).lerp(mix_c.call("top"), 0.2)
+	# the pictures aren't lit, so evening and night tint them instead
+	_tint = mix_c.call("tint")
 
 
 # ---- hills ----
@@ -144,6 +196,15 @@ func _ground() -> void:
 	var grass: Texture2D = load("res://art/maps/valley/assets/grass.png")
 	m.set_shader_parameter("grass", grass)
 	m.set_shader_parameter("tiles", 7.0)
+	var segs := PackedVector4Array()
+	for line in PATHS:
+		for i in line.size() - 1:
+			segs.append(Vector4(line[i].x, line[i].y, line[i + 1].x, line[i + 1].y))
+	m.set_shader_parameter("segs", segs)
+	m.set_shader_parameter("seg_count", segs.size())
+	var dirt: Image = load("res://art/meadow/dirt_ew.png").get_image().get_region(Rect2i(24, 72, 128, 30))
+	dirt.resize(64, 15, Image.INTERPOLATE_NEAREST)
+	m.set_shader_parameter("dirt", ImageTexture.create_from_image(dirt))
 	mesh.material_override = m
 	world.add_child(mesh)
 
@@ -202,6 +263,7 @@ func _sprite(tex: Texture2D, pixel: float, billboard := true) -> Sprite3D:
 	s.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y if billboard else BaseMaterial3D.BILLBOARD_DISABLED
 	s.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	s.offset = Vector2(0, tex.get_height() / 2.0)
+	_all.append(s)
 	return s
 
 
@@ -216,8 +278,8 @@ func _things() -> void:
 	var A := "res://art/maps/valley/assets/"
 	var M := "res://art/meadow/"
 	# home, the restaurant up the left slope, the windmill on the hill behind
-	_put(A + "lu_home.png", 1.0 / 16, -4.5, 1.6, false)
-	_put(M + "restaurant_valley.png", 1.0 / 32, -13.0, -9.0, false)
+	_put(A + "lu_home.png", 1.0 / 16, TENT.x, TENT.y, false)
+	_put(M + "restaurant_valley.png", 1.0 / 32, -15.5, -10.5, false)
 	_put(M + "windmill_exterior.png", 1.0 / 64, 9.0, -19.0, false)
 	# the bridge, standing over the stream where the path crosses
 	bridge = _put("res://art/maps/valley/v2/bridge.png", 1.0 / 32, stream_x(BRIDGE_Z) - 1.0, BRIDGE_Z, false)
@@ -240,7 +302,7 @@ func _things() -> void:
 		# nothing tall on the camera's side of the meadow
 		if z > -2.0 and absf(x + 2.0) < 16.0:
 			continue
-		if Vector2(x + 13, z + 9).length() < 5 or Vector2(x - 9, z + 19).length() < 5:
+		if Vector2(x + 15.5, z + 10.5).length() < 5 or Vector2(x - 9, z + 19).length() < 5:
 			continue
 		var k: Array = kinds[0 if rng.randf() < 0.4 else 1 if rng.randf() < 0.6 else 2 if rng.randf() < 0.8 else 3]
 		trees.append(_put(k[0], k[1], x, z))
@@ -253,7 +315,7 @@ func _things() -> void:
 		for j in rng.randi_range(2, 5):
 			var x := cx + rng.randf_range(-1.2, 1.2)
 			var z := cz + rng.randf_range(-0.8, 0.8)
-			if absf(x - stream_x(z)) < STREAM_HALF + 0.4 or Vector2(x + 4.5, z - 0.6).length() < 3.2:
+			if absf(x - stream_x(z)) < STREAM_HALF + 0.4 or Vector2(x - TENT.x, z - TENT.y).length() < 3.2 or _path_dist(Vector2(x, z)) < 0.7:
 				continue
 			var name: String = bloom[rng.randi() % 4] if rng.randf() < 0.35 else green[rng.randi() % 3]
 			var p := _put(M + name, 1.0 / 120, x, z, false)
@@ -269,6 +331,14 @@ func _things() -> void:
 			continue
 		var pick: String = ["reeds.png", "daisies_small.png", "rock_small.png", "rock_moss.png"][rng.randi() % 4]
 		_put(M + pick, 1.0 / 110, x, z)
+
+
+func _path_dist(p: Vector2) -> float:
+	var best := INF
+	for line in PATHS:
+		for i in line.size() - 1:
+			best = minf(best, p.distance_to(Geometry2D.get_closest_point_to_segment(p, line[i], line[i + 1])))
+	return best
 
 
 # ---- walking ----
@@ -292,6 +362,10 @@ func _deck(p: Vector3) -> float:
 
 
 func _unhandled_input(e: InputEvent) -> void:
+	if e.is_action_pressed("act") and _near_door():
+		Game.came_from = "meadow"
+		Game.go_to("tent", "outside")
+		return
 	if e is InputEventKey and e.pressed and not e.echo:
 		if e.keycode == KEY_1:
 			leader = "li"
@@ -329,6 +403,8 @@ func _process(dt: float) -> void:
 	for id in capys:
 		_pose(id)
 	_water.set_shader_parameter("t", _clock)
+	_sky.set_shader_parameter("t", _clock)
+	_update_prompt()
 	_see_through(node.position)
 	# a breeze that rolls across the meadow
 	for p in plants:
@@ -365,4 +441,40 @@ func _see_through(at: Vector3) -> void:
 		var ahead := t.position.z > at.z + 0.3 and t.position.z < at.z + 9.0
 		var hides := ahead and absf(t.position.x - at.x) < t.texture.get_width() * t.pixel_size * 0.45
 		t.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED if hides else SpriteBase3D.ALPHA_CUT_DISCARD
-		t.modulate.a = 0.4 if hides else 1.0
+		t.modulate = Color(_tint, 0.4 if hides else 1.0)
+
+
+# ---- the tent door ----
+
+func _ui() -> void:
+	_text = JSON.parse_string(FileAccess.get_file_as_string("res://data/text.json"))
+	var layer := CanvasLayer.new()
+	add_child(layer)
+	var font: Font = load("res://art/fonts/zcool-kuaile-chinese-simplified-400-normal.woff2")
+	_prompt = Label.new()
+	_prompt.add_theme_font_override("font", font)
+	_prompt.add_theme_font_size_override("font_size", 22)
+	_prompt.add_theme_color_override("font_color", Color("fff7e6"))
+	_prompt.add_theme_color_override("font_outline_color", Color("6b4a5a"))
+	_prompt.add_theme_constant_override("outline_size", 6)
+	_prompt.text = "E · " + _text.enterTent
+	_prompt.visible = false
+	layer.add_child(_prompt)
+	var help := _prompt.duplicate() as Label
+	help.add_theme_font_size_override("font_size", 16)
+	help.text = _text.meadowHelp
+	help.position = Vector2(18, 14)
+	help.visible = true
+	layer.add_child(help)
+
+
+func _near_door() -> bool:
+	var p: Vector3 = capys[leader].node.position
+	return Vector2(p.x, p.z).distance_to(DOOR) < REACH
+
+
+func _update_prompt() -> void:
+	_prompt.visible = _near_door()
+	if _prompt.visible:
+		var p: Vector3 = capys[leader].node.position + Vector3(0, 2.0, 0)
+		_prompt.position = camera.unproject_position(p) * SHRINK - _prompt.size / 2.0

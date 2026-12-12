@@ -33,6 +33,7 @@ MEADOW = [
     ROOT / "maps" / "pond" / "sprites" / "plants" / "daisies_small.png",
     ROOT / "maps" / "pond" / "sprites" / "terrain" / "rock_moss.png",
     ROOT / "maps" / "pond" / "sprites" / "plants" / "clover.png",
+    ROOT / "maps" / "roads" / "sprites" / "dirt_ew.png",
     ROOT / "maps" / "pond" / "sprites" / "plants" / "yellow_flowers.png",
     ROOT / "maps" / "pond" / "sprites" / "terrain" / "white_flowers.png",
     ROOT / "maps" / "pond" / "sprites" / "terrain" / "pink_flowers.png",
