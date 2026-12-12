@@ -5,6 +5,8 @@ uniform vec3 horizon : source_color = vec3(0.82, 0.87, 0.88);
 uniform vec3 cloud : source_color = vec3(0.97, 0.97, 0.95);
 uniform vec3 cloud_shade : source_color = vec3(0.82, 0.85, 0.9);
 uniform float t = 0.0;
+// how much sky is left clear: lower is cloudier
+uniform float cover = 0.56;
 
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float noise(vec2 p) {
@@ -20,9 +22,9 @@ void sky() {
 	if (EYEDIR.y > 0.02) {
 		vec2 p = EYEDIR.xz / (EYEDIR.y + 0.08) * 1.5 + vec2(t * 0.012, 0.0);
 		float n = fbm(p);
-		float body = step(0.56, n);
+		float body = step(cover, n);
 		// bright tops, a thin softer rim where the cloud thins out
-		vec3 cc = mix(cloud_shade, cloud, step(0.6, n));
+		vec3 cc = mix(cloud_shade, cloud, step(cover + 0.04, n));
 		float fade = smoothstep(0.0, 0.06, EYEDIR.y);
 		c = mix(c, cc, body * fade * 0.92);
 	}

@@ -27,3 +27,4 @@
 | 橘子热气球和黄金矿洞 | 两个小游戏入口：橘子炮大冒险、捞金子，出来回到门口 | [stage-entrances.md](stage-entrances.md) |
 | HD-2D 试验：山坡上的噜家 | 3D 山坡、溪水、天空和雾，原画立在 3D 里 | [stage-meadow.md](stage-meadow.md) |
 | 风车房搬进 Godot | 草地上进风车房，一楼工作台、二楼仓库，和网页版共用存档 | [stage-windmill-godot.md](stage-windmill-godot.md) |
+| HD-2D 草地成为主线 | 菜地、钓鱼、杂货铺、气球站和矿洞搬进 HD-2D；水面反光、下雨、起雾、夜里亮灯 | [stage-hd2d-main.md](stage-hd2d-main.md) |

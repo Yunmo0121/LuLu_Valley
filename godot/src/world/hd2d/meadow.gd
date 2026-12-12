@@ -86,6 +86,9 @@ var _plot_sprites := {}  # plot key -> crop sprite
 var _toast: Label
 var _toast_left := 0.0
 var _pond_water: ShaderMaterial
+var _horizon := Color.WHITE
+var weather := "clear"
+var _rain: CPUParticles3D
 
 
 func _ready() -> void:
@@ -120,6 +123,10 @@ func _ready() -> void:
 		s.position = _on_ground(from + Vector3(0.0 if id == "li" else 0.9, 0, 0.0 if id == "li" else 0.4))
 		world.add_child(s)
 		capys[id] = {"node": s, "facing": "down", "moving": false}
+	_weather()
+	for w in [_water, _pond_water]:
+		w.set_shader_parameter("sky", _horizon.lerp(Color.WHITE, 0.2))
+		w.set_shader_parameter("rain", 1.0 if weather == "rain" else 0.0)
 	for sp in _all:
 		sp.modulate = Color(_tint, sp.modulate.a)
 	_lamps()
@@ -128,6 +135,9 @@ func _ready() -> void:
 	camera.fov = 30
 	world.add_child(camera)
 	_aim(1.0)
+	if _rain:
+		_rain.reparent(camera, false)
+		_rain.position = Vector3(0, 6, -8)
 
 
 # ---- sky, haze and the sun ----
@@ -199,6 +209,7 @@ func _light(hour: float) -> void:
 	_env.fog_light_color = (mix_c.call("horizon") as Color).lerp(mix_c.call("top"), 0.2)
 	# the pictures aren't lit, so evening and night tint them instead
 	_tint = mix_c.call("tint")
+	_horizon = mix_c.call("horizon")
 
 
 # ---- hills ----
@@ -561,7 +572,7 @@ func _things() -> void:
 		for j in rng.randi_range(2, 5):
 			var x := cx + rng.randf_range(-1.2, 1.2)
 			var z := cz + rng.randf_range(-0.8, 0.8)
-			if absf(x - stream_x(z)) < STREAM_HALF + 0.4 or Vector2(x - TENT.x, z - TENT.y).length() < 3.2 or Vector2(x, z).distance_to(KITCHEN_DOOR) < 1.5 or Vector2(x, z).distance_to(WINDMILL_DOOR) < 1.5 or _path_dist(Vector2(x, z)) < 0.7:
+			if absf(x - stream_x(z)) < STREAM_HALF + 0.4 or not _clear(x, z, 0.6) or _path_dist(Vector2(x, z)) < 0.7 or Vector2(x, z).distance_to(DOOR) < 1.5:
 				continue
 			var name: String = bloom[rng.randi() % 4] if rng.randf() < 0.35 else green[rng.randi() % 3]
 			var p := _put(M + name, 1.0 / 120, x, z, false)
@@ -848,6 +859,60 @@ func _update_prompt() -> void:
 		_prompt.position = camera.unproject_position(p) * SHRINK - _prompt.size / 2.0
 
 
+# ---- weather: the same rainy days and misty mornings as the web valley ----
+
+func _weather() -> void:
+	weather = Game.weather_override
+	if weather == "":
+		var d := Time.get_date_dict_from_system()
+		weather = Daylight.weather({"year": d.year, "month": d.month, "day": d.day}, Game.hour())
+	if weather == "mist":
+		# low cloud lying in the valley: near things soften, far hills fade out
+		_env.fog_depth_begin = 9.0
+		_env.fog_depth_end = 55.0
+		_env.fog_density = 0.6
+		_env.fog_light_color = Color(0.84, 0.87, 0.9)
+		_sky.set_shader_parameter("cover", 0.7)
+		_sun.light_energy *= 0.6
+	elif weather == "rain":
+		# a grey sky, soft light, rain falling round the couple and rings on the water
+		_sky.set_shader_parameter("cover", 0.25)
+		_sky.set_shader_parameter("top", Color(0.52, 0.56, 0.62))
+		_sky.set_shader_parameter("horizon", Color(0.7, 0.72, 0.74))
+		_sky.set_shader_parameter("cloud", Color(0.74, 0.76, 0.8))
+		_sky.set_shader_parameter("cloud_shade", Color(0.6, 0.63, 0.68))
+		_sun.light_energy *= 0.3
+		_env.ambient_light_energy *= 0.9
+		_env.fog_depth_begin = 14.0
+		_env.fog_depth_end = 70.0
+		_env.fog_light_color = Color(0.68, 0.7, 0.74)
+		_tint *= Color(0.86, 0.88, 0.92)
+		_horizon = Color(0.72, 0.75, 0.78)
+		_rain = CPUParticles3D.new()
+		var drop := QuadMesh.new()
+		drop.size = Vector2(0.025, 0.45)
+		var m := StandardMaterial3D.new()
+		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		m.albedo_color = Color(0.85, 0.9, 0.98, 0.45)
+		m.billboard_mode = BaseMaterial3D.BILLBOARD_FIXED_Y
+		drop.material = m
+		_rain.mesh = drop
+		_rain.amount = 700
+		_rain.lifetime = 0.9
+		_rain.preprocess = 1.0
+		_rain.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+		_rain.emission_box_extents = Vector3(16, 0.5, 14)
+		_rain.direction = Vector3(0.08, -1, 0)
+		_rain.spread = 2.0
+		_rain.gravity = Vector3(0, -6, 0)
+		_rain.initial_velocity_min = 11.0
+		_rain.initial_velocity_max = 13.0
+		_rain.local_coords = false
+		_rain.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		world.add_child(_rain)
+
+
 # ---- lamps: the lanterns and windows already painted glow, and light the ground at night ----
 
 func _lamps() -> void:
@@ -876,6 +941,11 @@ func _lamps() -> void:
 		# the restaurant's windows and the windmill's door lamps
 		_on_ground(Vector3(RESTAURANT.x - 0.5, 0, RESTAURANT.y + 0.1)) + Vector3(0, 1.6, 0),
 		_on_ground(Vector3(8.6, 0, -18.9)) + Vector3(0, 1.4, 0),
+		# the shop's lamp, the balloon's lanterns, the mine's lantern, the dock's
+		_on_ground(Vector3(SHOP.x + 1.2, 0, SHOP.y + 0.1)) + Vector3(0, 1.8, 0),
+		_on_ground(Vector3(BALLOON.x, 0, BALLOON.y + 0.1)) + Vector3(0, 1.8, 0),
+		_on_ground(Vector3(MINE.x + 0.2, 0, MINE.y + 0.1)) + Vector3(0, 1.4, 0),
+		_on_ground(Vector3(DOCK.x - 0.3, 0, DOCK.y + 0.1)) + Vector3(0, 2.0, 0),
 	]
 	for p in spots:
 		var light := OmniLight3D.new()
@@ -893,3 +963,18 @@ func _lamps() -> void:
 		halo.modulate = Color(1, 1, 1, night)
 		halo.position = p + Vector3(0, 0, 0.15)
 		world.add_child(halo)
+	# the tent lit from inside: warm light through the open flap, on the canvas and the grass
+	var flap := Sprite3D.new()
+	flap.texture = glow
+	flap.pixel_size = 3.4 / 64.0
+	flap.billboard = BaseMaterial3D.BILLBOARD_DISABLED
+	flap.shaded = false
+	flap.modulate = Color(1.0, 0.82, 0.5, 0.75 * night)
+	flap.position = _on_ground(Vector3(TENT.x + 0.1, 0, TENT.y + 0.12)) + Vector3(0, 1.1, 0)
+	world.add_child(flap)
+	var inside := OmniLight3D.new()
+	inside.light_color = Color(1.0, 0.75, 0.45)
+	inside.omni_range = 5.0
+	inside.light_energy = 2.2 * night
+	inside.position = _on_ground(Vector3(TENT.x, 0, TENT.y + 1.3)) + Vector3(0, 0.6, 0)
+	world.add_child(inside)

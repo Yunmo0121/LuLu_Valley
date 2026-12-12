@@ -4,7 +4,7 @@
 
 ## 主线
 
-- 能玩的是网页版 `valley/`（Phaser 3 + TypeScript）。`godot/` 是试验，不要把新玩法只做在那边。
+- 主线是 Godot 的 HD-2D 草地（`godot/src/scenes/meadow.tscn`），网页版 `valley/` 的玩法正一样样搬过来；搬完前网页版保留，当试玩版。两边共用同一份存档（浏览器 localStorage 的 `luluValley:*`），改存档格式要两边一起改。
 - 跑测试和构建：`cd valley && npx vitest run && npx tsc --noEmit -p . && npm run build`
 - Godot 测试：`godot --headless --path godot -s tests/run.gd`
 - 本地运行：`cd valley && npm install && npm run dev`

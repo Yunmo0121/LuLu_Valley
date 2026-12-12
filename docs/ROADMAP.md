@@ -1,6 +1,6 @@
 # 噜噜山谷 ROADMAP
 
-一次只做一个阶段。项目结构见 [ARCHITECTURE.md](ARCHITECTURE.md)，结构整理计划见 [MIGRATION.md](MIGRATION.md)。每个阶段结束时，GitHub Pages 上都要有一个能玩的版本。
+一次只做一个阶段。**从 2026 年 12 月起，Godot 的 HD-2D 草地是主线**：网页版的玩法一样样搬过去（已搬：菜地、钓鱼、杂货铺、风车房、三个小游戏入口），网页版保留当试玩版。项目结构见 [ARCHITECTURE.md](ARCHITECTURE.md)，结构整理计划见 [MIGRATION.md](MIGRATION.md)。每个阶段结束时，GitHub Pages 上都要有一个能玩的版本。
 
 ## 阶段 0：整理仓库，三个小游戏上线（完成）
 
